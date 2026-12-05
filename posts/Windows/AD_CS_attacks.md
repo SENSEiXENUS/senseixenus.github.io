@@ -370,3 +370,11 @@ certipy-ad auth  -pfx administrator_f5c613b3-bfb9-4e4b-980a-1a80242d2ab4.pfx -ld
 ```
 <img width="1207" height="316" alt="image" src="https://github.com/user-attachments/assets/495be99f-10e5-41ba-8bdf-ff09c95aa7ac" />
 
+---------------
+
+### ESC 13
+
+----------------
+
+- If a principal (user or computer) has enrollment rights on a certificate template configured with an issuance policy that has an OID group link, then this principal can enroll a certificate that allows obtaining access to the environment as a member of the group specified in the OID group link.
+- 
