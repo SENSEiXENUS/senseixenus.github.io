@@ -696,5 +696,22 @@ hashcat -m 31300 -a 0 -O timeroast_hashes /home/sensei/rockyou.txt --username
 
 -----------------------------
 
+### Exploiting ReadGMSAPASSWORD
 
 ------------------
+
+- ReadGMSAPassword Attack is a technique where attackers abuse misconfigured Group Managed Service Accounts (gMSA) to retrieve their passwords. In Active Directory, ReadGMSAPassword should only be granted to specific systems.. However, if these permissions are misconfigured, an attacker with access to a machine that can query the gMSA password can extract it and use it to authenticate as that service account. Once obtained, the gMSA credentials can be used for lateral movement, privilege escalation, and persistence within the domain. This method is widely known as the ReadGMSAPassword attack and is part of a broader category of credential abuse techniques. Moreover, attackers can also perform Pass-the-Hash (PtH) or Overpass-the-Hash attacks using the extracted NT hash of the gMSA password, allowing them to impersonate the account and access other network resources. Therefore, properly securing gMSA permissions and monitoring account access is crucial to preventing this attack.
+
+<img width="1208" height="692" alt="image" src="https://github.com/user-attachments/assets/18f2a909-6169-46ff-b63c-08bdac4b2f2e" />
+
+- With nxc
+
+```bash
+nxc ldap dc01.kitsune.local -u pebble -p "PebbleIs47\!" --gmsa
+```
+
+<img width="1680" height="169" alt="image" src="https://github.com/user-attachments/assets/dc3d5ea0-c649-4363-bd11-22d534200e77" />
+
+- 
+
+
