@@ -995,6 +995,9 @@ download 'C:\Users\ATHENA\Documents\NTDS\registry\SYSTEM'
 
 - Generic write over computer `DC01`-:
 
+<img width="794" height="372" alt="image" src="https://github.com/user-attachments/assets/873f2e60-a187-42d1-b669-a3b88452be6f" />
+
+
 - Request shadow creds for computer-:
 
 ```bash
