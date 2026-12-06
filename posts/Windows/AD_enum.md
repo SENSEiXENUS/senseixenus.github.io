@@ -910,6 +910,40 @@ uv run ~/NetExec/nxc/netexec.py ldap 192.168.130.136 -u "administrator" -p "hell
 
 <img width="1909" height="424" alt="image" src="https://github.com/user-attachments/assets/12ff98f4-f0be-4dae-97ea-82e13668124f" />
 
+-----------------
 
+### ADWS enum with SOAPY
+
+------------------
+
+- [Tool Link](https://github.com/logangoins/SOAPy)
+- Users-:
+
+```bash
+python3 soa.py millennium.corp/tester:'Pencil Testers'@10.1.122.209 --users --computers --groups --admins --spns --asreproastable --constrained --unconstrained --rbcds
+```
+
+<img width="1869" height="594" alt="image" src="https://github.com/user-attachments/assets/74616c68-ba96-45ee-970e-434833538dfd" />
+
+- Bloodhound ingestor-:
+
+```bash
+ python3 soa.py millennium.corp/tester:'Pencil Testers'@10.1.122.209 --users --computers --groups --admins --spns --asreproastable --constrained --unconstrained --rbcds --show > data.txt
+```
+
+```bash
+pip3 install bofhound
+```
+
+-  Using it-:
+
+```bash
+bofhound -i data.txt
+```
+
+<img width="993" height="710" alt="image" src="https://github.com/user-attachments/assets/9b4edd88-0995-47e3-bf0e-a68c0d67ee2f" />
 
 -----------------
+
+
+
