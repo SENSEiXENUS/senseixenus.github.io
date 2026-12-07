@@ -1,6 +1,6 @@
 ------------
 
-### Feeling funky and decided to learn Insecure Deserialization
+### Insecure Deserialization
 
 ------------
 
