@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-10f">
+  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-10g">
+  <noscript><style>.window.is-minimized{transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}.desktop-cmd{display:none!important}</style></noscript>
   {%- assign url_parts = page.url | split: '/' -%}
   {%- assign slug = url_parts | last | remove: '.html' | replace: '-', ' ' -%}
   {%- if slug == 'writeup' or slug == 'index' -%}
@@ -226,7 +227,30 @@
     </div>
 
     <div class="workspace">
-      <main class="window" id="win" data-state="open">
+      {% if page.url == '/' %}
+      <aside class="desktop-cmd" id="desktopCmd" aria-label="Command prompt">
+        <div class="cmd-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg>
+          <span>C:\Windows\system32\cmd.exe</span>
+          <span class="cmd-title-hint">senseicat</span>
+        </div>
+        <div class="cmd-body" id="cmdBody">
+          <div class="cmd-output" id="cmdOutput" role="log" aria-live="polite">
+            <p>Microsoft Windows [Version 6.1.7601]</p>
+            <p>Copyright (c) 2009 Microsoft Corporation. All rights reserved.</p>
+            <p class="cmd-brand">SENSEICAT // 忍びの道</p>
+            <p>CTF writeups, notes, and research from the hideout.</p>
+            <p class="cmd-start">Type <button type="button" class="cmd-run" data-cmd="help">help</button> or <button type="button" class="cmd-run" data-cmd="blog">blog</button> to start.</p>
+          </div>
+          <form class="cmd-line" id="cmdForm" autocomplete="off">
+            <label class="cmd-prompt" for="cmdInput">C:\Users\sensei&gt;</label>
+            <input class="cmd-input" id="cmdInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Command input">
+            <span class="cmd-caret" aria-hidden="true"></span>
+          </form>
+        </div>
+      </aside>
+      {% endif %}
+      <main class="window{% if page.url == '/' %} is-minimized{% endif %}" id="win" data-state="open">
         <header class="titlebar" id="titlebar" title="Double-click to maximize">
           <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
           <span class="tb-title">Sensei Explorer</span>
@@ -377,7 +401,7 @@
       <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
     </button>
     <span class="tb-sep" aria-hidden="true"></span>
-    <button class="task is-open" type="button" id="taskWin" aria-label="Sensei Explorer">
+    <button class="task{% if page.url != '/' %} is-open{% endif %}" type="button" id="taskWin" aria-label="Sensei Explorer">
       <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
       <span class="task-label">Sensei Explorer</span>
     </button>

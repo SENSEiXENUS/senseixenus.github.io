@@ -14,6 +14,7 @@
   var toastTimer = null;
   var content = $("#content");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var isHome = document.body.classList.contains("is-home");
 
   /* ----------------------------------------------------------
      Taskbar clock
@@ -234,6 +235,7 @@
     if (!win) return;
     win.classList.toggle("is-minimized", min);
     if (taskWin) taskWin.classList.toggle("is-open", !min);
+    document.body.classList.toggle("window-open", !min);
   }
 
   function toggleMinimized() {
@@ -484,6 +486,241 @@
     toTop.addEventListener("click", function () {
       content.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
     });
+  }
+
+
+  /* ----------------------------------------------------------
+     Desktop command prompt
+     ---------------------------------------------------------- */
+
+  var desktopCmd = $("#desktopCmd");
+  var cmdForm = $("#cmdForm");
+  var cmdInput = $("#cmdInput");
+  var cmdOutput = $("#cmdOutput");
+  var cmdHistory = [];
+  var cmdHistoryIndex = -1;
+
+  function cmdScroll() {
+    if (cmdOutput) cmdOutput.scrollTop = cmdOutput.scrollHeight;
+  }
+
+  function cmdPrint(text, cls) {
+    if (!cmdOutput) return;
+    var line = document.createElement("p");
+    if (cls) line.className = cls;
+    line.textContent = text;
+    cmdOutput.appendChild(line);
+    cmdScroll();
+  }
+
+  function cmdClear() {
+    if (cmdOutput) cmdOutput.textContent = "";
+  }
+
+  function openBlog() {
+    setStart(false);
+    setMinimized(false);
+    if (cmdInput) cmdInput.blur();
+    if (content) content.scrollTo({ top: 0, behavior: "auto" });
+    if (window.history.pushState) window.history.pushState(null, "", window.location.pathname);
+  }
+
+  function openSection(id) {
+    if (!id) { openBlog(); return; }
+    setStart(false);
+    setMinimized(false);
+    if (cmdInput) cmdInput.blur();
+    if (window.location.hash !== "#" + id && window.history.pushState) {
+      window.history.pushState(null, "", "#" + id);
+    }
+    window.requestAnimationFrame(function () {
+      var target = document.getElementById(id);
+      if (!target || !content) return;
+      var cRect = content.getBoundingClientRect();
+      var tRect = target.getBoundingClientRect();
+      var top = content.scrollTop + tRect.top - cRect.top - 16;
+      content.scrollTo({ top: Math.max(0, top), behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+  }
+
+  function cmdHelp() {
+    cmdPrint("Available commands:");
+    cmdPrint("  blog       open the archive");
+    cmdPrint("  writeups   jump to the CTF writeups");
+    cmdPrint("  notes      jump to field notes");
+    cmdPrint("  articles   jump to long reads");
+    cmdPrint("  whoami     who is sensei?");
+    cmdPrint("  resume     open the resume");
+    cmdPrint("  start      open the Start menu");
+    cmdPrint("  dir        list the archive");
+    cmdPrint("  date       show the current date");
+    cmdPrint("  cls        clear the screen");
+    cmdPrint("  exit       try it");
+  }
+
+  function cmdWhoami() {
+    cmdPrint("SENSEIXENUS");
+    cmdPrint("Ayejuyo Andrew Olumide");
+    cmdPrint("CTF / Ethical Hacking / Penetration Testing");
+  }
+
+  function cmdDir() {
+    cmdPrint(" Volume in drive C has no label.");
+    cmdPrint(" Volume Serial Number is 5EED-C47");
+    cmdPrint("");
+    cmdPrint(" Directory of C:\\Users\\sensei");
+    cmdPrint("");
+    cmdPrint("08/01/2024  10:00 AM    <DIR>          notes");
+    cmdPrint("08/01/2024  10:00 AM    <DIR>          articles");
+    cmdPrint("08/14/2024  10:00 AM    <DIR>          tryhackme");
+    cmdPrint("09/03/2024  10:00 AM    <DIR>          hackthebox");
+    cmdPrint("09/11/2024  10:00 AM    <DIR>          proving-grounds");
+    cmdPrint("08/01/2024  10:00 AM    <DIR>          vulnhub");
+    cmdPrint("09/18/2024  10:00 AM    <DIR>          ctf");
+    cmdPrint("06/11/2025  10:00 AM             4,096 readme.txt");
+    cmdPrint("               7 Dir(s)   1,337,000,000 bytes free");
+  }
+
+  function runCommand(raw) {
+    var line = (raw || "").trim();
+    if (!line) return;
+
+    cmdHistory.push(line);
+    cmdHistoryIndex = cmdHistory.length;
+    cmdPrint("C:\\Users\\sensei> " + line, "cmd-echo");
+
+    var parts = line.split(/\s+/);
+    var cmd = parts[0].toLowerCase();
+    var rest = parts.slice(1).join(" ");
+
+    switch (cmd) {
+      case "help":
+        cmdHelp();
+        break;
+      case "blog":
+      case "open":
+        cmdPrint("Opening the archive...");
+        window.setTimeout(openBlog, 120);
+        break;
+      case "writeups":
+      case "ctf":
+        cmdPrint("Opening the CTF writeups...");
+        window.setTimeout(function () { openSection("tryhackme"); }, 120);
+        break;
+      case "notes":
+        cmdPrint("Opening field notes...");
+        window.setTimeout(function () { openSection("notes"); }, 120);
+        break;
+      case "articles":
+        cmdPrint("Opening long reads...");
+        window.setTimeout(function () { openSection("articles"); }, 120);
+        break;
+      case "whoami":
+        cmdWhoami();
+        break;
+      case "resume":
+        cmdPrint("Opening resume.pdf...");
+        window.open("/Andrew_Olumide_Ayejuyo-6.pdf", "_blank", "noopener");
+        break;
+      case "start":
+        cmdPrint("Opening the Start menu...");
+        setStart(true);
+        break;
+      case "date":
+        cmdPrint(new Date().toString());
+        break;
+      case "dir":
+      case "ls":
+        cmdDir();
+        break;
+      case "cls":
+      case "clear":
+        cmdClear();
+        break;
+      case "echo":
+        cmdPrint(rest);
+        break;
+      case "sudo":
+        cmdPrint("sensei is not in the sudoers file. This incident has been reported.", "cmd-error");
+        break;
+      case "exit":
+        cmdPrint("There is no exit. Only root.");
+        break;
+      default:
+        cmdPrint("'" + parts[0] + "' is not recognized as an internal or external command,", "cmd-error");
+        cmdPrint("operable program or batch file.", "cmd-error");
+    }
+  }
+
+  if (cmdForm && cmdInput) {
+    cmdForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var value = cmdInput.value;
+      cmdInput.value = "";
+      runCommand(value);
+    });
+
+    cmdInput.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowUp") {
+        if (!cmdHistory.length) return;
+        event.preventDefault();
+        cmdHistoryIndex = Math.max(0, cmdHistoryIndex - 1);
+        cmdInput.value = cmdHistory[cmdHistoryIndex] || "";
+      } else if (event.key === "ArrowDown") {
+        if (!cmdHistory.length) return;
+        event.preventDefault();
+        cmdHistoryIndex = Math.min(cmdHistory.length, cmdHistoryIndex + 1);
+        cmdInput.value = cmdHistory[cmdHistoryIndex] || "";
+      }
+    });
+  }
+
+  if (desktopCmd) {
+    desktopCmd.addEventListener("click", function (event) {
+      if (event.target.closest("button, a, input, label, form")) return;
+      if (cmdInput) cmdInput.focus();
+    });
+  }
+
+  $$("[data-cmd]").forEach(function (el) {
+    el.addEventListener("click", function (event) {
+      event.preventDefault();
+      runCommand(el.getAttribute("data-cmd"));
+    });
+  });
+
+  /* Home ↔ archive navigation */
+  if (isHome) {
+    $$('a[href^="/#"], a[href^="#"]').forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var href = link.getAttribute("href") || "";
+        var index = href.indexOf("#");
+        if (index < 0) return;
+        var id = href.slice(index + 1);
+        if (!id) return;
+        event.preventDefault();
+        openSection(id);
+      });
+    });
+
+    $$('a[href="/"]').forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        openBlog();
+      });
+    });
+
+    window.addEventListener("hashchange", function () {
+      var id = decodeURIComponent(window.location.hash.slice(1));
+      if (id) openSection(id);
+      else setMinimized(true);
+    });
+
+    if (window.location.hash.length > 1) {
+      window.setTimeout(function () {
+        openSection(decodeURIComponent(window.location.hash.slice(1)));
+      }, 80);
+    }
   }
 
   /* ----------------------------------------------------------
