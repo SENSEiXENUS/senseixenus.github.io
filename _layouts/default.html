@@ -5,22 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} &middot; {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <meta name="theme-color" content="#0a1a33">
+  <meta name="theme-color" content="#e8f2fb">
   <script>
     (function () {
       try {
-        var pref = localStorage.getItem("sensei-theme");
-        var dark = pref ? pref === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (dark) document.documentElement.classList.add("dark");
+        var pref = localStorage.getItem("sensei-theme-v2");
+        if (pref === "dark") document.documentElement.classList.add("dark");
       } catch (e) {}
     })();
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-10g">
-  <noscript><style>.window.is-minimized{transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}.desktop-cmd{display:none!important}</style></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-10k">
+  <noscript><style>.window.is-minimized{transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}.desktop-welcome{display:none!important}</style></noscript>
   {%- assign url_parts = page.url | split: '/' -%}
   {%- assign slug = url_parts | last | remove: '.html' | replace: '-', ' ' -%}
   {%- if slug == 'writeup' or slug == 'index' -%}
@@ -57,7 +56,7 @@
     {%- endcase -%}
   {%- endif -%}
 </head>
-<body class="{% if page.url == '/' %}is-home{% endif %}">
+<body class="{% if page.url == '/' %}is-home {% endif %}window-open win-max">
 
   <!-- Shared icon sprite -->
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -171,6 +170,14 @@
       <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
 
+
+    <symbol id="i-cat" viewBox="0 0 48 48">
+      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
+      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
+      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+
     <symbol id="i-headband" viewBox="0 0 48 48">
       <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
       <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
@@ -228,36 +235,30 @@
 
     <div class="workspace">
       {% if page.url == '/' %}
-      <aside class="desktop-cmd" id="desktopCmd" aria-label="Command prompt">
-        <div class="cmd-title">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg>
-          <span>C:\Windows\system32\cmd.exe</span>
-          <span class="cmd-title-hint">senseicat</span>
-        </div>
-        <div class="cmd-body" id="cmdBody">
-          <div class="cmd-output" id="cmdOutput" role="log" aria-live="polite">
-            <p>Microsoft Windows [Version 6.1.7601]</p>
-            <p>Copyright (c) 2009 Microsoft Corporation. All rights reserved.</p>
-            <p class="cmd-brand">SENSEICAT // 忍びの道</p>
-            <p>CTF writeups, notes, and research from the hideout.</p>
-            <p class="cmd-start">Type <button type="button" class="cmd-run" data-cmd="help">help</button> or <button type="button" class="cmd-run" data-cmd="blog">blog</button> to start.</p>
+      <aside class="desktop-welcome" id="desktopWelcome" aria-label="Welcome to the hideout">
+        <div class="dw-top">
+          <span class="dw-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
+          <div class="dw-id">
+            <strong>SENSEIXENUS</strong>
+            <span>Hack. Eat. Sleep. Repeat.</span>
           </div>
-          <form class="cmd-line" id="cmdForm" autocomplete="off">
-            <label class="cmd-prompt" for="cmdInput">C:\Users\sensei&gt;</label>
-            <input class="cmd-input" id="cmdInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Command input">
-            <span class="cmd-caret" aria-hidden="true"></span>
-          </form>
         </div>
+        <p class="dw-intro">CTF writeups, notes, and research from the hideout.</p>
+        <div class="dw-actions">
+          <button type="button" class="dw-btn primary" id="openBlog">Open Blog</button>
+          <a class="dw-btn" href="/#tryhackme">Latest Writeups</a>
+        </div>
+        <p class="dw-hint">Click <b>My Blog</b> on the desktop, or open the Start menu.</p>
       </aside>
       {% endif %}
-      <main class="window{% if page.url == '/' %} is-minimized{% endif %}" id="win" data-state="open">
+      <main class="window" id="win" data-state="open">
         <header class="titlebar" id="titlebar" title="Double-click to maximize">
           <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
-          <span class="tb-title">Sensei Explorer</span>
+          <span class="tb-title">File Explorer</span>
           <span class="tb-sub">&mdash; {{ win_title }}</span>
           <div class="window-controls">
             <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
-            <button class="wc" type="button" id="btnMax" aria-label="Maximize"><span class="g-max"></span></button>
+            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
             <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
           </div>
         </header>
@@ -401,9 +402,9 @@
       <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
     </button>
     <span class="tb-sep" aria-hidden="true"></span>
-    <button class="task{% if page.url != '/' %} is-open{% endif %}" type="button" id="taskWin" aria-label="Sensei Explorer">
+    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
       <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
-      <span class="task-label">Sensei Explorer</span>
+      <span class="task-label">File Explorer</span>
     </button>
     <a class="task task-link" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener" aria-label="GitHub profile">
       <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
@@ -440,7 +441,7 @@
     </div>
     <div class="sm-right">
       <div class="sm-user">
-        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-headband"/></svg></span>
+        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
         <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
       </div>
       <div class="sm-sep" aria-hidden="true"></div>
@@ -456,7 +457,7 @@
 
   <div class="modal" id="closeModal" aria-hidden="true">
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>Sensei Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
+      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
       <div class="dialog-body">
         <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
         <div>
