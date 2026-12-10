@@ -302,21 +302,6 @@
   }
 
   /* ----------------------------------------------------------
-     Toolbar navigation
-     ---------------------------------------------------------- */
-
-  var btnBack = $("#btnBack");
-  var btnFwd = $("#btnFwd");
-  var btnReload = $("#btnReload");
-
-  if (btnBack) {
-    btnBack.disabled = window.history.length <= 1;
-    btnBack.addEventListener("click", function () { window.history.back(); });
-  }
-  if (btnFwd) btnFwd.addEventListener("click", function () { window.history.forward(); });
-  if (btnReload) btnReload.addEventListener("click", function () { window.location.reload(); });
-
-  /* ----------------------------------------------------------
      Toast balloon
      ---------------------------------------------------------- */
 
@@ -421,7 +406,7 @@
       var month = MONTHS[match[1].slice(0, 4).toLowerCase()] || MONTHS[match[1].slice(0, 3).toLowerCase()];
       if (month) {
         var day = match[2] ? parseInt(match[2], 10) : 1;
-        return match[3] + "." + pad2(month) + "." + pad2(day);
+        return month + "/" + day + "/" + match[3];
       }
     }
     return cleaned;
@@ -450,14 +435,19 @@
         date.textContent = formatEntryDate(rawDate);
         date.title = rawDate;
 
-        var title = document.createElement("span");
-        title.className = "entry-title";
-        title.appendChild(link);
+        var name = document.createElement("span");
+        name.className = "entry-name";
+        var icon = document.createElement("span");
+        icon.className = "entry-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = '<svg viewBox="0 0 48 48"><use href="#i-doc"/></svg>';
+        name.appendChild(icon);
+        name.appendChild(link);
 
         li.textContent = "";
         li.classList.add("entry");
+        li.appendChild(name);
         li.appendChild(date);
-        li.appendChild(title);
 
         if (codes.length) {
           var tags = document.createElement("span");
@@ -469,7 +459,38 @@
         count++;
       });
 
-      if (count) list.classList.add("entry-list");
+      if (count) {
+        list.classList.add("entry-list");
+        var cols = document.createElement("div");
+        cols.className = "entry-cols";
+        cols.setAttribute("aria-hidden", "true");
+        cols.innerHTML = '<span>Name <i class="sort-mark">&#9650;</i></span><span>Date modified</span><span>Topics</span>';
+        list.parentNode.insertBefore(cols, list);
+      }
+    });
+
+    var folderSections = ["notes", "articles", "vulnhub", "tryhackme", "proving-grounds", "hack-the-box", "ctf-competitions", "open-source-research"];
+    folderSections.forEach(function (id) {
+      var heading = document.getElementById(id);
+      if (!heading) return;
+      heading.classList.add("folder-head");
+      var folder = document.createElement("span");
+      folder.className = "section-folder";
+      folder.setAttribute("aria-hidden", "true");
+      folder.innerHTML = '<svg viewBox="0 0 48 48"><use href="#i-folder"/></svg>';
+      heading.insertBefore(folder, heading.firstChild);
+
+      var next = heading.nextElementSibling;
+      while (next && !(next.tagName === "UL" && next.classList.contains("entry-list"))) {
+        next = next.nextElementSibling;
+      }
+      if (next) {
+        var total = next.querySelectorAll("li.entry").length;
+        var badge = document.createElement("span");
+        badge.className = "section-count";
+        badge.textContent = total + (total === 1 ? " item" : " items");
+        heading.appendChild(badge);
+      }
     });
   }
 
@@ -510,9 +531,6 @@
       content.scrollTo({ top: Math.max(0, top), behavior: reduceMotion.matches ? "auto" : "smooth" });
     });
   }
-
-  var openBlogBtn = $("#openBlog");
-  if (openBlogBtn) openBlogBtn.addEventListener("click", openBlog);
 
   if (isHome) {
     $$('a[href^="/#"], a[href^="#"]').forEach(function (link) {

@@ -10,7 +10,7 @@ title: Home
 Yo 👋 I'm **SENSEIXENUS**. I write up CTFs, take notes, and break things on purpose.
 
 * * *
-### Whoami:~#
+### Whoami
 * * *
 
 - **Name:** Ayejuyo Andrew Olumide
@@ -20,7 +20,7 @@ Yo 👋 I'm **SENSEIXENUS**. I write up CTFs, take notes, and break things on pu
 - **GitHub:** [SENSEiXENUS](https://github.com/SENSEiXENUS)
 
 * * *
-### **Notes:~#**
+### **Notes**
 * * *
 
 - [[August 01 2024]] [Notes](https://senseixenus.github.io/posts/Notes/Notes.html)
@@ -29,21 +29,21 @@ Yo 👋 I'm **SENSEIXENUS**. I write up CTFs, take notes, and break things on pu
   
 * * *
 
-### **Articles:~#**
+### **Articles**
 * * *
 
 - [[August 01 2024]] [Learning Rust](https://senseixenus.github.io/posts/Rust/Learning_Rust.html)
 
 * * *
 
-### **VulnHub:~#**
+### **VulnHub**
 * * *
 
 - [[August 01 2024]] [Chill Hack](https://senseixenus.github.io/posts/ctf/vulnhub/chillhack.html) ``Command Injection`` ``Port forwarding`` ``Docker breakout``
 
 * * *
 
-### **TryHackMe:~#**
+### **TryHackMe**
 * * *
 
 - [[Aug 14 2024]] [Dejavu](https://senseixenus.github.io/posts/ctf/THM/dejavu.html) ``Exiftool 12.23 RCE`` ``PATH-HIJACKING``
@@ -82,7 +82,7 @@ Yo 👋 I'm **SENSEIXENUS**. I write up CTFs, take notes, and break things on pu
 * * *
 
 
-### **Proving Grounds:~#**
+### **Proving Grounds**
 * * *
 
 - [[August 31 2024]] [Inclusiveness](https://senseixenus.github.io/posts/ctf/PG/inclusiveness.html) ``LFI2RCE`` ``PATH HIJACKING``
@@ -95,7 +95,7 @@ Yo 👋 I'm **SENSEIXENUS**. I write up CTFs, take notes, and break things on pu
   
 * * *
 
-### **Hack The Box:~#**
+### **Hack The Box**
 * * *
 
 - [[September 3 2024]] [BoardLight](https://senseixenus.github.io/posts/ctf/HTB/boardlight.html) ``Dolibarr 17.00`` ``ENLIGHTMENT_SYS``
@@ -118,7 +118,7 @@ Yo 👋 I'm **SENSEIXENUS**. I write up CTFs, take notes, and break things on pu
 
 * * *
 
-### **CTF Competitions:~#**
+### **CTF Competitions**
 * * *
 
 - [[August 04 2024]] [N00bzCTF](https://senseixenus.github.io/posts/ctf/n00bzctf/writeup.html)
@@ -148,7 +148,7 @@ Yo 👋 I'm **SENSEIXENUS**. I write up CTFs, take notes, and break things on pu
     
 * * *
 
-### **Open Source Research:~#**
+### **Open Source Research**
 
 * * *
 

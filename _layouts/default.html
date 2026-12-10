@@ -18,8 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-10k">
-  <noscript><style>.window.is-minimized{transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}.desktop-welcome{display:none!important}</style></noscript>
+  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-10l">
   {%- assign url_parts = page.url | split: '/' -%}
   {%- assign slug = url_parts | last | remove: '.html' | replace: '-', ' ' -%}
   {%- if slug == 'writeup' or slug == 'index' -%}
@@ -234,23 +233,6 @@
     </div>
 
     <div class="workspace">
-      {% if page.url == '/' %}
-      <aside class="desktop-welcome" id="desktopWelcome" aria-label="Welcome to the hideout">
-        <div class="dw-top">
-          <span class="dw-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
-          <div class="dw-id">
-            <strong>SENSEIXENUS</strong>
-            <span>Hack. Eat. Sleep. Repeat.</span>
-          </div>
-        </div>
-        <p class="dw-intro">CTF writeups, notes, and research from the hideout.</p>
-        <div class="dw-actions">
-          <button type="button" class="dw-btn primary" id="openBlog">Open Blog</button>
-          <a class="dw-btn" href="/#tryhackme">Latest Writeups</a>
-        </div>
-        <p class="dw-hint">Click <b>My Blog</b> on the desktop, or open the Start menu.</p>
-      </aside>
-      {% endif %}
       <main class="window" id="win" data-state="open">
         <header class="titlebar" id="titlebar" title="Double-click to maximize">
           <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
@@ -264,20 +246,6 @@
         </header>
 
         <div class="window-frame">
-          <div class="toolbar">
-            <div class="navbtns">
-              <button class="navbtn" type="button" id="btnBack" aria-label="Back" title="Back"><span class="arrow left"></span></button>
-              <button class="navbtn" type="button" id="btnFwd" aria-label="Forward" title="Forward"><span class="arrow right"></span></button>
-            </div>
-            <div class="addressbar">
-              <svg class="addr-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>
-              <span class="addr-text"><span class="addr-host">senseixenus.github.io</span><span class="addr-path">{{ page.url }}</span></span>
-              <span class="addr-go" aria-hidden="true"></span>
-            </div>
-            <button class="toolbtn" type="button" id="btnReload" aria-label="Refresh" title="Refresh">
-              <span class="g-refresh"></span>
-            </button>
-          </div>
 
           <div class="explorer">
             <aside class="sidebar" aria-label="Blog navigation">
@@ -304,16 +272,6 @@
                 <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
               </a>
 
-              <h2 class="side-head side-head-links"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg> Links </h2>
-              <a class="side-link" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg> GitHub
-              </a>
-              <a class="side-link" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg> Twitter / X
-              </a>
-              <a class="side-link" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
-                <svg class="si" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg> Resume
-              </a>
             </aside>
 
             <section class="content" id="content">
@@ -327,9 +285,12 @@
               </div>
               {% endif %}
               {% if page.url == '/' %}
-              <div class="hero-kicker">
-                <span class="hk-text" lang="ja">忍びの道</span>
-                <span class="hk-line" aria-hidden="true"></span>
+              <div class="explorer-path">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
+                <span>This PC</span>
+                <span class="ep-sep" aria-hidden="true">&rsaquo;</span>
+                <span>Blog</span>
+                <span class="ep-view">Details</span>
               </div>
               {% endif %}
               {% if page.url != '/' and page.title %}<h1 class="page-title">{{ page.title }}</h1>{% endif %}
@@ -385,11 +346,6 @@
             </section>
           </div>
 
-          <div class="statusbar">
-            <span class="status-left"><span class="status-dot"></span> Done</span>
-            <span class="status-mid">Internet</span>
-            <span class="status-right"><span class="lock"></span> Protected Mode: Off</span>
-          </div>
         </div>
       </main>
     </div>
@@ -406,18 +362,12 @@
       <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
       <span class="task-label">File Explorer</span>
     </button>
-    <a class="task task-link" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener" aria-label="GitHub profile">
-      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg>
-      <span class="task-label">GitHub</span>
-    </a>
 
     <div class="tray">
       <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
       </button>
-      <span class="tray-icon" title="Network"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-net"/></svg></span>
-      <span class="tray-icon" title="Volume"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vol"/></svg></span>
       <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
       <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
     </div>
@@ -431,13 +381,7 @@
       <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
       <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
       <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
-      <div class="sm-sep" aria-hidden="true"></div>
-      <a class="sm-item" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><span>Twitter / X</span></a>
-      <a class="sm-item" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
-      <div class="sm-sep" aria-hidden="true"></div>
-      <button class="sm-item sm-all" type="button" data-toast="All programs are already on the desktop, hacker.">
-        <span>All Programs</span><svg class="sm-chev" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chev"/></svg>
-      </button>
+      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
     </div>
     <div class="sm-right">
       <div class="sm-user">
@@ -445,10 +389,9 @@
         <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
       </div>
       <div class="sm-sep" aria-hidden="true"></div>
-      <a class="sm-rlink" href="/#notes">Notes</a>
-      <a class="sm-rlink" href="/#articles">Articles</a>
       <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
       <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
+      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
       <div class="sm-shutdown">
         <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
       </div>
@@ -482,6 +425,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/w7.js?v=2026-12-10e" defer></script>
+  <script src="/assets/js/w7.js?v=2026-12-10l" defer></script>
 </body>
 </html>
