@@ -1507,9 +1507,8 @@ html.dark .tray-toggle .icon-sun { display: block; color: #ffd18a; }
   -webkit-backdrop-filter: blur(24px) saturate(150%);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px) scale(.98);
+  transform: translateY(8px) scale(.99);
   transform-origin: bottom left;
-  transition: opacity .16s ease, transform .16s ease, visibility .16s;
 }
 
 .start-menu.is-open {
@@ -1588,7 +1587,7 @@ html.dark .tray-toggle .icon-sun { display: block; color: #ffd18a; }
 
 .sm-usertext { min-width: 0; line-height: 1.15; }
 .sm-usertext strong { display: block; font-size: 12px; color: #0b3557; text-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
-.sm-usertext small { display: block; margin-top: 2px; font-size: 9.5px; color: #46647d; word-break: break-all; }
+.sm-usertext small { display: block; margin-top: 2px; font-size: 9.5px; color: #46647d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .sm-rlink {
   display: block;
