@@ -4,27 +4,27 @@ title: Home
 ---
 
 * * *
-### Welcome To My Cyber Security Blog, L33TS
+### Welcome to the Hideout, L33TS
 * * *
 
-Yo 👋, Welcome To My Cyber Security Blog I'm SENSEIXENUS. I Post Different Hacking Tricks, Writeups, Articles, Any Stuffs Related To Hacking That I Learn 😉. 
+Yo 👋 I'm **SENSEIXENUS**. I write up CTFs, take notes, and break things on purpose.
 
 * * *
 ### Whoami:~#
 * * *
 
-- **My Name:**    `Ayejuyo Andrew Olumide`
-- **Also Known As:** `SENSEIXENUS`
-- **What Do I Do:**  `CTF | Ethical Hacking | Penetration Testing`
-- **Twitter:** `https://twitter.com/sense1xenus`
-- **Github:** `https://github.com/SENSEiXENUS`
+- **Name:** Ayejuyo Andrew Olumide
+- **Handle:** SENSEIXENUS
+- **Focus:** CTF · Ethical Hacking · Penetration Testing
+- **Twitter:** [@sense1xenus](https://twitter.com/sense1xenus)
+- **GitHub:** [SENSEiXENUS](https://github.com/SENSEiXENUS)
 
 * * *
 ### **Notes:~#**
 * * *
 
 - [[August 01 2024]] [Notes](https://senseixenus.github.io/posts/Notes/Notes.html)
-- [[June 11 2025]] [Portforwarding cheatsheet](https://senseixenus.github.io/posts/Notes/Port_Forwarding/Cheatsheet.html)
+- [[June 11 2025]] [Port Forwarding Cheatsheet](https://senseixenus.github.io/posts/Notes/Port_Forwarding/Cheatsheet.html)
 - [[August 16 2024]] [Everything Windows](https://senseixenus.github.io/posts/Windows/Learning-Windows.html)
   
 * * *
@@ -36,14 +36,14 @@ Yo 👋, Welcome To My Cyber Security Blog I'm SENSEIXENUS. I Post Different Hac
 
 * * *
 
-### **Vulnhub:~#**
+### **VulnHub:~#**
 * * *
 
 - [[August 01 2024]] [Chill Hack](https://senseixenus.github.io/posts/ctf/vulnhub/chillhack.html) ``Command Injection`` ``Port forwarding`` ``Docker breakout``
 
 * * *
 
-### **Tryhackme:~#**
+### **TryHackMe:~#**
 * * *
 
 - [[Aug 14 2024]] [Dejavu](https://senseixenus.github.io/posts/ctf/THM/dejavu.html) ``Exiftool 12.23 RCE`` ``PATH-HIJACKING``
@@ -70,14 +70,14 @@ Yo 👋, Welcome To My Cyber Security Blog I'm SENSEIXENUS. I Post Different Hac
 - [[Nov 7 2024]] [LondonBridge](https://senseixenus.github.io/posts/ctf/THM/LondonBridge.html) `SSRF` `Overlayfs`
 - [[Nov 12 2024]] [Creative](https://senseixenus.github.io/posts/ctf/THM/Creative.html) `SSRF` `LD_PRELOAD`
 - [[Nov 18 2024]] [Plotted](https://senseixenus.github.io/posts/ctf/THM/plotted.html) `TOMS 1.0 RCE` `Cron jobs` `doas rule` `openssl`
-- [[Nov 23 2024]] [Hammer](https://senseixenus.github.io/posts/ctf/THM/plotted.html) `Rate-Limiting bypass` `Jwt forgery`
+- [[Nov 23 2024]] [Hammer](https://senseixenus.github.io/posts/ctf/THM/hammer.html) `Rate-Limiting bypass` `Jwt forgery`
 - [[Nov 25 2024]] [Include](https://senseixenus.github.io/posts/ctf/THM/include.html) `Broken Access Control` `SSRF` `LFI2RCE`
 - [[Nov 26 2024]] [Expose](https://senseixenus.github.io/posts/ctf/THM/expose.html) `SQLI` `LFI` `Upload bypass` `SUID`
 - [[Dec 5 2024]] [New YorkFlankees](https://senseixenus.github.io/posts/ctf/THM/newyorkflankees.html) `Padding Oracle Attack` `Command Injection` `Writeable Docker daemon`
 - [[Dec 6 2024]] [Cyberlens](https://senseixenus.github.io/posts/ctf/THM/cyberlens.html) `Apache Tika` `RDP` `AlwaysInstallElevated`
 - [[Dec 8 2024]] [Opacity](https://senseixenus.github.io/posts/ctf/THM/Opacity.html) `File Upload bypass` `Kdbx` `Php lib hijacking`
 - [[Jan 1 2025]] [Valley](https://senseixenus.github.io/posts/ctf/THM/valley.html) `Reused credentials` `Wireshark` `python library hijacking`
-- [[March 6 2025] [Silver-Platter](https://senseixenus.github.io/posts/ctf/THM/silver-platter.html) `Username enumeration` `Silverpeas Auth bypass` `Exposed credentials` `sudo`
+- [[March 6 2025]] [Silver-Platter](https://senseixenus.github.io/posts/ctf/THM/silver-platter.html) `Username enumeration` `Silverpeas Auth bypass` `Exposed credentials` `sudo`
   
 * * *
 
@@ -95,12 +95,12 @@ Yo 👋, Welcome To My Cyber Security Blog I'm SENSEIXENUS. I Post Different Hac
   
 * * *
 
-### **HACKTHEBOX:~#**
+### **Hack The Box:~#**
 * * *
 
 - [[September 3 2024]] [BoardLight](https://senseixenus.github.io/posts/ctf/HTB/boardlight.html) ``Dolibarr 17.00`` ``ENLIGHTMENT_SYS``
 - [[September 3 2024]] [PermX](https://senseixenus.github.io/posts/ctf/HTB/permx.html) ``Chamilo RCE`` ``SETFACL``
-- [[September 12 2024] [Editorial](https://senseixenus.github.io/posts/ctf/HTB/editorial.html) ``SSRF`` ``GIT`` ``GITPYTHON clone_from() RCE``
+- [[September 12 2024]] [Editorial](https://senseixenus.github.io/posts/ctf/HTB/editorial.html) ``SSRF`` ``GIT`` ``GITPYTHON clone_from() RCE``
 - [[September 13 2024]] [Greenhorn](https://senseixenus.github.io/posts/ctf/HTB/greenhorn.html) ``PLUCK CMS`` ``DEPIX``
 - [[September 20 2024]] [Cap](https://senseixenus.github.io/posts/ctf/HTB/cap.html) ``Pcap Analysis`` ``Capabilities``
 - [[February 19 2025]] [Titanic](https://senseixenus.github.io/posts/ctf/HTB/titanic.html) ``Path Traversal`` ``Gitea`` ``Pbkdf2 Cracking`` ``Image Magick Code Execution``
@@ -118,7 +118,7 @@ Yo 👋, Welcome To My Cyber Security Blog I'm SENSEIXENUS. I Post Different Hac
 
 * * *
 
-### **CTF competitions:~#**
+### **CTF Competitions:~#**
 * * *
 
 - [[August 04 2024]] [N00bzCTF](https://senseixenus.github.io/posts/ctf/n00bzctf/writeup.html)
@@ -148,7 +148,7 @@ Yo 👋, Welcome To My Cyber Security Blog I'm SENSEIXENUS. I Post Different Hac
     
 * * *
 
-### **Open Source Research~#**
+### **Open Source Research:~#**
 
 * * *
 

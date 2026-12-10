@@ -1,0 +1,12 @@
+{%- assign p_parts = include.p.url | split: '/' -%}
+{%- assign p_cat = p_parts[3] -%}
+{%- assign p_slug = p_parts | last | remove: '.html' | replace: '-', ' ' | replace: '_', ' ' -%}
+{%- if p_slug == 'writeup' or p_slug == 'index' -%}
+  {%- assign p_parent_parts = p_parts | pop -%}
+  {%- assign p_slug = p_parent_parts | last | replace: '-', ' ' | replace: '_', ' ' -%}
+{%- endif -%}
+<a class="mw-card" href="{{ include.p.url }}" title="{{ p_slug }}">
+  <span class="mw-tag">{{ p_cat }}</span>
+  <span class="mw-title">{{ p_slug }}</span>
+  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
+</a>

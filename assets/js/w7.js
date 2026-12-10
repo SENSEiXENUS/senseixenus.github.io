@@ -1,0 +1,508 @@
+(function () {
+  "use strict";
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var win = $("#win");
+  var startBtn = $("#startBtn");
+  var startMenu = $("#startMenu");
+  var taskWin = $("#taskWin");
+  var closeModal = $("#closeModal");
+  var shutdownScreen = $("#shutdownScreen");
+  var toastEl = $("#toast");
+  var toastTimer = null;
+  var content = $("#content");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ----------------------------------------------------------
+     Taskbar clock
+     ---------------------------------------------------------- */
+
+  var timeEl = $("#clockTime");
+  var dateEl = $("#clockDate");
+
+  function tick() {
+    var now = new Date();
+    var time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+    var date = now.toLocaleDateString("en-US", { month: "numeric", day: "numeric", year: "numeric" });
+    if (timeEl) timeEl.textContent = time;
+    if (dateEl) {
+      dateEl.textContent = date;
+      dateEl.title = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    }
+  }
+
+  tick();
+  window.setInterval(tick, 15000);
+
+  /* ----------------------------------------------------------
+     Storm mode + hail canvas
+     ---------------------------------------------------------- */
+
+  var themeToggle = $("#themeToggle");
+  var hailCanvas = $("#hail");
+  var hailCtx = hailCanvas ? hailCanvas.getContext("2d") : null;
+  var hailParticles = [];
+  var hailRaf = null;
+  var hailLast = 0;
+  var hailW = 0;
+  var hailH = 0;
+
+  function isDark() {
+    return document.documentElement.classList.contains("dark");
+  }
+
+  function syncThemeButton() {
+    if (!themeToggle) return;
+    var dark = isDark();
+    themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeToggle.setAttribute("aria-label", dark ? "Switch to daylight mode" : "Switch to storm mode");
+    themeToggle.setAttribute("title", dark ? "Daylight mode" : "Storm mode");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#04101c" : "#0a1a33");
+  }
+
+  function storeTheme(dark) {
+    try { localStorage.setItem("sensei-theme", dark ? "dark" : "light"); } catch (err) {}
+  }
+
+  function hailResize() {
+    if (!hailCanvas || !hailCtx) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var rect = hailCanvas.getBoundingClientRect();
+    hailW = Math.max(1, rect.width);
+    hailH = Math.max(1, rect.height);
+    hailCanvas.width = Math.round(hailW * dpr);
+    hailCanvas.height = Math.round(hailH * dpr);
+    hailCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function makeHailParticle(resetY) {
+    var stone = Math.random() < 0.56;
+    return {
+      x: Math.random() * (hailW + 160) - 80,
+      y: resetY ? -20 - Math.random() * 90 : Math.random() * hailH,
+      z: 0.5 + Math.random() * 0.85,
+      len: 6 + Math.random() * 11,
+      speed: 260 + Math.random() * 420,
+      wind: -30 - Math.random() * 100,
+      alpha: 0.14 + Math.random() * 0.3,
+      size: 1.1 + Math.random() * 2.1,
+      stone: stone
+    };
+  }
+
+  function hailSeed() {
+    if (!hailW || !hailH) hailResize();
+    var count = Math.max(40, Math.min(110, Math.round((hailW * hailH) / 15500)));
+    hailParticles = [];
+    for (var i = 0; i < count; i++) hailParticles.push(makeHailParticle(false));
+  }
+
+  function hailTick(now) {
+    if (!hailCtx) return;
+    var dt = Math.min(0.05, (now - hailLast) / 1000 || 0.016);
+    hailLast = now;
+    hailCtx.clearRect(0, 0, hailW, hailH);
+    hailCtx.lineCap = "round";
+    hailCtx.shadowBlur = 7;
+    hailCtx.shadowColor = "rgba(190, 230, 255, .5)";
+
+    for (var i = 0; i < hailParticles.length; i++) {
+      var p = hailParticles[i];
+      p.y += p.speed * p.z * dt;
+      p.x += p.wind * p.z * dt;
+
+      if (p.y > hailH + 30 || p.x < -100 || p.x > hailW + 100) {
+        hailParticles[i] = makeHailParticle(true);
+        continue;
+      }
+
+      if (p.stone) {
+        hailCtx.fillStyle = "rgba(196, 232, 255, " + (p.alpha * 0.22) + ")";
+        hailCtx.beginPath();
+        hailCtx.arc(p.x, p.y, p.size * p.z * 2.1, 0, Math.PI * 2);
+        hailCtx.fill();
+        hailCtx.fillStyle = "rgba(236, 249, 255, " + p.alpha + ")";
+        hailCtx.beginPath();
+        hailCtx.arc(p.x, p.y, p.size * p.z, 0, Math.PI * 2);
+        hailCtx.fill();
+      } else {
+        hailCtx.strokeStyle = "rgba(215, 241, 255, " + p.alpha + ")";
+        hailCtx.lineWidth = Math.max(0.7, p.size * p.z * 0.8);
+        hailCtx.beginPath();
+        hailCtx.moveTo(p.x, p.y);
+        hailCtx.lineTo(p.x - p.wind * 0.018, p.y - p.len * p.z);
+        hailCtx.stroke();
+
+        hailCtx.fillStyle = "rgba(255, 255, 255, " + Math.min(0.72, p.alpha + 0.18) + ")";
+        hailCtx.beginPath();
+        hailCtx.arc(p.x, p.y, Math.max(0.7, p.size * 0.9), 0, Math.PI * 2);
+        hailCtx.fill();
+      }
+    }
+
+    if (!reduceMotion.matches) hailRaf = window.requestAnimationFrame(hailTick);
+  }
+
+  function startHail() {
+    if (!hailCanvas || !hailCtx || hailRaf) return;
+    hailResize();
+    if (!hailParticles.length) hailSeed();
+    hailLast = performance.now();
+    hailRaf = window.requestAnimationFrame(hailTick);
+  }
+
+  function stopHail() {
+    if (hailRaf) window.cancelAnimationFrame(hailRaf);
+    hailRaf = null;
+    if (hailCtx) hailCtx.clearRect(0, 0, hailW, hailH);
+  }
+
+  function setTheme(dark, persist) {
+    document.documentElement.classList.toggle("dark", dark);
+    if (persist) storeTheme(dark);
+    syncThemeButton();
+    startHail();
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () { setTheme(!isDark(), true); });
+  }
+
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (event) {
+    var saved = null;
+    try { saved = localStorage.getItem("sensei-theme"); } catch (err) {}
+    if (!saved) setTheme(event.matches, false);
+  });
+
+  reduceMotion.addEventListener("change", function () {
+    if (reduceMotion.matches) stopHail();
+    else if (isDark()) startHail();
+  });
+
+  window.addEventListener("resize", function () {
+    hailResize();
+    if (reduceMotion.matches && hailCtx) {
+      hailLast = performance.now();
+      hailTick(hailLast);
+      hailRaf = null;
+    }
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      stopHail();
+    } else {
+      startHail();
+    }
+  });
+
+  syncThemeButton();
+  startHail();
+
+  /* ----------------------------------------------------------
+     Start menu
+     ---------------------------------------------------------- */
+
+  function setStart(open) {
+    if (!startMenu || !startBtn) return;
+    startMenu.classList.toggle("is-open", open);
+    startMenu.setAttribute("aria-hidden", open ? "false" : "true");
+    startBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  if (startBtn) {
+    startBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setStart(!startMenu.classList.contains("is-open"));
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!startMenu || !startMenu.classList.contains("is-open")) return;
+    if (startMenu.contains(e.target) || (startBtn && startBtn.contains(e.target))) return;
+    setStart(false);
+  });
+
+  /* ----------------------------------------------------------
+     Window controls
+     ---------------------------------------------------------- */
+
+  function setMinimized(min) {
+    if (!win) return;
+    win.classList.toggle("is-minimized", min);
+    if (taskWin) taskWin.classList.toggle("is-open", !min);
+  }
+
+  function toggleMinimized() {
+    if (!win) return;
+    setMinimized(!win.classList.contains("is-minimized"));
+  }
+
+  function toggleMaximized() {
+    var maxed = document.body.classList.toggle("win-max");
+    var btn = $("#btnMax");
+    if (btn) btn.setAttribute("aria-label", maxed ? "Restore down" : "Maximize");
+    if (win && win.classList.contains("is-minimized")) setMinimized(false);
+  }
+
+  var btnMin = $("#btnMin");
+  var btnMax = $("#btnMax");
+  var btnClose = $("#btnClose");
+
+  if (btnMin) btnMin.addEventListener("click", function () { setMinimized(true); });
+  if (btnMax) btnMax.addEventListener("click", toggleMaximized);
+  if (btnClose) {
+    btnClose.addEventListener("click", function () {
+      if (!closeModal) return;
+      closeModal.classList.add("is-open");
+      closeModal.setAttribute("aria-hidden", "false");
+      var primary = $("#confirmMin");
+      if (primary) primary.focus();
+    });
+  }
+
+  if (taskWin) taskWin.addEventListener("click", toggleMinimized);
+
+  var showDesktop = $("#showDesktop");
+  if (showDesktop) showDesktop.addEventListener("click", function () { setMinimized(true); });
+
+  var titlebar = $("#titlebar");
+  if (titlebar) {
+    titlebar.addEventListener("dblclick", function (e) {
+      if (e.target.closest(".window-controls")) return;
+      toggleMaximized();
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Close dialog
+     ---------------------------------------------------------- */
+
+  function hideCloseModal() {
+    if (!closeModal) return;
+    closeModal.classList.remove("is-open");
+    closeModal.setAttribute("aria-hidden", "true");
+  }
+
+  $$("[data-close-modal]").forEach(function (el) {
+    el.addEventListener("click", hideCloseModal);
+  });
+
+  if (closeModal) {
+    closeModal.addEventListener("click", function (e) {
+      if (e.target === closeModal) hideCloseModal();
+    });
+  }
+
+  var confirmMin = $("#confirmMin");
+  if (confirmMin) {
+    confirmMin.addEventListener("click", function () {
+      hideCloseModal();
+      setMinimized(true);
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Toolbar navigation
+     ---------------------------------------------------------- */
+
+  var btnBack = $("#btnBack");
+  var btnFwd = $("#btnFwd");
+  var btnReload = $("#btnReload");
+
+  if (btnBack) {
+    btnBack.disabled = window.history.length <= 1;
+    btnBack.addEventListener("click", function () { window.history.back(); });
+  }
+  if (btnFwd) btnFwd.addEventListener("click", function () { window.history.forward(); });
+  if (btnReload) btnReload.addEventListener("click", function () { window.location.reload(); });
+
+  /* ----------------------------------------------------------
+     Toast balloon
+     ---------------------------------------------------------- */
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove("is-show");
+    }, 3400);
+  }
+
+  $$("[data-toast]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      showToast(el.getAttribute("data-toast"));
+    });
+  });
+
+  /* ----------------------------------------------------------
+     Shut down easter egg
+     ---------------------------------------------------------- */
+
+  var shutdownBtn = $("#shutdownBtn");
+  var restartBtn = $("#restartBtn");
+  var shutdownTimers = [];
+
+  function openShutdown() {
+    if (!shutdownScreen) return;
+    setStart(false);
+    shutdownScreen.classList.add("is-open");
+    shutdownScreen.classList.remove("is-done");
+    shutdownScreen.setAttribute("aria-hidden", "false");
+    var text = $("#shutdownText");
+    if (text) text.textContent = "Shutting down\u2026";
+    if (restartBtn) restartBtn.hidden = true;
+
+    shutdownTimers.push(window.setTimeout(function () {
+      shutdownScreen.classList.add("is-done");
+      if (text) text.textContent = "It\u2019s now safe to keep hacking.";
+      if (restartBtn) {
+        restartBtn.hidden = false;
+        restartBtn.focus();
+      }
+    }, 2200));
+  }
+
+  function closeShutdown() {
+    if (!shutdownScreen) return;
+    shutdownTimers.forEach(window.clearTimeout);
+    shutdownTimers = [];
+    shutdownScreen.classList.remove("is-open", "is-done");
+    shutdownScreen.setAttribute("aria-hidden", "true");
+    if (restartBtn) restartBtn.hidden = true;
+  }
+
+  if (shutdownBtn) shutdownBtn.addEventListener("click", openShutdown);
+  if (restartBtn) {
+    restartBtn.addEventListener("click", function () {
+      closeShutdown();
+      window.location.reload();
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Keyboard support
+     ---------------------------------------------------------- */
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (shutdownScreen && shutdownScreen.classList.contains("is-open")) {
+        closeShutdown();
+        return;
+      }
+      if (closeModal && closeModal.classList.contains("is-open")) {
+        hideCloseModal();
+        return;
+      }
+      setStart(false);
+    }
+  });
+
+  /* ----------------------------------------------------------
+     Homepage date/topic rows
+     ---------------------------------------------------------- */
+
+  var MONTHS = {
+    jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
+    jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12
+  };
+
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+  function formatEntryDate(raw) {
+    var cleaned = raw
+      .replace(/[\[\]]/g, " ")
+      .replace(/(\d+)(st|nd|rd|th)/gi, "$1")
+      .replace(/\s+/g, " ")
+      .trim();
+    var match = cleaned.match(/^([A-Za-z]+)\s+(?:(\d{1,2})\s+)?(\d{4})$/);
+    if (match) {
+      var month = MONTHS[match[1].slice(0, 4).toLowerCase()] || MONTHS[match[1].slice(0, 3).toLowerCase()];
+      if (month) {
+        var day = match[2] ? parseInt(match[2], 10) : 1;
+        return match[3] + "." + pad2(month) + "." + pad2(day);
+      }
+    }
+    return cleaned;
+  }
+
+  function enhanceEntryLists() {
+    if (!content || !document.body.classList.contains("is-home")) return;
+
+    Array.prototype.forEach.call(content.querySelectorAll("ul"), function (list) {
+      var count = 0;
+
+      Array.prototype.forEach.call(list.children, function (li) {
+        if (li.tagName !== "LI") return;
+
+        var link = li.querySelector("a");
+        if (!link) return;
+
+        var match = (li.textContent || "").match(/\[\[?([^\]]+?)\]\]?/);
+        if (!match || !/\d{4}/.test(match[1])) return;
+
+        var rawDate = match[1].replace(/\s+/g, " ").trim();
+        var codes = Array.prototype.slice.call(li.querySelectorAll("code"));
+
+        var date = document.createElement("span");
+        date.className = "entry-date";
+        date.textContent = formatEntryDate(rawDate);
+        date.title = rawDate;
+
+        var title = document.createElement("span");
+        title.className = "entry-title";
+        title.appendChild(link);
+
+        li.textContent = "";
+        li.classList.add("entry");
+        li.appendChild(date);
+        li.appendChild(title);
+
+        if (codes.length) {
+          var tags = document.createElement("span");
+          tags.className = "entry-tags";
+          codes.forEach(function (code) { tags.appendChild(code); });
+          li.appendChild(tags);
+        }
+
+        count++;
+      });
+
+      if (count) list.classList.add("entry-list");
+    });
+  }
+
+  enhanceEntryLists();
+
+  var toTop = $("#toTop");
+  if (toTop && content) {
+    toTop.addEventListener("click", function () {
+      content.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Content enhancements
+     ---------------------------------------------------------- */
+
+  $$(".content img").forEach(function (img, i) {
+    img.loading = i < 2 ? "eager" : "lazy";
+    img.decoding = "async";
+  });
+
+  $$(".content a[href^='http']").forEach(function (link) {
+    try {
+      if (new URL(link.href).hostname !== window.location.hostname) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+    } catch (err) {
+      /* ignore malformed URLs */
+    }
+  });
+})();

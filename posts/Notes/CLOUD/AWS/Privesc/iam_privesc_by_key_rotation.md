@@ -27,7 +27,7 @@ aws iam list-access-keys --user-name <username> --profile key_rotation | jq
 - Finally deleting it-:
 
 ```bash
-aws iam delete-access-key --user-name admin_ --access-key-id AKIA4TCVBDXKSZGBT75K --profile key_rotation | jq
+aws iam delete-access-key --user-name admin_ --access-key-id <ACCESS_KEY_ID> --profile key_rotation | jq
 ```
 - Creating a new  access-key-:
 
