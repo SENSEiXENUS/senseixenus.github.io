@@ -31,3 +31,53 @@ syscall
 hellostring:  .ascii "Hello, World"
 hellolen: . - hellostring
 ```
+
+- Call stack with `call` and `ret`-:
+
+```assembly
+;#---------------------
+;#  GNU Assembler file
+;#  Function calls demo
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+
+_start:
+call print_hello
+jmp return_exit 
+# exit
+
+return_exit:
+jmp exit
+
+exit:
+mov rax, 60
+xor rdi, rdi
+syscall
+
+print_hello:
+mov rax, 1
+mov rdi, 1
+lea rsi, [s1]
+lea rdx, [s1_len]
+syscall
+call print_hello2
+nop
+ret
+
+print_hello2:
+mov rax, 1
+mov rdi, 1
+lea rsi, [s2]
+lea rdx, [s2_len]
+syscall
+ret
+
+.data 
+s1: .ascii "Hello, World\n"
+s1_len = . - s1
+
+s2: .ascii "Welcome Baby"
+s2_len = . - s2
+```
