@@ -122,3 +122,51 @@ exit:
 s1: .ascii "This is 3"
 s1_len = . - s1
 ```
+
+- Compound Condition covers logical statements having two or more statements:
+
+```assembly
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+
+mov rax, 3
+
+cmp rax, 3
+jle exit 
+cmp rax, 5
+je exit
+
+/*mov rax, 0
+
+compare:
+cmp rax, 200
+jge exit
+inc rax
+jmp compare*/
+
+print:
+mov rax, 1
+mov rdi, 1
+lea rsi, [s1]
+lea rdx, [s1_len]
+syscall
+call exit
+nop
+
+
+exit:
+ int3
+ mov rax, 60
+ xor rdi, rdi
+ syscall
+
+.data
+s1: .ascii "This is 3"
+s1_len = . - s1
+```
