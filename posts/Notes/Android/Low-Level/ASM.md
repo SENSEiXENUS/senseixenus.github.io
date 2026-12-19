@@ -81,3 +81,44 @@ s1_len = . - s1
 s2: .ascii "Welcome Baby"
 s2_len = . - s2
 ```
+
+- Using `cmp` for loop-:
+
+```assembly
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+
+mov rax, 0
+
+compare:
+cmp rax, 200
+jge exit
+inc rax
+jmp compare
+
+print:
+mov rax, 1
+mov rdi, 1
+lea rsi, [s1]
+lea rdx, [s1_len]
+syscall
+call exit
+nop
+
+
+exit:
+ int3
+ mov rax, 60
+ xor rdi, rdi
+ syscall
+
+.data
+s1: .ascii "This is 3"
+s1_len = . - s1
+```
