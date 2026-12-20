@@ -170,3 +170,43 @@ exit:
 s1: .ascii "This is 3"
 s1_len = . - s1
 ```
+
+- Passing arguments in a function, the convention is the `System V ABI`-:
+
+```assembly
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+
+lea rdi, [s2]
+call _strlen
+
+exit:
+mov rax, 60
+xor rdi, rdi
+syscall
+
+_strlen:
+  mov rax,rdi
+loop:
+ mov bl, [rax]
+ cmp bl, 0
+ je _strlen_exit
+ inc rbx
+ inc rax
+ jmp loop
+_strlen_exit:
+ mov rax, rbx
+ ret
+
+.data
+s1: .asciz "hello world"
+s2: .asciz "Welcome\0bObetches"
+s3: .string "Hello Blucher"
+```
+
