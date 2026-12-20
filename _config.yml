@@ -4,6 +4,9 @@ show_downloads: false
 show_repo: false
 future: true
 
+markdown: kramdown
+highlighter: rouge
+
 plugins:
   - jekyll-sitemap
   - jekyll-optional-front-matter

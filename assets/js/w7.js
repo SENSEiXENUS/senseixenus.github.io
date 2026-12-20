@@ -584,4 +584,86 @@
       /* ignore malformed URLs */
     }
   });
+
+  /* ----------------------------------------------------------
+     Code blocks: language label + clipboard copy
+     ---------------------------------------------------------- */
+
+  function legacyCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (err) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+
+  function getCodeLang(el) {
+    var match = (el.className || "").match(/language-([a-z0-9_+#.-]+)/i);
+    return match ? match[1] : "";
+  }
+
+  function attachCodeChrome(wrap, codeEl, lang) {
+    var plain = !lang || /^(plaintext|text|txt|none)$/i.test(lang);
+    if (!plain) wrap.setAttribute("data-lang", lang);
+    wrap.classList.add("code-block", "has-copy");
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "code-copy";
+    btn.setAttribute("aria-label", "Copy code to clipboard");
+    btn.title = "Copy";
+    btn.innerHTML =
+      '<svg class="cc-clip" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path fill="currentColor" d="M9 3h6a2 2 0 0 1 2 2v1h1.5A1.5 1.5 0 0 1 20 7.5v12A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-12A1.5 1.5 0 0 1 5.5 6H7V5a2 2 0 0 1 2-2zm0 3h6V5H9v1z"/></svg>' +
+      '<svg class="cc-check" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>';
+
+    var timer = null;
+    btn.addEventListener("click", function () {
+      var text = codeEl.innerText;
+      var done = function () {
+        btn.classList.add("is-copied");
+        btn.setAttribute("aria-label", "Copied");
+        btn.title = "Copied";
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+          btn.classList.remove("is-copied");
+          btn.setAttribute("aria-label", "Copy code to clipboard");
+          btn.title = "Copy";
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+      } else {
+        legacyCopy(text, done);
+      }
+    });
+
+    wrap.appendChild(btn);
+  }
+
+  /* Rouge-highlighted blocks:
+     <div class="language-bash highlighter-rouge"><div class="highlight"><pre>... */
+  $$(".content div.highlighter-rouge").forEach(function (block) {
+    var codeEl = block.querySelector("code");
+    if (!codeEl) return;
+    attachCodeChrome(block, codeEl, getCodeLang(block) || getCodeLang(codeEl));
+  });
+
+  /* Fence languages Rouge doesn't know are emitted as a bare
+     <pre><code class="language-xxx">; wrap them so they get the
+     same language label + copy button. */
+  $$(".content pre > code[class*='language-']").forEach(function (codeEl) {
+    var pre = codeEl.parentNode;
+    if (!pre || pre.closest(".highlighter-rouge")) return;
+    var wrap = document.createElement("div");
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    attachCodeChrome(wrap, codeEl, getCodeLang(codeEl));
+  });
 })();
