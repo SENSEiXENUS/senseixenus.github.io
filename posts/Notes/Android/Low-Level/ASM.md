@@ -309,3 +309,23 @@ s1: .asciz "hello world\n"
 s1_len =  . - s1
 s2: .asciz "Sensei Slaps"
 ```
+
+- Multiply wirh `mul` and `imul`, `rax` is the implicit value in `mul` as it requires only a register and forces it to hold the result. `imul` allows two registers as seen below.
+
+```assembly
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+
+mov rax, 3
+mov rbx, 2
+mov rdx, 10
+
+mul rdx
+imul rdx,rbx
+```
