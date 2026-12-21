@@ -1322,6 +1322,62 @@ body.win-max #btnMax .g-max::before {
 .content .highlight .hll { background: rgba(127, 176, 255, .12); }
 .content .highlight .w { color: transparent; }
 
+/* highlight.js fallback tokens (plain/aliased fences) -------- */
+
+.content .highlight .hljs-comment,
+.content .highlight .hljs-quote { color: #7089a1; font-style: italic; }
+
+.content .highlight .hljs-keyword,
+.content .highlight .hljs-selector-tag,
+.content .highlight .hljs-literal,
+.content .highlight .hljs-doctag { color: #7fb0ff; }
+
+.content .highlight .hljs-section,
+.content .highlight .hljs-name,
+.content .highlight .hljs-selector-id,
+.content .highlight .hljs-selector-class { color: #ff8f7a; }
+
+.content .highlight .hljs-string,
+.content .highlight .hljs-regexp,
+.content .highlight .hljs-addition,
+.content .highlight .hljs-attribute,
+.content .highlight .hljs-meta .hljs-string { color: #8fd98f; }
+
+.content .highlight .hljs-number,
+.content .highlight .hljs-symbol,
+.content .highlight .hljs-bullet,
+.content .highlight .hljs-variable,
+.content .highlight .hljs-template-variable,
+.content .highlight .hljs-link,
+.content .highlight .hljs-selector-attr,
+.content .highlight .hljs-selector-pseudo { color: #f2b56b; }
+
+.content .highlight .hljs-title,
+.content .highlight .hljs-title.class_,
+.content .highlight .hljs-title.function_,
+.content .highlight .hljs-function .hljs-title { color: #74d0ff; }
+
+.content .highlight .hljs-built_in,
+.content .highlight .hljs-type,
+.content .highlight .hljs-class .hljs-title { color: #c9a6ff; }
+
+.content .highlight .hljs-attr,
+.content .highlight .hljs-property,
+.content .highlight .hljs-params { color: #cfe0f0; }
+
+.content .highlight .hljs-meta,
+.content .highlight .hljs-meta .hljs-keyword { color: #f2b56b; }
+
+.content .highlight .hljs-tag { color: #9fb3c6; }
+.content .highlight .hljs-tag .hljs-name { color: #ff8f7a; }
+.content .highlight .hljs-tag .hljs-attr { color: #e8c14a; }
+.content .highlight .hljs-deletion { color: #ff8f8f; }
+.content .highlight .hljs-emphasis { font-style: italic; }
+.content .highlight .hljs-strong { font-weight: 700; }
+.content .highlight .hljs-punctuation,
+.content .highlight .hljs-operator { color: #9fd0ff; }
+.content .highlight code.hljs { background: none; padding: 0; }
+
 .content kbd {
   display: inline-block;
   padding: 1px 6px;

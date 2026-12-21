@@ -586,8 +586,43 @@
   });
 
   /* ----------------------------------------------------------
-     Code blocks: language label + clipboard copy
+     Code blocks: language label, highlight.js fallback + copy
      ---------------------------------------------------------- */
+
+  var CODE_LANG_ALIASES = {
+    python3: "python", py: "python",
+    js: "javascript", node: "javascript", nodejs: "javascript",
+    sh: "bash", zsh: "bash", shell: "bash",
+    golang: "go", yml: "yaml", conf: "ini",
+    pwsh: "powershell", ps1: "powershell",
+    cmd: "dos", bat: "dos",
+    docker: "dockerfile",
+    asm: "x86asm", assembly: "x86asm",
+    md: "markdown", html: "xml", htm: "xml",
+    sol: "javascript", solidity: "javascript",
+    cs: "csharp", ts: "typescript",
+    url: "http", ldap: "http",
+    sqlite: "sql", sqlite3: "sql",
+    prisma: "javascript"
+  };
+
+  var CODE_LANG_LABELS = {
+    python3: "python", js: "javascript", nodejs: "javascript",
+    pwsh: "powershell", ps1: "powershell",
+    cmd: "cmd", docker: "dockerfile",
+    asm: "asm", assembly: "asm",
+    golang: "go", sol: "solidity", solidity: "solidity",
+    html: "html", md: "markdown"
+  };
+
+  var AUTO_HLJS_SUBSET = [
+    "bash", "python", "javascript", "typescript", "php", "sql", "http",
+    "powershell", "dockerfile", "json", "yaml", "xml", "css", "java",
+    "c", "cpp", "csharp", "ruby", "go", "rust", "nginx", "apache",
+    "dos", "x86asm", "markdown", "ini", "makefile", "kotlin", "graphql"
+  ];
+
+  var codeHighlightJobs = [];
 
   function legacyCopy(text, done) {
     var ta = document.createElement("textarea");
@@ -607,9 +642,58 @@
     return match ? match[1] : "";
   }
 
+  function normalizeCodeLang(lang) {
+    if (!window.hljs || !lang) return "";
+    var key = String(lang).toLowerCase().replace(/^language-/, "");
+    var mapped = CODE_LANG_ALIASES[key] || key;
+    return window.hljs.getLanguage(mapped) ? mapped : "";
+  }
+
+  function setCodeLabel(wrap, lang) {
+    var raw = String(lang || "").toLowerCase();
+    if (!raw || /^(plaintext|text|txt|none|code)$/i.test(raw)) {
+      wrap.removeAttribute("data-lang");
+      return;
+    }
+    wrap.setAttribute("data-lang", CODE_LANG_LABELS[raw] || raw);
+  }
+
+  function hasInlineTokens(codeEl) {
+    return !!codeEl.querySelector("span");
+  }
+
+  function applyHljs(wrap, codeEl, requestedLang) {
+    if (!window.hljs || hasInlineTokens(codeEl)) return;
+    var raw = codeEl.textContent || "";
+    if (raw.trim().length < 4 || raw.length > 30000) return;
+    var lower = String(requestedLang || "").toLowerCase();
+    var isPlain = !lower || /^(plaintext|text|txt|none|code)$/i.test(lower);
+    var target = normalizeCodeLang(lower);
+    var result = null;
+    try {
+      if (target) {
+        result = window.hljs.highlight(raw, { language: target, ignoreIllegals: true });
+      } else {
+        result = window.hljs.highlightAuto(raw, AUTO_HLJS_SUBSET);
+        if (result && (result.relevance || 0) < 2) result = null;
+      }
+    } catch (err) {
+      result = null;
+    }
+    if (!result || !result.value) return;
+    codeEl.innerHTML = result.value;
+    codeEl.classList.add("hljs");
+    if (!isPlain && !wrap.hasAttribute("data-lang")) setCodeLabel(wrap, lower);
+  }
+
+  function enqueueCodeHighlight(wrap, codeEl, lang) {
+    if (!window.hljs || hasInlineTokens(codeEl)) return;
+    codeHighlightJobs.push({ wrap: wrap, codeEl: codeEl, lang: lang });
+  }
+
   function attachCodeChrome(wrap, codeEl, lang) {
-    var plain = !lang || /^(plaintext|text|txt|none)$/i.test(lang);
-    if (!plain) wrap.setAttribute("data-lang", lang);
+    var plain = !lang || /^(plaintext|text|txt|none|code)$/i.test(lang);
+    if (!plain) setCodeLabel(wrap, lang);
     wrap.classList.add("code-block", "has-copy");
 
     var btn = document.createElement("button");
@@ -652,18 +736,58 @@
   $$(".content div.highlighter-rouge").forEach(function (block) {
     var codeEl = block.querySelector("code");
     if (!codeEl) return;
-    attachCodeChrome(block, codeEl, getCodeLang(block) || getCodeLang(codeEl));
+    var lang = getCodeLang(block) || getCodeLang(codeEl);
+    attachCodeChrome(block, codeEl, lang);
+    enqueueCodeHighlight(block, codeEl, lang);
   });
 
   /* Fence languages Rouge doesn't know are emitted as a bare
      <pre><code class="language-xxx">; wrap them so they get the
-     same language label + copy button. */
+     same language label + copy button and highlight.js tokens. */
   $$(".content pre > code[class*='language-']").forEach(function (codeEl) {
     var pre = codeEl.parentNode;
     if (!pre || pre.closest(".highlighter-rouge")) return;
     var wrap = document.createElement("div");
     pre.parentNode.insertBefore(wrap, pre);
     wrap.appendChild(pre);
-    attachCodeChrome(wrap, codeEl, getCodeLang(codeEl));
+    var lang = getCodeLang(codeEl);
+    attachCodeChrome(wrap, codeEl, lang);
+    enqueueCodeHighlight(wrap, codeEl, lang);
   });
+
+  function runHljsJob(job) {
+    try { applyHljs(job.wrap, job.codeEl, job.lang); } catch (err) { /* ignore */ }
+  }
+
+  if (window.hljs && codeHighlightJobs.length) {
+    window.hljs.configure({ ignoreUnescapedHTML: true });
+    if ("IntersectionObserver" in window && content) {
+      var pendingHljs = new Map();
+      var hljsObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var job = pendingHljs.get(entry.target);
+          if (!job) return;
+          pendingHljs.delete(entry.target);
+          hljsObserver.unobserve(entry.target);
+          runHljsJob(job);
+        });
+      }, { root: content, rootMargin: "900px 0px" });
+      codeHighlightJobs.forEach(function (job) {
+        pendingHljs.set(job.wrap, job);
+        hljsObserver.observe(job.wrap);
+      });
+    } else {
+      var hljsIndex = 0;
+      var hljsStep = function () {
+        var end = Math.min(codeHighlightJobs.length, hljsIndex + 4);
+        for (; hljsIndex < end; hljsIndex++) runHljsJob(codeHighlightJobs[hljsIndex]);
+        if (hljsIndex < codeHighlightJobs.length) {
+          if (window.requestIdleCallback) window.requestIdleCallback(hljsStep, { timeout: 300 });
+          else window.setTimeout(hljsStep, 20);
+        }
+      };
+      hljsStep();
+    }
+  }
 })();
