@@ -255,4 +255,57 @@ s1: .asciz "hello world"
 s1_len =  . - s1
 ```
 
-- 
+- Final-:
+
+```assembly
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+lea rdi, [s1]
+call _print
+
+lea rdi, [s2]
+call _print
+
+_exit:
+ mov rax, 60
+ xor rdi, 0
+ syscall
+#Writing to terminal
+
+_print:
+push rdi
+call _strlen
+pop rdi
+
+mov rdx, rax
+mov rsi, rdi
+mov rax, 1
+mov rdi, 1
+syscall
+ret
+
+_strlen:
+xor rcx, rcx
+count:
+ mov bl, [rdi]
+ cmp bl, 0
+ je _strlen_exit
+ inc rdi
+ inc rcx
+ jmp count
+_strlen_exit:
+ mov rdi, 0
+ mov rax, rcx
+ ret
+
+.data
+s1: .asciz "hello world\n"
+s1_len =  . - s1
+s2: .asciz "Sensei Slaps"
+```
