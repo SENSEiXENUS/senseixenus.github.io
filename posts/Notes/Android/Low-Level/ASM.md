@@ -210,3 +210,49 @@ s2: .asciz "Welcome\0bObetches"
 s3: .string "Hello Blucher"
 ```
 
+- Writing your printf statement-:
+
+```assembly
+#Using strlen to count a string
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+
+#Writing to terminal
+_print:
+
+lea rax, [s1]
+call _strlen
+mov rdx, rax
+
+mov rax, 1
+mov rdi, 1
+lea rsi, [s1]
+syscall
+
+_strlen:
+mov rdi, rax
+
+count:
+ mov bl, [rdi]
+ cmp bl, 0
+ je _strlen_exit
+ inc rcx
+ inc rdi
+ jmp  count
+
+_strlen_exit:
+ mov rax, rcx
+ ret
+
+.data
+s1: .asciz "hello world"
+s1_len =  . - s1
+```
+
+- 
