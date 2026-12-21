@@ -668,7 +668,7 @@
     if (raw.trim().length < 4 || raw.length > 30000) return;
     var lower = String(requestedLang || "").toLowerCase();
     var isPlain = !lower || /^(plaintext|text|txt|none|code)$/i.test(lower);
-    var target = normalizeCodeLang(lower);
+    var target = isPlain ? "" : normalizeCodeLang(lower);
     var result = null;
     try {
       if (target) {
