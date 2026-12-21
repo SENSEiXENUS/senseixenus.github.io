@@ -329,3 +329,21 @@ mov rdx, 10
 mul rdx
 imul rdx,rbx
 ```
+
+- While dividing with `div`, `rdx` holds the remainder, the register holds the divisor and `rax` holds the value to be divided.
+
+```assembly
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+
+xor rdx, rdx
+mov rax, 3
+mov rbx, 2
+div rbx
+```
