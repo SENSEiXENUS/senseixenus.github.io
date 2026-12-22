@@ -347,3 +347,101 @@ mov rax, 3
 mov rbx, 2
 div rbx
 ```
+
+- Converting to string from integer
+
+```assembly
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+lea rsi, [buf + 32]
+mov rdi, 5555
+push rdi
+call _itob
+mov rdi, rax
+call _print_string
+
+lea rsi, [buf + 32]
+pop rdi
+call _itoa
+mov rdi, rax
+call _print_string
+call exit
+
+_itoa:
+mov rbx, 10
+mov rax, rdi
+lea rdi, [rsi]
+mov byte ptr [rdi], 0
+dec rdi
+mov byte ptr [rdi],'\n'
+
+_divide_bytes:
+  xor rdx, rdx
+  dec rdi
+  div rbx
+  add rdx, '0'
+  mov [rdi], dl
+  cmp rax, 0
+  jne _divide_bytes
+  mov rax, rdi
+  ret
+
+_itob:
+mov rbx, 2
+mov rax, rdi
+lea rdi, [rsi]
+mov byte ptr [rdi], 0x0
+dec rdi
+mov byte ptr [rdi],'\n'
+
+_divide_bytes_itob:
+  xor rdx, rdx
+  dec rdi
+  div rbx
+  add rdx, '0'
+  mov [rdi], dl
+  cmp rax, 0
+  jne _divide_bytes
+  mov rax, rdi
+  ret
+  
+exit:
+mov rax, 60
+xor rdi, rdi
+syscall
+ret
+
+_print_string:
+mov rsi, rdi
+push rdi
+call _string_len
+pop rdi
+mov rdx, rax
+mov rax, 1
+mov rdi, 1
+syscall
+ret
+
+_string_len:
+
+loop_string:
+mov bl, [rdi]
+cmp bl, 0
+je _string_exit
+inc rcx
+inc rdi
+jmp loop_string
+
+_string_exit:
+mov rax, rcx
+ret
+
+.data
+buf: .skip 1024
+```
