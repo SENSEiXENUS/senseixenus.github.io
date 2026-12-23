@@ -445,3 +445,50 @@ ret
 .data
 buf: .skip 1024
 ```
+
+- Reading from commandline-:
+
+```assembly
+;#---------------------
+;#  GNU Assembler file
+;#  Function calls demo
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+
+
+_start:
+call _input
+call _print
+call _input
+call _print
+call _exit
+
+_input:
+mov rax,0
+mov rdi, 0 
+lea rsi, [buf]
+mov rdx, 4096
+syscall
+ret
+
+_print:
+
+mov byte ptr [rsi + rax], '\n'
+lea rdx, [rax + 1]
+mov rax, 1
+mov rdi, 1
+lea rsi, [buf]
+syscall
+ret
+
+_exit:
+mov rax, 60
+xor rdi, rdi
+syscall
+ret
+
+.data
+buf: .skip 4096
+```
