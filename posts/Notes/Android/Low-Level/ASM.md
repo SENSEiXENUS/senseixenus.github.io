@@ -492,3 +492,27 @@ ret
 .data
 buf: .skip 4096
 ```
+
+- Assembly implementation for array-:
+
+```assembly
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+lea rsp, [buf]
+lea rsi, [buf]
+mov eax, 0x1234567890
+loop:
+mov [rsi], eax
+inc eax
+add rsi, 4
+jmp loop
+
+.data
+buf: .asciz, "hello world"
+```
