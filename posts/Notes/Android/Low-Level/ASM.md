@@ -516,3 +516,28 @@ jmp loop
 .data
 buf: .asciz, "hello world"
 ```
+
+- Array implementation-:
+
+```assembly
+#---------------------
+;#  GNU Assembler file
+;#  Syscall Hello World
+;#---------------------
+.intel_syntax noprefix
+.global _start
+.text
+_start:
+lea rsp, [array]
+lea rsi, [array]
+mov eax, 0xdeadbeef
+
+loop:
+mov [rsi], eax
+add eax,1
+add rsi, 4
+jmp loop
+
+.data
+array: .skip 1024
+```
