@@ -741,9 +741,15 @@ regsvr32.exe SocksOverRDP-Plugin.dll
 - Setting up ligolo-ng by setting its interface-:
 
 ```bash
-ip tuntap add user root mode tun ligolo
-ip link set ligolo up
+sudo ip tuntap add user root mode tun ligolo
+sudo ip link set ligolo up
+
+# You can also add a custom ip as seen in box `Messenger` by hacksmarter
+sudo ip route add 240.0.0.1 dev ligolo
 ```
+
+<img width="872" height="721" alt="image" src="https://github.com/user-attachments/assets/b1193534-3f09-4973-bec0-1800ddcb6ea2" />
+
 
 ![image](https://github.com/user-attachments/assets/ace3845c-a46b-4874-901c-00dcef6393a4)
 
