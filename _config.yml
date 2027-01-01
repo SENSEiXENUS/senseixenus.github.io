@@ -1,20 +1,48 @@
-title: root💀senseicat:~#
-description: Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.
-show_downloads: false
-show_repo: false
-future: true
+# Hexo configuration
+title: 'root💀senseicat:~#'
+description: 'Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.'
+author: SENSEIXENUS
+language: en
+timezone: UTC
 
-markdown: kramdown
-highlighter: rouge
+url: https://senseixenus.github.io
+root: /
+source_dir: source
+public_dir: public
 
-plugins:
-  - jekyll-sitemap
-  - jekyll-optional-front-matter
+theme: sensei
+permalink: :title/
+pretty_urls:
+  trailing_index: false
+  trailing_html: true
 
-defaults:
-  - scope:
-      path: ""
-      type: pages
-    values:
-      layout: default
-      render_with_liquid: false
+# Code blocks are emitted as <pre><code class="language-xxx"> and enhanced on the
+# client by highlight.min.js + w7.js (same as the original Jekyll site).
+syntax_highlighter: false
+
+markdown:
+  disableNunjucks: true
+  preset: default
+  render:
+    html: true
+    xhtmlOut: false
+    breaks: false
+    linkify: false
+    typographer: false
+  anchors:
+    level: 2
+    collisionSuffix: ''
+    permalink: false
+    permalinkClass: header-anchor
+    permalinkSide: right
+    permalinkSymbol: '#'
+    case: 1
+    separator: '-'
+  images:
+    lazyload: false
+    prepend_root: false
+    post_asset: false
+
+sitemap:
+  path: sitemap.xml
+  rel: false

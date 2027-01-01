@@ -1,0 +1,22 @@
+{
+  "name": "senseixenus-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SENSEIXENUS blog (Hexo)",
+  "scripts": {
+    "build": "hexo generate",
+    "clean": "hexo clean",
+    "server": "hexo server",
+    "deploy": "hexo generate"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "dependencies": {
+    "hexo": "^8.1.2",
+    "hexo-generator-sitemap": "^3.0.1",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-markdown-it": "^7.1.1",
+    "hexo-server": "^3.0.0"
+  }
+}
