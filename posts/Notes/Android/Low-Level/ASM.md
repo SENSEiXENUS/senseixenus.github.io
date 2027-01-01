@@ -541,3 +541,31 @@ jmp loop
 .data
 array: .skip 1024
 ```
+
+
+------------
+
+### ASM
+
+------------
+
+- How are files stored-:
+
+```
+/* How are files stored*/
+/*
+data.asm	Stores all data (strings, numbers, variables)
+main.asm	Stores all code (instructions, logic, flow)
+*/ 
+```
+
+- Section of `main.asm`-:
+
+```
+section .data	Holds data that exists in memory when the program runs	data.asm
+section .text	Holds the executable instructions (code)	main.asm
+global _start	Makes the entry point visible to the linker	main.asm
+_start:	Label where program execution begins	main.asm
+```
+
+-----------------
