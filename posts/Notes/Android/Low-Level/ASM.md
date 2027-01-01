@@ -542,6 +542,12 @@ jmp loop
 array: .skip 1024
 ```
 
+- Dealing with index, you have to increase the index location in `rsi` e.g
+
+```assembly
+mov eax, [rsi + 3 * 4]
+```
+
 
 ------------
 
