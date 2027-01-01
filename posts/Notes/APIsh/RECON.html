@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>root💀senseicat:~#</title>
+  <meta name="description" content="Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.">
+  <meta name="theme-color" content="#e8f2fb">
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem("sensei-theme-v2");
+        if (pref === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-21b">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="window-open win-max">
+
+  <!-- Shared icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lg-folder" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffedb0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f0a21c"/>
+      </linearGradient>
+      <linearGradient id="lg-doc" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceaf7"/>
+      </linearGradient>
+      <linearGradient id="lg-pdf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f06a5e"/><stop offset="1" stop-color="#c0271b"/>
+      </linearGradient>
+      <linearGradient id="lg-bin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc7e6" stop-opacity=".8"/>
+      </linearGradient>
+      <linearGradient id="lg-star" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#e8a900"/>
+      </linearGradient>
+      <linearGradient id="lg-metal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7fafc"/><stop offset=".38" stop-color="#c3d1dc"/><stop offset=".56" stop-color="#91a5b5"/><stop offset="1" stop-color="#61788a"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="i-win" viewBox="0 0 24 24">
+      <path fill="#f25022" d="M2 5.6l9-1.35v7.25H2z"/>
+      <path fill="#7fba00" d="M12.6 4.05L22 2.6v8.9h-9.4z"/>
+      <path fill="#00a4ef" d="M2 12.1h9v7.25l-9-1.35z"/>
+      <path fill="#ffb900" d="M12.6 12.1H22v8.9l-9.4-1.45z"/>
+    </symbol>
+
+    <symbol id="i-folder" viewBox="0 0 48 48">
+      <path d="M4 11h14.5l4 5H44a2.5 2.5 0 0 1 2.5 2.5V21H4z" fill="#dfa017"/>
+      <path d="M3 17.5h44.5a2 2 0 0 1 2 2v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#lg-folder)" stroke="#c98b12" stroke-width=".8"/>
+      <path d="M3 18h46.5v5.5H3z" fill="#fff" opacity=".28"/>
+    </symbol>
+
+    <symbol id="i-doc" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="url(#lg-doc)" stroke="#8fb4d4"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#b9d6ec" stroke="#8fb4d4"/>
+      <g fill="#5b9fd8"><rect x="14" y="20" width="20" height="2.6" rx="1.3"/><rect x="14" y="26" width="20" height="2.6" rx="1.3"/><rect x="14" y="32" width="13" height="2.6" rx="1.3"/></g>
+    </symbol>
+
+    <symbol id="i-pdf" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c8d5"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#dbe7f1" stroke="#b9c8d5"/>
+      <rect x="11" y="22" width="26" height="13" rx="2" fill="url(#lg-pdf)"/>
+      <text x="24" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text>
+    </symbol>
+
+    <symbol id="i-bin" viewBox="0 0 48 48">
+      <path d="M13 17h22l-2 25a3 3 0 0 1-3 2.6H18a3 3 0 0 1-3-2.6z" fill="url(#lg-bin)" stroke="#7caacb"/>
+      <path d="M18 20v19M24 20v19M30 20v19" stroke="#4f88b3" stroke-width="1.6" opacity=".7"/>
+      <path d="M10 12h28v5H10z" fill="#dff0fb" stroke="#7caacb"/>
+      <path d="M19 12l3-5h4l3 5" fill="none" stroke="#7caacb" stroke-width="2"/>
+      <path d="M12 15h24v2H12z" fill="#fff" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="url(#lg-star)" stroke="#c99700" stroke-width=".7"/>
+    </symbol>
+
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#cfe9ff" stroke="#2f7fc4" stroke-width="1.6"/>
+      <path d="M3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.4-4 5.6-4 9s1.4 6.6 4 9c2.6-2.4 4-5.6 4-9s-1.4-6.6-4-9z" fill="none" stroke="#2f7fc4" stroke-width="1.4"/>
+    </symbol>
+
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 2.2l8 3v6.2c0 5-3.3 8.9-8 10.4-4.7-1.5-8-5.4-8-10.4V5.2z" fill="#dcefff" stroke="#2f7fc4" stroke-width="1.5"/>
+      <path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#1c6db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-term" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="#16202b" stroke="#5d7b93"/>
+      <path d="M6 9l3.4 3L6 15" fill="none" stroke="#7fd27f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 15.5h6" stroke="#dfeaf3" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
+    </symbol>
+
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.6h2L6.5 3.3H4.3z"/>
+    </symbol>
+
+    <symbol id="i-net" viewBox="0 0 24 24">
+      <rect x="3" y="13" width="3.4" height="7" rx="1" fill="currentColor"/>
+      <rect x="8.7" y="9.5" width="3.4" height="10.5" rx="1" fill="currentColor"/>
+      <rect x="14.4" y="6" width="3.4" height="14" rx="1" fill="currentColor"/>
+      <rect x="20" y="2.5" width="3.4" height="17.5" rx="1" fill="currentColor" opacity=".35"/>
+    </symbol>
+
+    <symbol id="i-vol" viewBox="0 0 24 24">
+      <path d="M3 9.2h3.6L12 4.6v14.8L6.6 14.8H3z" fill="currentColor"/>
+      <path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-power" viewBox="0 0 24 24">
+      <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6.4 6.2a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-info" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="#dff0ff" stroke="#3c8fd1" stroke-width="2"/>
+      <circle cx="24" cy="15" r="3" fill="#1b5f9e"/>
+      <rect x="21" y="21" width="6" height="16" rx="3" fill="#1b5f9e"/>
+    </symbol>
+
+    <symbol id="i-chev" viewBox="0 0 16 16">
+      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+
+    <symbol id="i-cat" viewBox="0 0 48 48">
+      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
+      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
+      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-headband" viewBox="0 0 48 48">
+      <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
+      <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
+      <rect x="4" y="16" width="40" height="16" rx="4" fill="url(#lg-metal)" stroke="#4e6475" stroke-width="1.2"/>
+      <rect x="6" y="18" width="36" height="4.5" rx="2" fill="#fff" opacity=".38"/>
+      <path d="M24 36c-6.6 0-11.2-4.4-11.2-10.2S17.4 15.6 24 15.6s11.2 4.4 11.2 10.2S30.6 36 24 36zm0-3.2c4.6 0 8-3.1 8-7S28.6 18.8 24 18.8s-8 3.1-8 7 3.4 7 8 7z" fill="#334a5b" transform="translate(0 1.2)"/>
+      <path d="M24 33.6c-4.9 0-8.8-3.5-8.8-8s3.9-8 8.8-8 8.8 3.5 8.8 8-3.9 8-8.8 8zm0-3c3.5 0 6-2.2 6-5s-2.5-5-6-5-6 2.2-6 5 2.5 5 6 5z" fill="none"/>
+      <circle cx="24" cy="25.6" r="2.4" fill="#334a5b"/>
+    </symbol>
+
+    <symbol id="i-shuriken" viewBox="0 0 24 24">
+      <path d="M12 1.2l2.5 8.3 8.3 2.5-8.3 2.5L12 22.8l-2.5-8.3L1.2 12l8.3-2.5z" fill="currentColor"/>
+      <circle cx="12" cy="12" r="2.1" fill="#0b1a26"/>
+    </symbol>
+
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.4 14.8A8.8 8.8 0 0 1 9.2 3.6a9 9 0 1 0 11.2 11.2z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="wallpaper" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="glow g1"></span>
+    <span class="glow g2"></span>
+    <span class="glow g3"></span>
+    <span class="hill"></span>
+  </div>
+
+  <div class="desktop">
+    <div class="desktop-icons" aria-label="Desktop shortcuts">
+      <a class="dicon" href="/">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
+        <span>My Blog</span>
+      </a>
+      <a class="dicon" href="/#notes">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>
+        <span>Notes</span>
+      </a>
+      <a class="dicon" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg>
+        <span>Resume.pdf</span>
+      </a>
+      <button class="dicon" type="button" data-toast="Recycle Bin is empty. Your exploits are safe.">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bin"/></svg>
+        <span>Recycle Bin</span>
+      </button>
+    </div>
+
+    <div class="workspace">
+      <main class="window" id="win" data-state="open">
+        <header class="titlebar" id="titlebar" title="Double-click to maximize">
+          <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+          <span class="tb-title">File Explorer</span>
+          <span class="tb-sub">&mdash; RECON</span>
+          <div class="window-controls">
+            <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
+            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
+            <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
+          </div>
+        </header>
+
+        <div class="window-frame">
+
+          <div class="explorer">
+            <aside class="sidebar" aria-label="Blog navigation">
+              <h2 class="side-head"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg> Favorites </h2>
+              <a class="side-link" href="/">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Home
+              </a>
+              <a class="side-link" href="/#notes">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Notes
+              </a>
+              <a class="side-link" href="/#articles">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Articles
+              </a>
+              <a class="side-link" href="/#tryhackme">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> TryHackMe
+              </a>
+              <a class="side-link" href="/#hack-the-box">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Hack The Box
+              </a>
+              <a class="side-link" href="/#proving-grounds">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Proving Grounds
+              </a>
+              <a class="side-link" href="/#vulnhub">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
+              </a>
+
+            </aside>
+
+            <section class="content" id="content">
+              
+              <a class="backhome" href="/"><span class="bh-arrow" aria-hidden="true">&larr;</span> Back to Home <span class="bh-jp" lang="ja">ホームへ戻る</span></a>
+              
+              
+              
+              
+              <hr>
+<h3 id="api-reconnaissance">API RECONNAISSANCE</h3>
+<hr>
+<h3 id="postman-introduction-geekforgeeks">Postman Introduction <GeekforGeeks></h3>
+<hr>
+<ul>
+<li>Postman is an API(Application Programming Interface) development tool that helps to build,modify and test apis. It has the ability to make various types of HTTP requests(GET, POST, PUT, PATCH), save environments for later use, converting the API to code for various languages(like JavaScript, and Python).</li>
+</ul>
+<hr>
+<h3 id="api-development-postman">API Development(Postman)</h3>
+<hr>
+<ul>
+<li>Interface-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/6e94d1b5-5a3b-4f59-bfa3-978199f4e84f" alt="image"></p>
+<hr>
+<h3 id="proxying-postman-through-burp-suite">Proxying Postman through Burp SUite</h3>
+<hr>
+<ul>
+<li>Postman's proxy setting should contain burp's host and port value-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5b076a89-fdb4-4f11-a76a-ba45ed23cc0c" alt="image"></p>
+<ul>
+<li>Install Burp's cert-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/dfbe9f00-f6f8-4932-8a4b-85006a5ff1e9" alt="image"></p>
+<hr>
+<h2 id="creating-workspaces">Creating workspaces</h2>
+<hr>
+<ul>
+<li>Click on the highlighted part</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/0957de6c-7856-4dc6-b882-4e91e5027e34" alt="image"></p>
+<ul>
+<li>Then, <code>create workspace</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/520950fa-c4c5-4c65-9b05-c7fd96c22e5b" alt="image"></p>
+<hr>
+<h3 id="creating-a-collection-for-requests">Creating a collection for requests</h3>
+<hr>
+<ul>
+<li>The <code>add</code> icon-:</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://github.com/user-attachments/assets/445a4cbd-3a27-48f0-9b4f-476481097d18">image</a></p>
+<ul>
+<li>Renaming it-:</li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://github.com/user-attachments/assets/8bf36080-2b10-4add-ba5c-d66c1c2cb24a">image</a></p>
+<hr>
+<h3 id="setting-environmental-variables-for-postman">Setting environmental variables for Postman</h3>
+<hr>
+<ul>
+<li>Pick an environment-:</li>
+</ul>
+<img width="380" height="310" alt="image" src="https://github.com/user-attachments/assets/29576fe0-d353-4339-8522-dc5723f6c103" />
+<ul>
+<li>Set it-:</li>
+</ul>
+<img width="1401" height="557" alt="image" src="https://github.com/user-attachments/assets/ba754870-0335-46b0-8faa-7051599e081e" />
+<ul>
+<li>Reuse with <code>&#123;&#123;base_uri&#125;&#125;</code>-:</li>
+</ul>
+<img width="528" height="280" alt="image" src="https://github.com/user-attachments/assets/34adc035-8205-4dd2-ae66-005cff796f50" />
+<hr>
+<h3 id="techniques">Techniques</h3>
+<hr>
+<ul>
+<li>Private apis</li>
+<li>Public apis</li>
+<li>Partner apis</li>
+</ul>
+<hr>
+<ul>
+<li>Public apis are easily found and used by end-users.It can be entirely public and meant for authenticated users.Authentication depends on the data offered to end-users.In order to facilitate this, API providers share documentation that serves as an instruction manual for a given API. This documentation should be end-user friendly and relatively straightforward to find.</li>
+<li>Partner apis are created exclusively by the partner of the provider. These might be harder to find if you are not a partner. Partner APIs may be documented, but documentation is often limited to the partner.</li>
+<li>Private apis are limited to the organization.These APIs are often documented less than partner APIS, if at all, and if any documentation exists it is even harder to find.</li>
+<li>API's obvious naming schemes-:</li>
+</ul>
+<pre><code>/api
+/v1
+/v2
+/v3
+/rest
+/swagger
+/swagger.json
+/docs
+/doc
+/graphql
+/graphiql
+/altair
+/playground
+</code></pre>
+<ul>
+<li>Subdomains are not left out</li>
+</ul>
+<pre><code>api.target-name.com
+uat.target-name.com
+dev.target-name.com
+developer.target-name.com
+test.target-name.com
+</code></pre>
+<ul>
+<li>The use of <code>Content-Type</code> headers like <code>application/xml</code> and <code>application/json</code> can be a good indicator that you've discovered an api</li>
+<li>Or errors in HTTP response headers</li>
+</ul>
+<pre><code>&#123;&quot;message&quot;: &quot;Missing Authorization token&quot;&#125;
+</code></pre>
+<ul>
+<li>Information gathering via third party sources and api directories</li>
+</ul>
+<p><a href="github.com">Github</a>
+<a target="_blank" rel="noopener" href="https://www.postman.com/explore/apis">Postman Explore</a>
+<a target="_blank" rel="noopener" href="https://apis.guru/">APIS guru</a>
+<a target="_blank" rel="noopener" href="https://github.com/public-apis/public-apis">Public Apis Github Project</a>
+<a target="_blank" rel="noopener" href="https://rapidapi.com/search/">Rapid API Hub</a></p>
+<hr>
+<h3 id="passive-reconnaissance">PASSIVE RECONNAISSANCE</h3>
+<hr>
+<ul>
+<li>Google Dorking-: It is useful if you are getting too many irrelevant results on Google</li>
+</ul>
+<p>Queries-:</p>
+<ul>
+<li>
+<p><code>inurl:&quot;/wp-json/wp/v2/users&quot;</code>&lt;-&gt;<code>Finds all publicly available WordPress API user directories.</code></p>
+</li>
+<li>
+<p><code>intitle:&quot;index.of&quot; intext:&quot;api.txt&quot;</code> &lt;-&gt; <code>Finds publicly available API key files</code></p>
+</li>
+<li>
+<p><code>inurl:&quot;/api/v1&quot; intext:&quot;index of /&quot;</code> &lt;-&gt; <code>Finds potentially interesting API directories.</code></p>
+</li>
+<li>
+<p><code>ext:php inurl:&quot;api.php?action=&quot;</code> &lt;-&gt; <code>	Finds all sites with a XenAPI SQL injection vulnerability. (This query was posted in 2016; four years later, there are currently 141,000 results.)</code></p>
+</li>
+<li>
+<p><code>intitle:&quot;index of&quot; api_key OR &quot;api key&quot; OR apiKey -pool</code> &lt;-&gt; <code>find exposed api keys</code></p>
+</li>
+<li>
+<p>Git Dorking-: Regardless of whether your target performs its own development, it’s worth checking GitHub (www.github.com) for sensitive information disclosure. Developers use GitHub to collaborate on software projects. Searching GitHub for OSINT could reveal your target’s API capabilities, documentation, and secrets, such as API keys, passwords, and tokens, which could prove useful during an attack.</p>
+</li>
+<li>
+<p>Examples of GitDorking query-: <code>filename:swagger.json extension:.json</code></p>
+</li>
+<li>
+<p>Or search for sensitive string</p>
+</li>
+</ul>
+<pre><code>api key
+apikeys
+api key
+authorization: Bearer
+access_token
+secret
+token
+API Key exposed
+</code></pre>
+<ul>
+<li>Trufflehog-: TruffleHog is a great tool for automatically discovering exposed secrets. You can simply use the following Docker run to initiate a TruffleHog scan of your target's Github.</li>
+</ul>
+<p>Syntax-:<code> trufflehog git &lt;repo&gt; --results=verified,unknown</code></p>
+<ul>
+<li>
+<p>Shodan-: Shodan is the go-to search engine for devices accessible from the internet. Shodan regularly scans the entire IPv4 address space for systems with open ports and makes their collected information public on https://shodan.io. You can use Shodan to discover external-facing APIs and get information about your target’s open ports, making it useful if you have only an IP address or organization’s name to work from. Like with Google dorks, you can search Shodan casually by entering your target’s domain name or IP addresses; alternatively, you can use search parameters like you would when writing Google queries. The following table shows some useful Shodan queries.</p>
+</li>
+<li>
+<p>Queries-:</p>
+</li>
+</ul>
+<pre><code>hostname:sensei.com 
+&quot;content-type: application/json&quot; &lt;-&gt; filter responses with json body
+&quot;content-type: application/xml&quot;  &lt;-&gt; filter responses with xml body
+&quot;200 OK&quot;  &lt;-&gt; successful requests
+&quot;wp-json&quot;  &lt;-&gt; This will search for web applications using the WordPress API.
+</code></pre>
+<ul>
+<li>The Wayback Machine-: It can be used to find zombie apis[active but retired endpoints that remain unknown to the devs]. Zombie APIs fall under the Improper Assets Management vulnerability on the OWASP API Security Top 10 list. Finding and comparing historical snapshots of API documentation can simplify testing for Improper Assets Management.</li>
+</ul>
+<hr>
+<h3 id="active-reconnaissance">Active Reconnaissance</h3>
+<hr>
+<ul>
+<li>
+<p>This form of reconnaissance involves interacting with the actual target.During this process you will be scanning systems, enumerating open ports, and finding ports that have services using HTTP. Once you have found systems hosting HTTP, you can open a web browser and investigate the web application. You could find an API being advertised to end users or you may have to dig deeper. Finally, you can scan the web app for API-related directories.</p>
+</li>
+<li>
+<p>Amass-:OWASP Amass is a command-line tool that can map a target’s external network by collecting OSINT from over 55 different sources. You can set it to perform passive or active scans. If you choose the active option, Amass will collect information directly from the target by requesting its certificate information. Otherwise, it collects data from search engines (such as Google, Bing, and HackerOne), SSL certificate sources (such as GoogleCT, Censys, and FacebookCT), search APIs (such as Shodan, AlienVault, Cloudflare, and GitHub), and the web archive Wayback.</p>
+</li>
+<li>
+<p>List data sources with <code>amass enum -list</code></p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/850ed4fe-c704-4d99-8784-525a2818faae" alt="image"></p>
+<ul>
+<li>Create a <code>config.ini</code> file</li>
+</ul>
+<pre><code>curl https://raw.githubusercontent.com/OWASP/Amass/master/examples/config.ini &gt;~/.config/amass/config.ini
+</code></pre>
+<ul>
+<li>API active reconnaissance-:</li>
+</ul>
+<p><code>amass enum -active -d &lt;target&gt; |grep api</code></p>
+<ul>
+<li>Directory busting with <code>ffuf</code></li>
+</ul>
+<hr>
+<h3 id="endpoint-analysis">Endpoint Analysis</h3>
+<hr>
+<h3 id="reverse-engineering-an-api-with-postman-and-mitmweb">Reverse engineering an api with postman and mitmweb</h3>
+<hr>
+<ul>
+<li>Installing <code>mitmweb</code>-:</li>
+</ul>
+<pre><code class="language-pwsh"> pip3 install mitmproxy2swagger
+ pip3 install mitmweb
+</code></pre>
+<ul>
+<li>It uses the default burp port <code>8080</code>.To use mitmweb,close burp suite to use it.</li>
+<li>While connected to the proxy, run <code>mitm.it</code> to get the certificate and install it.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/e9118525-8157-43e0-b696-a1463bade257" alt="image"></p>
+<ul>
+<li>Now the requests are getting logged.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/c3c461c3-fece-4dee-a7f0-6c07022952be" alt="image"></p>
+<ul>
+<li>Installing postman-:</li>
+</ul>
+<hr>
+<h3 id="creating-custom-documentation-with-mitmweb">Creating custom documentation with MITMweb</h3>
+<hr>
+<ul>
+<li>Interact with the webpage feature to rack up requests</li>
+<li>Save it, the file name will be save as <code>flows</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/99890e61-855a-474b-81d1-7eaa3e52c111" alt="image"></p>
+<ul>
+<li>Sift with <code>mitmproxyswagger</code></li>
+</ul>
+<p><code>sudo mitmproxy2swagger -i /Downloads/flows -o spec.yml -p http://crapi.apisec.ai -f flow</code></p>
+<p><img src="https://github.com/user-attachments/assets/30ba878d-e8b4-4728-bd2d-16da53f259cf" alt="image"></p>
+<ul>
+<li>Remove the unnecessary endpoints and the ignore before it(remove with sublime text with (ctrl + shift+L) -:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/f69e0430-852d-4ede-a413-6f78e5915cfe" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/641e93b4-c73e-4733-a2ea-54702e29a78d" alt="image"></p>
+<ul>
+<li>Run the mitm script again and add <code>--examples</code></li>
+</ul>
+<p><code>sudo mitmproxy2swagger -i /Downloads/flows -o spec.yml -p http://crapi.apisec.ai -f flow --examples</code></p>
+<ul>
+<li>Finally, open with <code>https://editor.swagger.io/</code> to parse it and create a user friendly documentation</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/41e45fd9-71a2-4cf0-b717-1e2a4419af65" alt="image"></p>
+<hr>
+<h3 id="excessive-data-exposure">Excessive Data exposure</h3>
+<hr>
+<ul>
+<li>Excessive Data Exposure occurs when an API provider sends back a full data object, typically depending on the client to filter out the information that they need. From an attacker's perspective, the security issue here isn't that too much information is sent, instead, it is more about the sensitivity of the sent data. This vulnerability can be discovered as soon as you are able to start making requests. API requests of interest include user accounts, forum posts, social media posts, and information about groups (like company profiles).</li>
+<li>If an API provider responds with an entire data object, then the first thing that could tip you off to excessive data exposure is simply the size of the response.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/e8547e1a-a3e9-4510-8fee-cde7a830c76f" alt="image"></p>
+<ul>
+<li>This instance of Excessive Data Exposure reveals usernames, emails, IDs, and vehicle IDs all of which may prove handy in additional attacks.</li>
+</ul>
+<hr>
+<h3 id="authentication-attacks">AUTHENTICATION ATTACKS</h3>
+<hr>
+<ul>
+<li>Classic authentication attacks are techniques that have been around such as bruteforcing and password spraying. To authenticate using this basic authentication, the consumer issues a request containing a username and password, then the provider performs a check to make sure that the combination matches records stored in a database. As we know, RESTful APIs do not maintain a state, so if the API were to leverage basic authentication across all endpoints, then a username and password would have to be issued every time.</li>
+<li>The classic authentication attacks in this section include password brute-force attacks with base64 encoding, password reset brute-force, and password spraying.Bruteforce with <code>ffuf</code>-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/19db7576-bff3-4793-ad61-093b505e20ae" alt="image"></p>
+<ul>
+<li>
+<p>Password spraying with cluster bomb-:</p>
+</li>
+<li>
+<p>A technique called password spraying can evade many of these controls by combining a long list of users with a short list of targeted passwords. Let’s say you know that an API authentication process has a lockout policy in place and will only allow 10 login attempts. You could craft a list of the nine most likely passwords (one less password than the limit) and use these to attempt to log in to many user accounts. When you’re password spraying, large and outdated wordlists like rockyou.txt won’t work. There are way too many unlikely passwords in such a file to have any success. Instead, craft a short list of likely passwords, taking into account the constraints of the API provider’s password policy, which you can discover during reconnaissance. Most password policies likely require a minimum character length, upper- and lowercase letters, and perhaps a number or special character. Use passwords that are simple enough to guess but complex enough to meet basic password requirements (generally a minimum of eight characters, a symbol, upper- and lowercase letters, and a number). The first type includes obvious passwords like QWER!@#$, Password1!, and the formula Season+Year+Symbol (such as Winter2025!, Spring2025?, Fall2025!, and Autumn2025?).</p>
+</li>
+<li>
+<p>he real key to password spraying is to maximize your user list. The more usernames you include, the higher your odds of compromising a user account with a bad password. Build a user list during your reconnaissance efforts or by discovering excessive data exposure vulnerabilities. Let's revisit the crAPI excessive data exposure that we discovered earlier in the course.</p>
+</li>
+<li>
+<p>Gather data from sensitive data exposure-:</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/cd984536-4551-43a1-a82d-ec4b95d298ea" alt="image"></p>
+<ul>
+<li>Or just use curl-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/51632378-bb22-47ca-9d49-b0c6a5b4f520" alt="image"></p>
+<ul>
+<li>Sort it out with <code>uniq</code> and <code>sort -u</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/b705fb36-63dd-4bdd-a52d-4d2bde93608a" alt="image"></p>
+<ul>
+<li>Bruteforce with Cluster Bomb-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5cf763ed-b49f-4d6e-9317-eda85b5e5531" alt="image"></p>
+<hr>
+<h3 id="passwords-in-requests-can-also-be-base64-encoded">Passwords in requests can also be base64 encoded</h3>
+<hr>
+<ul>
+<li>It can can achieved with <code>Payload processing</code>-<code>Encode</code>-<code>Base64-encode</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/51c5aa7a-b6a6-445f-b88a-3958383e6bb1" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/12f6f8dd-a99f-4aee-80d1-f46baf482717" alt="image"></p>
+<ul>
+<li>Proof-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/232f403a-c934-4ffd-8536-3e9b69a0cca1" alt="image"></p>
+<hr>
+<h3 id="exploiting-token-flaws-with-jwt-tool-py">Exploiting token flaws with <code>jwt_tool.py</code></h3>
+<hr>
+<ul>
+<li>In order to study jwt token with sequencer,navigate to the Sequencer tab and select the request that you forwarded. Here we can use the Live Capture to interact with the target and get live tokens back in a response to be analyzed. To make this process work, you will need to define the custom location of the token within the response. Select the Configure button to the right of Custom Location. Highlight the token found within quotations and click OK.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/6f548e73-3b5c-401a-9ede-23e11a53d023" alt="image"></p>
+<ul>
+<li>Once it has been defined, you should press the <code>start live capture</code>.Using Sequencer against crAPI shows that the tokens generated seem to have enough randomness and complexity to not be predictable. Just because your target sends you a seemingly complex token, does not mean that it is safe from token forgery. Sequencer is great at showing that some complex tokens are actually very predictable. If an API provider is generating tokens sequentially then even if the token were 20 plus characters long, it could be the case that many of the characters in the token do not actually change. Making it easy to predict and create our own valid tokens.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/e6588d27-4e36-49b4-b722-854955122d9f" alt="image"></p>
+<hr>
+<h3 id="jwt-attacks">JWT ATTACKS</h3>
+<hr>
+<ul>
+<li>&quot;none&quot; attack</li>
+<li>Algorithm confusion</li>
+</ul>
+<hr>
+<h3 id="automating-jwt-attacks-with-jwt-tool">Automating jwt attacks with <code>JWT_TOOL</code></h3>
+<hr>
+<ul>
+<li>Use the playbook test to interact with the site.</li>
+<li>Match and replace in  burp suite for a payload</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/7854ff0c-64b7-4186-bd25-bd6a4881e0e0" alt="image"></p>
+<ul>
+<li>
+<p>For the username, use the regex <code>,.*</code></p>
+<p><img src="https://github.com/user-attachments/assets/52036b02-e159-44c5-ab53-67fedac91a66" alt="image"></p>
+</li>
+<li>
+<p>For the password, use the regex <code>.*,</code></p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/01bfc19a-2832-45d2-9284-05c3e6da66ec" alt="image"></p>
+<hr>
+<h3 id="jwt-tool">JWT TOOL</h3>
+<hr>
+<ul>
+<li>Error <code>no proxy</code> fix-: Use <code>-np</code> for no proxy</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/3e117e95-317a-47d6-a92b-0ef31ba6756f" alt="image"></p>
+<ul>
+<li>Use the playbook test to scan for common jwt vulnerabilities,syntax-:</li>
+</ul>
+<p><code>python3 jwt_tool.py -t http://crapi.apisec.ai/identity/api/v2/user/dashboard -rh &quot;Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJiaW1iaW16QGdtYWlsLmNvbSIsImlhdCI6MTc0MzUxMDEwNSwiZXhwIjoxNzQzNTk2NTA1fQ.OufYUVmq7Ys8Dn8FSTFNQLMDy3ZKRA3YAzuLzb0J4na0PDea4afHLeQhSbuXOUpethOxue5Z4GqtyDIaQPNTSA&quot; -M pb -np</code></p>
+<hr>
+<h3 id="broken-authorization">Broken Authorization</h3>
+<hr>
+<ul>
+<li>
+<p>It focuses on two categories <code>Broken Object Level Authorization</code> and <code>Broken Function Level Authorization</code></p>
+</li>
+<li>
+<p>An API’s authentication process is meant to validate that users are who they claim to be. An API's authorization is meant to allow users to access the data they are permitted to access. In other words, UserA should only be able to access UserA's resources and UserA should not be able to access UserB's resources. API providers have been pretty good about requiring authentication when necessary, but there has been a tendency to overlook controls beyond the hurdle of authentication. Authorization vulnerabilities are so common for APIs that the OWASP security project included two authorization vulnerabilities on its top ten list, Broken Object Level Authorization (BOLA) and Broken Function Level Authorization (BFLA).</p>
+</li>
+<li>
+<p>BOLA vulnerabilities occur when an API provider does not restrict access to access to resources.</p>
+</li>
+<li>
+<p>BFLA vulnerabilities are present when an API provider does not restrict the actions that can be used to manipulate the resources of other users. BOLA is the ability for UserA to see UserB's bank account balance and BFLA is the ability to for UserA to transfer funds from UserB's account back to UserA.</p>
+</li>
+<li>
+<p>Ingredients for BOLA-:</p>
+<ul>
+<li>Resource ID-: a resource identifier will be the value used to specify a unique resource. This could be as simple as a number, but will often be more complicated.</li>
+<li>Requests that access resources. In order to test if you can access another user's resource, you will need to know the requests that are necessary to obtain resources that your account should not be authorized to access.</li>
+<li>Missing or flawed access controls. In order to exploit this weakness, the API provider must not have access controls in place. This may seem obvious, but just because resource IDs are predictable, does not mean there is an authorization vulnerability present.</li>
+</ul>
+</li>
+<li>
+<p>Finding resource id-: You can test for authorization weaknesses by understanding how an API’s resources are structured and then attempting to access resources you shouldn’t be able to access. By detecting patterns within API paths and parameters, you might be able to predict other potential resources. The bold resource IDs in the following API requests should catch your attention</p>
+</li>
+<li>
+<p>Examples-:You can proceed to tweak the bold ids</p>
+</li>
+</ul>
+<pre><code>GET /api/resource/1
+GET /user/account/find?user_id=15
+POST /company/account/Apple/balance
+POST /admin/pwreset/account/90
+</code></pre>
+<ul>
+<li>In these simple examples, you’ve performed an attack by merely replacing the bold items with other numbers or words. If you can successfully access the information you shouldn’t be authorized to access, you have discovered an authorization vulnerability. Here are a few ideas for  requests that could be good targets for an authorization test.Most times you can leverage on a excessive data exposure to read data.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/a989b63f-311e-4bca-b365-e46f90f553a5" alt="image"></p>
+<hr>
+<h3 id="broken-function-level-authorization">Broken Function Level Authorization</h3>
+<hr>
+<ul>
+<li>Where BOLA is about acessing resources that is not yours, BFLA is about performing unauthorized actions on resources that are not yours.These requests could be lateral actions or escalated actions. Lateral actions are requests that perform actions of users that are the same role or privilege level. Escalated actions are requests that perform actions that are of an escalated role like an administrator. The main difference between hunting for BFLA is that you are looking for functional requests. This means that you will be testing for various HTTP methods, seeking out actions of other users that you should not be able to perform.If you think of this in terms of a social media platform, an API consumer should be able to delete their own profile picture, but they should not be able to delete other users' profile pictures. The average user should be able to create or delete their own account, but they likely shouldn't be able to perform administrative actions for other user accounts.</li>
+<li>The main difference between BOLA and BFLA is that we are looking for functional requests(CRUD)- Create,Read,Update and Delete. BFLA will mainly concern requests that are used to update, delete, and create resources that we should not be authorized to. For APIs that means that we should scrutinize requests that utilize POST, PUT, DELETE, and potentially GET with parameters.</li>
+</ul>
+<hr>
+<h3 id="improper-assets-management">Improper Assets Management</h3>
+<hr>
+<ul>
+<li>Testing for this involves checking for outdated and unsupported versions of an api.Often times an API provider will update services and the newer version of the API will be available over a new path like the following .</li>
+</ul>
+<pre><code>api.target.com/v3
+/api/v2/accounts
+/api/v3/accounts
+/v2/accounts
+</code></pre>
+<ul>
+<li>Api versioning can also be made with an header-:</li>
+</ul>
+<pre><code>Accept: version=2.0
+Accept api-version=3
+</code></pre>
+<ul>
+<li>Also in <code>GET</code> and <code>POST</code> data</li>
+</ul>
+<pre><code>/api/accounts?ver=2
+POST /api/accounts
+
+&#123;
+&quot;ver&quot;:1.0,
+&quot;user&quot;:&quot;hapihacker&quot;
+&#125;
+</code></pre>
+<ul>
+<li>In these instances, earlier versions of the API may no longer be patched or updated. Since the older versions lack this support, they may expose the API to additional vulnerabilities. For example, if v3 of an API was updated to fix a vulnerability to injection attacks, then there are good odds that requests that involve v1 and v2 may still be vulnerable.</li>
+<li>Non-production versions of an API include any version of the API that was not meant for end-user consumption. Non-production versions could include:</li>
+</ul>
+<pre><code>api.test.target.com
+api.uat.target.com
+beta.api.com
+/api/private
+/api/partner
+/api/test
+</code></pre>
+<hr>
+<h3 id="mass-assignment">Mass Assignment</h3>
+<hr>
+<ul>
+<li>Mass Assignment vulnerabilities are present when an attacker is able to overwrite object properties that they should not be able to. A few things need to be in play for this to happen. An API must have requests that accept user input, these requests must be able to alter values not available to the user, and the API must be missing security controls that would otherwise prevent the user input from altering data objects. The classic example of a mass assignment is when an attacker is able to add parameters to the user registration process that escalate their account from a basic user to an administrator. The user registration request may contain key-values for username, email address, and password. An attacker could intercept this request and add parameters like &quot;isadmin&quot;: &quot;true&quot;. If the data object has a corresponding value and the API provider does not sanitize the attacker's input then there is a chance that the attacker could register their own admin account.</li>
+<li>Queries and values to test-:</li>
+</ul>
+<pre><code>&quot;isadmin&quot;: true,
+&quot;is_admin&quot;:&quot;true&quot;,
+&quot;admin&quot;: 1,
+&quot;admin&quot;:true
+</code></pre>
+<hr>
+<h3 id="api-patch-method">API PATCH Method</h3>
+<hr>
+<ul>
+<li><code>PATCH</code> standard <a target="_blank" rel="noopener" href="https://medium.com/@isuru89/a-better-way-to-implement-http-patch-operation-in-rest-apis-721396ac82bf">format</a></li>
+</ul>
+<pre><code class="language-query">[
+   &#123; &quot;op&quot;: &quot;test&quot;, &quot;path&quot;: &quot;/a/b/c&quot;, &quot;value&quot;: &quot;foo&quot; &#125;,
+   &#123; &quot;op&quot;: &quot;remove&quot;, &quot;path&quot;: &quot;/a/b/c&quot; &#125;,
+   &#123; &quot;op&quot;: &quot;add&quot;, &quot;path&quot;: &quot;/a/b/c&quot;, &quot;value&quot;: [ &quot;foo&quot;, &quot;bar&quot; ] &#125;,
+   &#123; &quot;op&quot;: &quot;replace&quot;, &quot;path&quot;: &quot;/a/b/c&quot;, &quot;value&quot;: 42 &#125;,
+   &#123; &quot;op&quot;: &quot;move&quot;, &quot;from&quot;: &quot;/a/b/c&quot;, &quot;path&quot;: &quot;/a/b/d&quot; &#125;,
+   &#123; &quot;op&quot;: &quot;copy&quot;, &quot;from&quot;: &quot;/a/b/d&quot;, &quot;path&quot;: &quot;/a/b/e&quot; &#125;
+]
+</code></pre>
+<hr>
+
+              
+              <footer class="site-foot">
+                <span>&copy; 2027 SENSEIXENUS</span>
+                <button class="foot-top" type="button" id="toTop">&uarr; Top</button>
+              </footer>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <canvas class="hail" id="hail" aria-hidden="true"></canvas>
+
+  <nav class="taskbar" aria-label="Taskbar">
+    <button class="start-orb" type="button" id="startBtn" aria-label="Open Start menu" aria-expanded="false">
+      <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+    </button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
+      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
+      <span class="task-label">File Explorer</span>
+    </button>
+
+    <div class="tray">
+      <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
+      <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
+    </div>
+  </nav>
+
+  <div class="start-menu" id="startMenu" aria-hidden="true">
+    <div class="sm-left">
+      <a class="sm-item" href="/"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg><span>Home</span></a>
+      <a class="sm-item" href="/#notes"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Notes</span></a>
+      <a class="sm-item" href="/#tryhackme"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>TryHackMe</span></a>
+      <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
+      <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
+      <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
+      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
+    </div>
+    <div class="sm-right">
+      <div class="sm-user">
+        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
+        <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
+      </div>
+      <div class="sm-sep" aria-hidden="true"></div>
+      <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
+      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
+      <div class="sm-shutdown">
+        <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="closeModal" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
+      <div class="dialog-body">
+        <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
+        <div>
+          <p id="dlgTitle" class="dialog-head">You can't close the internet.</p>
+          <p class="dialog-text">Minimize the window instead &mdash; the grind never stops.</p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close-modal>Cancel</button>
+        <button class="btn primary" type="button" id="confirmMin">Minimize</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
+    <div class="shutdown-inner">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="shutdown-text" id="shutdownText">Shutting down&hellip;</p>
+      <button class="btn primary restart" type="button" id="restartBtn" hidden>Restart</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/highlight.min.js?v=2026-12-21b" defer></script>
+  <script src="/assets/js/w7.js?v=2026-12-21b" defer></script>
+</body>
+</html>

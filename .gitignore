@@ -1,8 +1,0 @@
-_site/
-.jekyll-cache/
-.jekyll-metadata
-.sass-cache/
-theme.zip
-theme.patch
-.env
-.DS_Store

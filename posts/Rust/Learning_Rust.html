@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>root💀senseicat:~#</title>
+  <meta name="description" content="Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.">
+  <meta name="theme-color" content="#e8f2fb">
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem("sensei-theme-v2");
+        if (pref === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-21b">
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="window-open win-max">
+
+  <!-- Shared icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lg-folder" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffedb0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f0a21c"/>
+      </linearGradient>
+      <linearGradient id="lg-doc" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceaf7"/>
+      </linearGradient>
+      <linearGradient id="lg-pdf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f06a5e"/><stop offset="1" stop-color="#c0271b"/>
+      </linearGradient>
+      <linearGradient id="lg-bin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc7e6" stop-opacity=".8"/>
+      </linearGradient>
+      <linearGradient id="lg-star" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#e8a900"/>
+      </linearGradient>
+      <linearGradient id="lg-metal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f7fafc"/><stop offset=".38" stop-color="#c3d1dc"/><stop offset=".56" stop-color="#91a5b5"/><stop offset="1" stop-color="#61788a"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="i-win" viewBox="0 0 24 24">
+      <path fill="#f25022" d="M2 5.6l9-1.35v7.25H2z"/>
+      <path fill="#7fba00" d="M12.6 4.05L22 2.6v8.9h-9.4z"/>
+      <path fill="#00a4ef" d="M2 12.1h9v7.25l-9-1.35z"/>
+      <path fill="#ffb900" d="M12.6 12.1H22v8.9l-9.4-1.45z"/>
+    </symbol>
+
+    <symbol id="i-folder" viewBox="0 0 48 48">
+      <path d="M4 11h14.5l4 5H44a2.5 2.5 0 0 1 2.5 2.5V21H4z" fill="#dfa017"/>
+      <path d="M3 17.5h44.5a2 2 0 0 1 2 2v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#lg-folder)" stroke="#c98b12" stroke-width=".8"/>
+      <path d="M3 18h46.5v5.5H3z" fill="#fff" opacity=".28"/>
+    </symbol>
+
+    <symbol id="i-doc" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="url(#lg-doc)" stroke="#8fb4d4"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#b9d6ec" stroke="#8fb4d4"/>
+      <g fill="#5b9fd8"><rect x="14" y="20" width="20" height="2.6" rx="1.3"/><rect x="14" y="26" width="20" height="2.6" rx="1.3"/><rect x="14" y="32" width="13" height="2.6" rx="1.3"/></g>
+    </symbol>
+
+    <symbol id="i-pdf" viewBox="0 0 48 48">
+      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c8d5"/>
+      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#dbe7f1" stroke="#b9c8d5"/>
+      <rect x="11" y="22" width="26" height="13" rx="2" fill="url(#lg-pdf)"/>
+      <text x="24" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text>
+    </symbol>
+
+    <symbol id="i-bin" viewBox="0 0 48 48">
+      <path d="M13 17h22l-2 25a3 3 0 0 1-3 2.6H18a3 3 0 0 1-3-2.6z" fill="url(#lg-bin)" stroke="#7caacb"/>
+      <path d="M18 20v19M24 20v19M30 20v19" stroke="#4f88b3" stroke-width="1.6" opacity=".7"/>
+      <path d="M10 12h28v5H10z" fill="#dff0fb" stroke="#7caacb"/>
+      <path d="M19 12l3-5h4l3 5" fill="none" stroke="#7caacb" stroke-width="2"/>
+      <path d="M12 15h24v2H12z" fill="#fff" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="url(#lg-star)" stroke="#c99700" stroke-width=".7"/>
+    </symbol>
+
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#cfe9ff" stroke="#2f7fc4" stroke-width="1.6"/>
+      <path d="M3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.4-4 5.6-4 9s1.4 6.6 4 9c2.6-2.4 4-5.6 4-9s-1.4-6.6-4-9z" fill="none" stroke="#2f7fc4" stroke-width="1.4"/>
+    </symbol>
+
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 2.2l8 3v6.2c0 5-3.3 8.9-8 10.4-4.7-1.5-8-5.4-8-10.4V5.2z" fill="#dcefff" stroke="#2f7fc4" stroke-width="1.5"/>
+      <path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#1c6db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="i-term" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2" fill="#16202b" stroke="#5d7b93"/>
+      <path d="M6 9l3.4 3L6 15" fill="none" stroke="#7fd27f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 15.5h6" stroke="#dfeaf3" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
+    </symbol>
+
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.6h2L6.5 3.3H4.3z"/>
+    </symbol>
+
+    <symbol id="i-net" viewBox="0 0 24 24">
+      <rect x="3" y="13" width="3.4" height="7" rx="1" fill="currentColor"/>
+      <rect x="8.7" y="9.5" width="3.4" height="10.5" rx="1" fill="currentColor"/>
+      <rect x="14.4" y="6" width="3.4" height="14" rx="1" fill="currentColor"/>
+      <rect x="20" y="2.5" width="3.4" height="17.5" rx="1" fill="currentColor" opacity=".35"/>
+    </symbol>
+
+    <symbol id="i-vol" viewBox="0 0 24 24">
+      <path d="M3 9.2h3.6L12 4.6v14.8L6.6 14.8H3z" fill="currentColor"/>
+      <path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-power" viewBox="0 0 24 24">
+      <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6.4 6.2a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-info" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="#dff0ff" stroke="#3c8fd1" stroke-width="2"/>
+      <circle cx="24" cy="15" r="3" fill="#1b5f9e"/>
+      <rect x="21" y="21" width="6" height="16" rx="3" fill="#1b5f9e"/>
+    </symbol>
+
+    <symbol id="i-chev" viewBox="0 0 16 16">
+      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+
+    <symbol id="i-cat" viewBox="0 0 48 48">
+      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
+      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
+      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="i-headband" viewBox="0 0 48 48">
+      <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
+      <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
+      <rect x="4" y="16" width="40" height="16" rx="4" fill="url(#lg-metal)" stroke="#4e6475" stroke-width="1.2"/>
+      <rect x="6" y="18" width="36" height="4.5" rx="2" fill="#fff" opacity=".38"/>
+      <path d="M24 36c-6.6 0-11.2-4.4-11.2-10.2S17.4 15.6 24 15.6s11.2 4.4 11.2 10.2S30.6 36 24 36zm0-3.2c4.6 0 8-3.1 8-7S28.6 18.8 24 18.8s-8 3.1-8 7 3.4 7 8 7z" fill="#334a5b" transform="translate(0 1.2)"/>
+      <path d="M24 33.6c-4.9 0-8.8-3.5-8.8-8s3.9-8 8.8-8 8.8 3.5 8.8 8-3.9 8-8.8 8zm0-3c3.5 0 6-2.2 6-5s-2.5-5-6-5-6 2.2-6 5 2.5 5 6 5z" fill="none"/>
+      <circle cx="24" cy="25.6" r="2.4" fill="#334a5b"/>
+    </symbol>
+
+    <symbol id="i-shuriken" viewBox="0 0 24 24">
+      <path d="M12 1.2l2.5 8.3 8.3 2.5-8.3 2.5L12 22.8l-2.5-8.3L1.2 12l8.3-2.5z" fill="currentColor"/>
+      <circle cx="12" cy="12" r="2.1" fill="#0b1a26"/>
+    </symbol>
+
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.4 14.8A8.8 8.8 0 0 1 9.2 3.6a9 9 0 1 0 11.2 11.2z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="wallpaper" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="glow g1"></span>
+    <span class="glow g2"></span>
+    <span class="glow g3"></span>
+    <span class="hill"></span>
+  </div>
+
+  <div class="desktop">
+    <div class="desktop-icons" aria-label="Desktop shortcuts">
+      <a class="dicon" href="/">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
+        <span>My Blog</span>
+      </a>
+      <a class="dicon" href="/#notes">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>
+        <span>Notes</span>
+      </a>
+      <a class="dicon" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg>
+        <span>Resume.pdf</span>
+      </a>
+      <button class="dicon" type="button" data-toast="Recycle Bin is empty. Your exploits are safe.">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bin"/></svg>
+        <span>Recycle Bin</span>
+      </button>
+    </div>
+
+    <div class="workspace">
+      <main class="window" id="win" data-state="open">
+        <header class="titlebar" id="titlebar" title="Double-click to maximize">
+          <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+          <span class="tb-title">File Explorer</span>
+          <span class="tb-sub">&mdash; Learning_Rust</span>
+          <div class="window-controls">
+            <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
+            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
+            <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
+          </div>
+        </header>
+
+        <div class="window-frame">
+
+          <div class="explorer">
+            <aside class="sidebar" aria-label="Blog navigation">
+              <h2 class="side-head"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg> Favorites </h2>
+              <a class="side-link" href="/">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Home
+              </a>
+              <a class="side-link" href="/#notes">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Notes
+              </a>
+              <a class="side-link" href="/#articles">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Articles
+              </a>
+              <a class="side-link" href="/#tryhackme">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> TryHackMe
+              </a>
+              <a class="side-link" href="/#hack-the-box">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Hack The Box
+              </a>
+              <a class="side-link" href="/#proving-grounds">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Proving Grounds
+              </a>
+              <a class="side-link" href="/#vulnhub">
+                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
+              </a>
+
+            </aside>
+
+            <section class="content" id="content">
+              
+              <a class="backhome" href="/"><span class="bh-arrow" aria-hidden="true">&larr;</span> Back to Home <span class="bh-jp" lang="ja">ホームへ戻る</span></a>
+              
+              
+              
+              
+              <h3 id="learning-rust">Learning Rust</h3>
+<h3 id="installing-rust-on-linux-cli">Installing Rust on LINUX CLI</h3>
+<pre><code>curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
+</code></pre>
+<h3 id="printing-hello-world">Printing Hello World!!!</h3>
+<pre><code>fn main () {
+   println!(&quot;Hello World!!!&quot;);
+}
+</code></pre>
+<h3 id="compiling-rust-code-with-rustc">Compiling rust code with rustc</h3>
+<pre><code>rustc -o &lt;binary's name&gt; &lt;rust script's name&gt;.rs
+</code></pre>
+<h3 id="or-you-can-use">Or you can use</h3>
+<pre><code>rustc try.rs
+</code></pre>
+<h3 id="cargo">Cargo</h3>
+<p>Cargo is a package manager for Rust and it is used to install dependencies that your code requires.</p>
+<h3 id="checking-cargo-s-version">Checking Cargo's version</h3>
+<pre><code> cargo --version
+</code></pre>
+<h3 id="creating-a-directory-to-manage-project-with-cargo-containing-directory-for-us-a-cargo-toml-file-and-a-srcdirectory-with-a-main-rs-file-inside-it-has-also-initialized-a-new-git-repository-along-with-a-gitignore-file">Creating a directory to manage project with cargo containing directory for us: a Cargo.toml file and a srcdirectory with a main.rs file inside. It has also initialized a new Git repository along with a .gitignore file.</h3>
+<pre><code> cargo new &lt;binary&gt; --bin
+</code></pre>
+<h3 id="to-compile-rust-with-cargo-from-the-directory-run-with-the-command-below-and-spot-the-binary-in-target-debug">To compile Rust with cargo, from the directory, run with the command below and spot the binary in <code>target/debug</code></h3>
+<pre><code> cargo build
+</code></pre>
+<h3 id="to-build-and-run-use">To build and run, use</h3>
+<pre><code> cargo run
+</code></pre>
+<h3 id="to-run-and-check-for-errors-without-creating-a-binary-use">To run and check for errors without creating a binary, use</h3>
+<pre><code> cargo check
+</code></pre>
+<h3 id="to-run-and-compile-a-rust-code-from-github-use">To run and compile a rust code from github, use</h3>
+<pre><code>$ git clone someurl.com/someproject
+$ cd someproject
+$ cargo build
+</code></pre>
+<h3 id="chapter-2-building-a-guessing-game">Chapter 2: Building a Guessing game</h3>
+<p>Learning <code>let,match and other methods</code></p>
+<h3 id="to-import-a-library-use-the-keyword-use-and-to-use-the-specific-library-use">To import a library, use the keyword <code>use</code> and to use the specific library, use <code>::</code></h3>
+<pre><code>use std::io;
+</code></pre>
+<h3 id="to-create-a-mutable-variable-use-mut-and-let-to-define-a-variable">To create a mutable variable, use <code>mut</code> and <code>let</code> to define a variable</h3>
+<pre><code>let  mut foo = &quot;bar&quot;;
+</code></pre>
+<h3 id="creating-a-variable-to-store-string">Creating a variable to store string</h3>
+<pre><code>let mut foo = String::new();
+</code></pre>
+<h3 id="using-io-to-read-lines-and-triggering-a-statement-if-the-functions-fails-to-read-the-line-with-expect">Using io to read lines and triggering a statement if the functions fails to read the line with <code>.expect</code></h3>
+<p>'&amp;' means reference in rust and it allows rust read data once without making it read multiple times.<code>&amp;mut guess</code> is used instead of <code>&amp;guess</code> to make it mutable.</p>
+<pre><code>io::stdin().read_line(&amp;mut guess).expect(&quot;Failed to read lines&quot;);
+</code></pre>
+<h3 id="using-println-to-insert-values-with-placeholders">Using <code>println!()</code> to insert values with placeholders</h3>
+<pre><code>let x  = 9;
+let y = 10;
+println!(&quot;The x is {} and y is {}&quot;,x,y);
+</code></pre>
+<h3 id="to-update-a-crate-use">To update a crate, use</h3>
+<pre><code>cargo update
+</code></pre>
+<h3 id="to-import-a-crate-use-the-keyword-extern-crate">To import a crate, use the keyword <code>extern crate</code></h3>
+<pre><code>extern crate rand
+use std::cmp::Ordering
+</code></pre>
+<h3 id="comparing-a-number-with-std-cmp-ordering">Comparing a number with <code>std::cmp::Ordering</code></h3>
+<pre><code>match guess.cmp(&amp;secret_number){
+      Ordering::Less =&gt; println!(&quot;&quot;),
+      Ordering::Greater =&gt; println!(&quot;&quot;),
+      Ordering::Equal =&gt; println!(&quot;&quot;),
+}
+</code></pre>
+<h3 id="some-functions">Some functions</h3>
+<ul>
+<li>
+<p>.trim() eliminates any whitespace in a a string</p>
+<pre><code> let guess  =  &quot;1&quot;;
+ let mut guess =  guess.trim();
+</code></pre>
+</li>
+<li>
+<p>A variable can be reused in Rust with the .parse() function</p>
+<pre><code>let guess = String::new();
+let mut guess: i32 = guess.trim().parse();
+</code></pre>
+</li>
+<li>
+<p>Use <code>loop{}</code> to create a loop in rust and break it with <code>break</code></p>
+<pre><code>  extern crate rand;
+  use rand::Rng;
+  fn main() {
+      let _secret_number = rand::thread_rng().gen_range(1,101);
+      loop {
+          let guess: u32  =  10;
+          if guess ==  10 {
+             println!(&quot;Success&quot;);
+             break;
+          }
+      }
+  }
+</code></pre>
+</li>
+</ul>
+<h3 id="guessing-game-final-code">Guessing game final code</h3>
+<pre><code>extern crate rand;
+use std::io;
+use rand::Rng;
+use std::cmp::Ordering;
+fn main() {
+   println!(&quot;Guessing game.....&quot;);
+   let secret_number: u32  =  rand::thread_rng().gen_range(1,101);
+   println!(&quot;The secret number is {}&quot;,secret_number);
+   loop {
+      let mut guess =  String::new();
+      io::stdin().read_line(&amp;mut guess)
+         .expect(&quot;Enter a number.....!!!!&quot;);
+      let guess: u32 = match guess.trim().parse() {
+          Ok(num) =&gt; num,
+          Err(_) =&gt; continue,
+      };
+      match guess.cmp(&amp;secret_number) {
+        Ordering::Less =&gt; println!(&quot;Lesser than the number&quot;),
+        Ordering::Equal =&gt; {
+            println!(&quot;Equal to the number&quot;);
+            break;
+            },
+        Ordering::Greater =&gt; println!(&quot;Greater than the number&quot;),    
+      }
+   }    
+}
+</code></pre>
+<h3 id="common-programming-concepts">Common Programming Concepts</h3>
+<p>This chapter explains the concepts like variables,functions, control flow, basic types and comments</p>
+<h3 id="variables">Variables</h3>
+<ul>
+<li>
+<p>A variable might be mutable or immutable, A variable is mutable if its value can be changed and immutable if its value cannot be changed.The <code>mut</code> keyword makes a variable mutable.</p>
+<p>A code without the <code>mut</code> keyword</p>
+<pre><code>   fn main () {
+   let x = 6; 
+   println!(&quot;X is {}&quot;,x);
+   x = 9;
+   println!(&quot;X is {}&quot;,x);
+}
+</code></pre>
+<p>A code with the <code>mut</code> keyword</p>
+<pre><code>   fn main () {
+   let mut  x = 6; 
+   println!(&quot;X is {}&quot;,x);
+   x = 9;
+   println!(&quot;X is {}&quot;,x);
+}
+</code></pre>
+</li>
+<li>
+<p><code>Const</code> variables are hardcoded and should be in uppercase</p>
+<pre><code>   const MAX_SCORES: u32 = 100000;
+</code></pre>
+</li>
+</ul>
+<h3 id="scalar-types">Scalar Types</h3>
+<p>A Scalar type means a single point character. It can be an <code>integer,floating-point number,Boolean and character</code></p>
+<h3 id="integer-types">Integer types</h3>
+<p>An integer can be signed or unsigned. A signed integer can contain both negative and positive integers while unsigned ones can only contain non-negative integers.</p>
+<table>
+<thead>
+<tr>
+<th><strong>length</strong></th>
+<th><strong>signed</strong></th>
+<th><strong>unsigned</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8-bit</td>
+<td>i8</td>
+<td>u8</td>
+</tr>
+<tr>
+<td>16-bit</td>
+<td>i16</td>
+<td>i16</td>
+</tr>
+<tr>
+<td>32-bit</td>
+<td>i32</td>
+<td>u32</td>
+</tr>
+<tr>
+<td>64-bit</td>
+<td>i64</td>
+<td>u64</td>
+</tr>
+<tr>
+<td>Arch</td>
+<td>isize</td>
+<td>usize</td>
+</tr>
+</tbody>
+</table>
+<h3 id="calculating-the-numbers-that-each-length-can-store">Calculating the numbers that each length can store</h3>
+<ul>
+<li>
+<p>Signed integer</p>
+<pre><code>(2n − 1) N refers to the amount of bit e.g (2 raise to 8-1) which is 2 raise to 7-1 
+</code></pre>
+</li>
+<li>
+<p>Unsigned integer</p>
+<pre><code>(2n − 1) which is 2 raise to power the bit,then the result -1
+</code></pre>
+</li>
+<li>
+<p>If use are unsure of the type of integer, you should use default <code>i32</code>.<code>isize and usize</code> are used when indexing collections.</p>
+</li>
+</ul>
+<h3 id="boolean">Boolean</h3>
+<ul>
+<li>
+<p>It is denoted by <code>bool</code> in Rust.It can either be <code>true</code> or <code>false</code></p>
+<pre><code>let x: bool = true;
+let y: bool = false;
+</code></pre>
+</li>
+</ul>
+<h3 id="character">Character</h3>
+<ul>
+<li>
+<p>It is denoted by <code>char</code>.It represents unicode characters e.g emojis</p>
+<pre><code>let x: char  =  '[emoji]';
+</code></pre>
+</li>
+</ul>
+<h3 id="compound-types">Compound Types</h3>
+<h3 id="tuple">Tuple</h3>
+<ul>
+<li>
+<p>Tuple is a way of storing variables</p>
+<pre><code>fn main () {
+   let tup: (i32,i32,&amp;str) = (100,100,&quot;str&quot;);
+</code></pre>
+<p>}</p>
+</li>
+<li>
+<p>Use destructuring to break down the values</p>
+<pre><code>let (x,y,z) = tup;
+</code></pre>
+</li>
+<li>
+<p>To also destructure, you can use x followed by . and the value you want to pick</p>
+<pre><code>let hundred  =  x.2;
+println!(hundred);
+</code></pre>
+</li>
+</ul>
+<h3 id="array">Array</h3>
+<ul>
+<li>
+<p>An array contains values and they must be of the same type. It is denoted by <code>[]</code>.</p>
+<pre><code>let x = [1,2,3,4];
+</code></pre>
+</li>
+<li>
+<p>To pick a value, use <code>x[index of the number]</code></p>
+<pre><code>println!(&quot;X is {}&quot;,x);
+</code></pre>
+</li>
+</ul>
+<h3 id="functions">Functions</h3>
+<ul>
+<li>
+<p>A function name should be separated with underscore and should not be in camel case
+e.g</p>
+<pre><code>fn main() {
+ println!(&quot;{}&quot;,printing_five());
+}
+fn printing_five() -&gt; i32 {
+   return 5;
+
+} 
+</code></pre>
+</li>
+<li>
+<p>Passing an argument or parameter into a function</p>
+<pre><code>fn main () {
+   multiply_by_five(100);
+}
+
+fn multiply_by_five(x: i32) {
+    let result: i32 =  x * 5;
+    println!(&quot;The result is {}&quot;,result);
+}
+</code></pre>
+<h3 id="control-flow">Control Flow</h3>
+</li>
+<li>
+<p>An example of an <code>if else</code> statement</p>
+<pre><code>  fn main () {
+     let x: bool =  true;
+     let y: bool = true;
+     println!(&quot;{}&quot;,compare_boolean(x,y));
+  }
+  fn compare_boolean(x: bool,y: bool) -&gt; String {
+     if x == y {
+        return &quot;Same Boolean&quot;.to_string()
+     } else {
+        return &quot;Different boolean&quot;.to_string()
+     }
+  }
+</code></pre>
+</li>
+<li>
+<p>Using <code>if</code> in a let statement, it should be noted that the if condition should return the same type e.g <code>str</code> should not be replaced with <code>integer</code>.</p>
+<pre><code> fn main () {
+  let condition: bool = true;
+  let number: i32  =  if condition {
+      5
+  } else {
+      6
+  };
+  println!(&quot;{}&quot;,number);
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="loops">Loops</h3>
+<ul>
+<li>The main types of loops are <code>loop,while and for</code></li>
+</ul>
+<h3 id="loop">Loop</h3>
+<ul>
+<li>
+<p>Repeating code with loop, break with <code>ctrl + c</code> {Sikes}</p>
+<pre><code>fn main () {
+  loop {
+      println!(&quot;Liftoff!!!&quot;);
+  }
+}
+</code></pre>
+</li>
+<li>
+<p>Using while loop</p>
+<pre><code>fn main () {
+  let mut number: i32 = 3;
+  while number != 0 {
+       println!(&quot;Hichichichic,number equals to 0&quot;);
+       number = number - 1;
+  }
+  println!(&quot;Liftoff!!!!!&quot;);
+}
+</code></pre>
+</li>
+<li>
+<p>Using <code>while</code> loop to print out the elements of a collection</p>
+<pre><code> fn main () {
+ let items = [100,90,90,-100];
+ let mut index = 0;
+ while index &lt; items.len() {
+       println!(&quot;The value is {}&quot;,items[index]);
+       index = index + 1;
+ }
+ println!(&quot;Items printed&quot;)
+}
+</code></pre>
+</li>
+<li>
+<p>A for loop looks like this,looping through it requires the <code>iter()</code> function</p>
+<pre><code>     fn main () {
+   let elements = [1,23,45,67,88];
+   for element in elements.iter() {
+       println!(&quot;Element: {}&quot;,element);
+   }
+}
+</code></pre>
+</li>
+<li>
+<p>To reverse the order of the array, use the <code>rev()</code> function, notice the syntax <code>(&lt;start number&gt;..&lt;end number&gt;).rev()</code></p>
+<pre><code>fn main() {
+ for i in (1..100).rev() {
+     println!(&quot;Value: {}&quot;,i);
+ }
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="ownership">Ownership</h3>
+<h3 id="rules">Rules:</h3>
+<ul>
+<li>Every value has a variable which is the <code>owner</code></li>
+<li>When a variable is out of scope, the value will be dropped</li>
+<li>A value cannot have multiple variables i.e <code>owners</code></li>
+</ul>
+<h3 id="learning-ownership-with-string-data-type">Learning Ownership with <code>String</code> data type</h3>
+<ul>
+<li>
+<p>When you create a string with <code>String::from(&quot;Hello&quot;)</code>,it automatically adds it to the heap because the size is unknown at compile time.Although, this kind of string can be mutated e.g</p>
+<pre><code>fn main() { 
+ let mut string = String::from(&quot;Hello&quot;);
+ string.push_str(&quot;, world&quot;);
+ println!(&quot;{}&quot;,string);
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="memory-allocation-of-the-two-strings">Memory Allocation of the two strings</h3>
+<ul>
+<li>
+<p>Every programming language requires a garbage collector which is required to return unused memory but in the case of rust, it does not exist and it is left to us to clean up unused memory. This forces Rust to spot <code>unused variables</code> as a bug, Rust takes a different path and memory is unused if a variable is out of scope e.g</p>
+<pre><code>fn main() {
+   let mut string =  String::from(&quot;hello&quot;) //Variable x is still in use
+                                           // still in use
+} // No longer in use after this curly brace and calls the drop function after this curly brace
+</code></pre>
+</li>
+</ul>
+<h3 id="ways-that-data-and-variables-interact-move">Ways that data and variables interact: <code>Move</code></h3>
+<ul>
+<li>
+<p>Multiple variables can interact with the same data e.g</p>
+<pre><code>  fn main() {
+   let x =  100;
+   let z = x;
+   println!(&quot;{},{}&quot;,x,z);
+}
+</code></pre>
+</li>
+<li>
+<p>This concept does not apply to strings e.g</p>
+<pre><code>fn main() {
+   let x = String::from(&quot;Hello&quot;);
+   let s2 = x;
+ }
+</code></pre>
+<p>The above code will lead to a <code>double free flow</code> error because once Rust tris to call the <code>drop</code> function,the two variables will point to the same location. Freeing memory twice can lead to memory corruption and cause security vulnerabilities. The best solution is to apply the shallow copy by copying only the pointer,capacity and length.</p>
+</li>
+<li>
+<p>If you want to deeply copy the heap data of a String, use the <code>clone()</code> function e.g</p>
+<pre><code>fn main() {
+    let x = String::from(&quot;Hello&quot;);
+    let x2 = x.clone();
+    println!(&quot;{},{}&quot;,x,x2);
+}
+</code></pre>
+</li>
+<li>
+<p>Types that allow the <code>COPY</code> trait</p>
+<ul>
+<li>All Integer types</li>
+<li>All floating point types</li>
+<li>All <code>char</code> types</li>
+<li>Boolean e.g <code>true</code> and <code>false</code></li>
+<li>Tuple containing the allowed types e.g <code>[i32,i64,f64]</code> not <code>[i32,u66,&amp;str]</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="referencing-and-dereferencing">Referencing and Dereferencing</h3>
+<p>Referencing is denoted by <code>&amp;</code>, it does not take ownership of a variable's value but just makes a reference to it e.g</p>
+<pre><code>    fn main() {
+     let z = String::from(&quot;Hello&quot;);
+     let length = calculate_length(&amp;z);
+     println!(&quot;The length of \&quot;{}\&quot; is {}&quot;,z,length);
+  }
+  fn calculate_length(s: &amp;String) -&gt; usize {
+      return s.len()
+  }
+</code></pre>
+<ul>
+<li>
+<p>References are immutable i.e they cannot be modified. The code below will trigger an error</p>
+<pre><code>  fn main() {
+   let z = String::from(&quot;Hello&quot;);
+   change_me(&amp;z);
+}
+fn change_me(x: &amp;String) {
+    x.push_str(&quot;, world&quot;);
+}
+</code></pre>
+</li>
+<li>
+<p>Mutable references: To mutate a variable,the mut keyword should be set, then the argument of the function should be set like this e.g <code>s: &amp;mut String</code>, to call our function,the following argument should be set <code>&amp;mut &lt;variable's name&gt;</code></p>
+<pre><code>fn main() {
+   let mut string: String = String::from_new(&quot;Hello world&quot;);
+   change_me(&amp;mut string);
+   println!(&quot;{}&quot;,string);
+}
+fn change_me(s: &amp;mut String) {
+   s.push_str(&quot; ls&quot;);
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="mutable-reference-data-race-prevention-in-rust">Mutable reference: Data race prevention in Rust</h3>
+<ul>
+<li>You cannot make mutable reference to a variable twice.This benefit prevents data race at compile time. A data raace is similar to race condition and happens under these three circumstances
+<ul>
+<li>
+<p>Two or more pointers access the same data at the same time</p>
+</li>
+<li>
+<p>At least one of the pointers is used to write data</p>
+</li>
+<li>
+<p>No mechanisms used to synchronize access to this data</p>
+<pre><code>//This code will trigger a data raceerror
+fn main () {
+   let string = String::from(&quot;Hello world&quot;);
+   let r2 = &amp;mut string;
+   let r3 =&amp;mut string;
+}
+// Best fix is to create out of scope simulaneous variables
+let string  = String::from(&quot;Hellow world&quot;);
+{
+ let r1 = &amp;mut string;
+ let r2 =  &amp;mut string;
+}
+</code></pre>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="dangling-pointer">Dangling pointer</h3>
+<ul>
+<li>
+<p>A <code>dangling</code> pointer is a pointer that points to amemory given to someone else e.g making reference to a variable already out of scope with its memory already previously allocated.</p>
+<pre><code>//error
+fn main() {
+    let do_nothing = dangle();
+}
+fn dangle() -&gt; &amp;String{
+    let s: String = String::from(&quot;Hello world&quot;);
+    &amp;s
+}
+//fix
+fn main() {
+let do_nothing = dangle();
+}
+fn dangle() -&gt; String{
+    let s: String = String::from(&quot;Hello world&quot;);
+    s
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="string-slices">String Slices</h3>
+<p>It is used to grab to a part of a String.</p>
+<ul>
+<li>
+<p>Syntax-:<code> &amp;&lt;variable&gt;[starting_index..ending_index]</code></p>
+</li>
+<li>
+<p>Code Snippet</p>
+<pre><code>fn main() {
+    let string : String = String::from(&quot;Hello world&quot;);
+    let s1 = &amp;string[3..];
+    println!(&quot;{}&quot;,s1);
+}
+</code></pre>
+</li>
+<li>
+<p>Picking the whole data with <code>.len()</code></p>
+<pre><code>fn main() {
+   let string: String = String::from(&quot;Hello, world&quot;);
+   let size: usize = string.len();
+   let s1 = &amp;string[0..size]; 
+   println!(&quot;{}&quot;,s1);
+}
+</code></pre>
+</li>
+<li>
+<p>Instead of the whole len() stuff, you can use <code>&amp;string[..]</code></p>
+</li>
+</ul>
+<h3 id="slicing-an-array">Slicing an array</h3>
+<pre><code>fn main() {
+   let a = [1,3,4,5];
+   let a1 = &amp;a[0..3];
+   println!(&quot;{:?}&quot;,a1);
+}
+</code></pre>
+<ul>
+<li>use <code>println!(&quot;{:?}&quot;)</code> to print an array</li>
+</ul>
+<h3 id="using-struct-to-structure-out-data">Using struct to structure out data</h3>
+<p>Structs are more like tuple but are more flexible than the latter because you don't have to rely on the order of data to get values.It is denoted by the keyword <code>struct</code> and contianed in curly braces.Then, inside the curly braces,we define the name,type of piece of data called fields.</p>
+<ul>
+<li>
+<p>A template of the struct has to be created</p>
+<pre><code>//Creating an instance of the struct
+    struct User {
+         username: String,
+         email: String,
+         sign_in_count: u64,
+         active: bool,
+    }
+</code></pre>
+</li>
+<li>
+<p>Then, it should be declared later</p>
+<pre><code>//Declaring the struct user
+    let user1 = User {
+        username: String::from(&quot;Kazeem02@gamil.com&quot;),
+        email: String::from(&quot;Kazeem03&quot;),
+        sign_in_count: 1000,
+        active: true,
+    };
+    println!(&quot;{}&quot;,user1.username);
+</code></pre>
+</li>
+<li>
+<p>To get a specific value,use the dot notation, e.g <code>user.username</code></p>
+</li>
+<li>
+<p>To change a specific value, you have to make it mutable i.e setting the <code>mut</code> keyword</p>
+<pre><code>  let mut user1 = User {
+          username: String::from(&quot;Kazeem02@gamil.com&quot;),
+          email: String::from(&quot;Kazeem03&quot;),
+          sign_in_count: 1000,
+          active: true,
+      };
+      user1.email = String::from(&quot;Ojay&quot;);
+</code></pre>
+</li>
+</ul>
+<h3 id="writing-a-function-that-returns-a-user-instance-of-a-struct">Writing a function that returns a user Instance of a struct</h3>
+<pre><code>//Function returning a struct instance
+fn build_user(email: String,name: String) -&gt; User {
+    User {
+        name: name,
+        email: email,
+        age: 10,
+        is_active: false
+    }
+}
+</code></pre>
+<ul>
+<li>
+<p>Repeating the variable and field wil be stressful, use the field init method,e.g imstead of <code>email:email</code>,use email only</p>
+<pre><code>//Function returning a struct instance
+fn build_user(email: String,name: String) -&gt; User {
+    User {
+        name,
+        email,
+        age: 10,
+        is_active: false
+    }
+}
+</code></pre>
+</li>
+</ul>
+<h3 id="using-the-update-instance-to-add-instances-of-a-struct-instance">Using the update instance to add instances of a struct instance</h3>
+<p>The syntax <code>..&lt;struct's instance</code> specifies that the remaining fields not explicitly set should have the same value as the fields in the given instance.</p>
+<pre><code> let mut user1 =  User {
+     name: String::from(&quot;Ms Ilaro&quot;),
+     email: String::from(&quot;ZainabYassmineee&quot;),
+     age: -9,
+     is_active: true
+ };
+ let mut user2 = User{
+     name: String::from(&quot;Nardo@gmail.com&quot;),
+     email: String::from(&quot;wthisthat@gmail.com&quot;),
+     ..user1
+ };
+</code></pre>
+<h3 id="struct-tuple">Struct tuple</h3>
+<p>Tuple structs are useful when you want to give more meaning to a tuple rather than creating a normal tuple e.g</p>
+<pre><code> struct Name(String,String,String)
+
+fn main() {
+    struct Color(i32,i32,i32);
+    struct Point(i32,i32,i32);
+    let color1 =  Color(1,2,34);
+    let point1 =  Point(1,2,34);
+    println!(&quot;{},{}&quot;,point1.0,color1.1);
+}
+</code></pre>
+<h3 id="traits-in-rust">TRAITS in rust</h3>
+<p>A trait defines the functionality a particular type has and can share with other types. We can use traits to define shared behavior in an abstract way. We can use trait bounds to specify that a generic type can be any type that has certain behavior.</p>
+<h3 id="printing-a-struct">Printing a struct</h3>
+<ul>
+<li>
+<p>Printing a struct requires the println! macro <code>println!(&quot;{:?}&quot;,&lt;struct's instance&gt;)</code></p>
+</li>
+<li>
+<p>To achieve this, add <code>#[derive(Debug)]</code> before the struct e.g</p>
+<pre><code> fn main() {
+    #[derive(Debug)]
+    struct Rect{
+         width: i32,
+         height: i32
+    }
+    let rect1 = Rect {
+        width: 100,
+        height: 2000
+    };
+    let answer: i32 = area(&amp;rect1.width,&amp;rect1.height);
+    println!(&quot;The answer is {},struct is {:?}&quot;,answer,rect1);
+    fn area(width: &amp;i32, height: &amp;i32) -&gt; i32{
+      width * height
+    }
+ }
+</code></pre>
+</li>
+</ul>
+<h3 id="method-syntax">Method Syntax</h3>
+<p>Method are declared like functions with the <code>fn</code> keyword but it is defined within the context of a struct.The first parameter of a method is <code>self</code>.</p>
+<ul>
+<li>
+<p>Method are placed within a struct context with <code>impl</code>, <code>self</code> is used by method to access fields of a struct.it can be referenced mutably or immutably</p>
+<pre><code>//Struct
+#[derive(Debug)]
+struct Rect {
+   width: u32,
+   height: u32
+}
+//impl to place within a struct's context
+impl Rect {
+   fn area(&amp;self) -&gt; u32 {
+      self.width * self.height
+   }
+}
+fn main() {
+   let rect1 = Rect {width: 90,height: 100};
+   println!(&quot;The answer is {}&quot;,rect1.area());
+}
+</code></pre>
+</li>
+<li>
+<p>Adding multiple parameters to access another struct instance</p>
+<pre><code>  //Struct
+  #[derive(Debug)]
+  struct Rect {
+     width: u32,
+     height: u32
+  }
+  impl Rect {
+     fn area(&amp;self) -&gt; u32 {
+        self.width * self.height
+     }
+     fn can_hold(&amp;self, other: &amp;Rect) -&gt; bool {
+        self.width &gt; other.width &amp;&amp; self.height &gt; other.height
+     }
+  }
+  fn main() {
+     let rect1 = Rect {width: 90,height: 100};
+     let rect2 = Rect {width: 10,height: 10};
+     println!(&quot;The answer is {}&quot;,rect1.area());
+     println!(&quot;Can rect1 hold rect2? {}&quot;,rect1.can_hold(&amp;rect2));
+</code></pre>
+</li>
+</ul>
+<h3 id="associated-functions">Associated functions</h3>
+<p>Associated functions allows us to declare methods within <code>impl</code> blocks without need to use the <code>self</code> parameter. They don't have the instance of self to work with.They are called using this namespace syntax <code>::</code>.<code>String::from()</code> is an associated function.</p>
+<ul>
+<li>
+<p>Example:</p>
+<pre><code>//Struct
+#[derive(Debug)]
+struct Rect {
+   width: u32,
+   height: u32
+}
+impl Rect {
+   fn area(&amp;self) -&gt; u32 {
+      self.width * self.height
+   }
+   fn can_hold(&amp;self, other: &amp;Rect) -&gt; bool {
+      self.width &gt; other.width &amp;&amp; self.height &gt; other.height
+   }
+   //Associated function
+   fn square(size: u32) -&gt; Rect {
+      Rect { width: size,height: size}
+   }
+}
+fn main() {
+   let rect1 = Rect {width: 90,height: 100};
+   let rect2 = Rect {width: 10,height: 10};
+   let rect3 = Rect::square(100);
+   println!(&quot;{:?}&quot;,rect3);
+   println!(&quot;The answer is {}&quot;,rect1.area());
+   println!(&quot;Can rect1 hold rect2? {}&quot;,rect1.can_hold(&amp;rect2));
+}
+</code></pre>
+</li>
+<li>
+<p>You can split the methods and associated functions into multiple <code>impl</code> blocks. Although, it does not make actual sense to split the methods but it is also a valid syntax e.g</p>
+<pre><code>//Struct
+#[derive(Debug)]
+struct Rect {
+   width: u32,
+   height: u32
+}
+impl Rect {
+   fn area(&amp;self) -&gt; u32 {
+      self.width * self.height
+   }
+   fn can_hold(&amp;self, other: &amp;Rect) -&gt; bool {
+      self.width &gt; other.width &amp;&amp; self.height &gt; other.height
+   }
+}
+
+impl Rect {
+   //Associated function
+   fn square(size: u32) -&gt; Rect {
+      Rect { width: size,height: size}
+   }
+}
+</code></pre>
+</li>
+</ul>
+
+              
+              <footer class="site-foot">
+                <span>&copy; 2027 SENSEIXENUS</span>
+                <button class="foot-top" type="button" id="toTop">&uarr; Top</button>
+              </footer>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <canvas class="hail" id="hail" aria-hidden="true"></canvas>
+
+  <nav class="taskbar" aria-label="Taskbar">
+    <button class="start-orb" type="button" id="startBtn" aria-label="Open Start menu" aria-expanded="false">
+      <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
+    </button>
+    <span class="tb-sep" aria-hidden="true"></span>
+    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
+      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
+      <span class="task-label">File Explorer</span>
+    </button>
+
+    <div class="tray">
+      <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
+      <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
+    </div>
+  </nav>
+
+  <div class="start-menu" id="startMenu" aria-hidden="true">
+    <div class="sm-left">
+      <a class="sm-item" href="/"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg><span>Home</span></a>
+      <a class="sm-item" href="/#notes"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Notes</span></a>
+      <a class="sm-item" href="/#tryhackme"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>TryHackMe</span></a>
+      <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
+      <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
+      <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
+      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
+    </div>
+    <div class="sm-right">
+      <div class="sm-user">
+        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
+        <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
+      </div>
+      <div class="sm-sep" aria-hidden="true"></div>
+      <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
+      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
+      <div class="sm-shutdown">
+        <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="closeModal" aria-hidden="true">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
+      <div class="dialog-body">
+        <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
+        <div>
+          <p id="dlgTitle" class="dialog-head">You can't close the internet.</p>
+          <p class="dialog-text">Minimize the window instead &mdash; the grind never stops.</p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="btn" type="button" data-close-modal>Cancel</button>
+        <button class="btn primary" type="button" id="confirmMin">Minimize</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
+    <div class="shutdown-inner">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="shutdown-text" id="shutdownText">Shutting down&hellip;</p>
+      <button class="btn primary restart" type="button" id="restartBtn" hidden>Restart</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/highlight.min.js?v=2026-12-21b" defer></script>
+  <script src="/assets/js/w7.js?v=2026-12-21b" defer></script>
+</body>
+</html>
