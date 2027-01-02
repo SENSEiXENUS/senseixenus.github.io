@@ -4,10 +4,13 @@
   "private": true,
   "description": "SENSEIXENUS blog (Hexo)",
   "scripts": {
-    "build": "hexo generate",
+    "build": "hexo clean && hexo generate",
     "clean": "hexo clean",
     "server": "hexo server",
-    "deploy": "hexo generate"
+    "generate": "hexo generate",
+    "new": "node tools/import-md.mjs",
+    "deploy": "bash tools/deploy.sh",
+    "deploy:build": "hexo generate"
   },
   "hexo": {
     "version": "8.1.2"
