@@ -7,13 +7,22 @@ categories:
 tags:
   - "CVE"
   - "Vulnerability Research"
+  - "Finsys"
   - "LDAP Injection"
   - "Username Enumeration"
   - "CWE-90"
-cover: /images/covers/cves.svg
+cover: /images/covers/vendor-finsys.png
 permalink: posts/CVES/dockhand_ldap.html
 layout: post
 ---
+
+<div class="vendor-banner">
+  <img src="/images/vendors/finsys.svg" alt="Finsys logo" />
+  <div>
+    <div class="vendor-name">Vendor: <a href="https://github.com/Finsys">Finsys</a></div>
+    <div class="vendor-product">Product: <a href="https://github.com/Finsys/dockhand">Dockhand</a></div>
+  </div>
+</div>
 
 - Advisory: [GHSA-vmm5-cjvh-7vmv](https://github.com/Finsys/dockhand/security/advisories/GHSA-vmm5-cjvh-7vmv)
 - CVE: [CVE-2026-110256](https://nvd.nist.gov/vuln/detail/CVE-2026-110256)

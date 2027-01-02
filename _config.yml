@@ -27,7 +27,7 @@ syntax_highlighter: highlight.js
 highlight:
   line_number: true
   wrap: true
-  hljs: false
+  hljs: true
   tab_replace: '  '
 
 markdown:

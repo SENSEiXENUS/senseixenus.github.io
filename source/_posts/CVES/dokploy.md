@@ -7,12 +7,21 @@ categories:
 tags:
   - "CVE"
   - "Vulnerability Research"
+  - "Dokploy"
   - "Command Injection"
   - "CWE-78"
-cover: /images/covers/cves.svg
+cover: /images/covers/vendor-dokploy.png
 permalink: posts/CVES/dokploy.html
 layout: post
 ---
+
+<div class="vendor-banner">
+  <img src="/images/vendors/dokploy.png" alt="Dokploy logo" />
+  <div>
+    <div class="vendor-name">Vendor: <a href="https://github.com/Dokploy">Dokploy</a></div>
+    <div class="vendor-product">Product: <a href="https://github.com/Dokploy/dokploy">Dokploy</a></div>
+  </div>
+</div>
 
 - Advisory: [GHSA-qjrc-g63x-qhp9](https://github.com/Dokploy/dokploy/security/advisories/GHSA-qjrc-g63x-qhp9)
 - CVE: [CVE-2026-72885](https://nvd.nist.gov/vuln/detail/CVE-2026-72885)

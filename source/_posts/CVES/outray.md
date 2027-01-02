@@ -9,10 +9,19 @@ tags:
   - "CVE-2026-22819"
   - "Race Condition"
   - "Vulnerability Research"
-cover: /images/covers/cves.svg
+  - "Outray"
+cover: /images/covers/vendor-outray.png
 permalink: posts/CVES/outray.html
 layout: post
 ---
+
+<div class="vendor-banner">
+  <img src="/images/vendors/outray.png" alt="Outray logo" />
+  <div>
+    <div class="vendor-name">Vendor: <a href="https://github.com/outray-platform">Outray</a></div>
+    <div class="vendor-product">Product: <a href="https://github.com/outray-platform/outray">Outray</a></div>
+  </div>
+</div>
 
 - Advisory: [GHSA-45hj-9x76-wp9g](https://github.com/outray-tunnel/outray/security/advisories/GHSA-45hj-9x76-wp9g)
 - CVE: [CVE-2026-22819](https://github.com/advisories/GHSA-45hj-9x76-wp9g)

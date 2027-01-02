@@ -7,10 +7,19 @@ categories:
 tags:
   - "CVE"
   - "Vulnerability Research"
-cover: /images/covers/cves.svg
+  - "Finsys"
+cover: /images/covers/vendor-finsys.png
 permalink: posts/CVES/dockhand.html
 layout: post
 ---
+
+<div class="vendor-banner">
+  <img src="/images/vendors/finsys.svg" alt="Finsys logo" />
+  <div>
+    <div class="vendor-name">Vendor: <a href="https://github.com/Finsys">Finsys</a></div>
+    <div class="vendor-product">Product: <a href="https://github.com/Finsys/dockhand">Dockhand</a></div>
+  </div>
+</div>
 
 -----------------
 

@@ -7,12 +7,21 @@ categories:
 tags:
   - "CVE"
   - "Vulnerability Research"
+  - "Tally"
   - "Path Traversal"
   - "Arbitrary File Read"
-cover: /images/covers/cves.svg
+cover: /images/covers/vendor-tally.png
 permalink: posts/CVES/tally.html
 layout: post
 ---
+
+<div class="vendor-banner">
+  <img src="/images/vendors/tally.png" alt="Tally (jerrybarry) logo" />
+  <div>
+    <div class="vendor-name">Vendor: <a href="https://github.com/jerrybarry">Tally (jerrybarry)</a></div>
+    <div class="vendor-product">Product: <a href="https://github.com/jerrybarry/tally">Tally</a></div>
+  </div>
+</div>
 
 - Advisory: [GHSA-x3jp-2cwp-7q9m](https://github.com/jerrybarry/tally/security/advisories/GHSA-x3jp-2cwp-7q9m)
 - Product: [jerrybarry/tally](https://github.com/jerrybarry/tally)

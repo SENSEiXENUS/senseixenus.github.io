@@ -7,10 +7,19 @@ categories:
 tags:
   - "CVE"
   - "Vulnerability Research"
-cover: /images/covers/cves.svg
+  - "Python Software Foundation"
+cover: /images/covers/vendor-python.png
 permalink: posts/CVES/httplib_crlf.html
 layout: post
 ---
+
+<div class="vendor-banner">
+  <img src="/images/vendors/python.png" alt="Python Software Foundation logo" />
+  <div>
+    <div class="vendor-name">Vendor: <a href="https://www.python.org/">Python Software Foundation</a></div>
+    <div class="vendor-product">Product: <a href="https://github.com/python/cpython">CPython / httplib</a></div>
+  </div>
+</div>
 
 -------------
 
