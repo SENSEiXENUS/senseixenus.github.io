@@ -89,7 +89,7 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <ul>
 <li>Common verbs-:</li>
 </ul>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs asm">add (some data together)<br>sub (subtract)<br>mul (multiply)<br>div divide some data<br>mov move some data into or out of storage<br>comp (compare two pieces of data together)<br>test some other properties of data<br></code></pre></td></tr></table></figure>
+<figure class="highlight x86asm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs x86asm"><span class="hljs-keyword">add</span> (some data together)<br><span class="hljs-keyword">sub</span> (subtract)<br><span class="hljs-keyword">mul</span> (multiply)<br><span class="hljs-keyword">div</span> divide some data<br><span class="hljs-keyword">mov</span> move some data <span class="hljs-keyword">into</span> <span class="hljs-keyword">or</span> <span class="hljs-keyword">out</span> of storage<br>comp (compare two pieces of data together)<br><span class="hljs-keyword">test</span> some other properties of data<br></code></pre></td></tr></table></figure>
 <ul>
 <li>Registers</li>
 <li>CPUs need to ne fast, CPUs need a place to access data</li>
@@ -100,7 +100,7 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <ul>
 <li>The address of the next instruction is in a register-:</li>
 </ul>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs asm">eio(x86), rip(amd64),r15(arm)<br></code></pre></td></tr></table></figure>
+<figure class="highlight x86asm"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs x86asm">eio(x86), <span class="hljs-built_in">rip</span>(amd64),<span class="hljs-built_in">r15</span>(arm)<br></code></pre></td></tr></table></figure>
 <ul>
 <li>Load registers into assembly with <code>mov</code></li>
 </ul>
@@ -108,16 +108,16 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <ul>
 <li>32-bit caveat ( if you write to a 32-bit partial e.g eax, the CPU will zero out the rest from the register.</li>
 </ul>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs asm">mov rax to 0xfffffffffffffffffff<br>mov eax, 0x539<br></code></pre></td></tr></table></figure>
+<figure class="highlight x86asm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs x86asm"><span class="hljs-keyword">mov</span> <span class="hljs-built_in">rax</span> to <span class="hljs-number">0xfffffffffffffffffff</span><br><span class="hljs-keyword">mov</span> <span class="hljs-built_in">eax</span>, <span class="hljs-number">0x539</span><br></code></pre></td></tr></table></figure>
 <ul>
 <li>You can move a general purpose register to another general purpose register.</li>
 <li>Consider</li>
 </ul>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs asm">mov eax, -1<br></code></pre></td></tr></table></figure>
+<figure class="highlight x86asm"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs x86asm"><span class="hljs-keyword">mov</span> <span class="hljs-built_in">eax</span>, -<span class="hljs-number">1</span><br></code></pre></td></tr></table></figure>
 <ul>
 <li>If you want to operate on that -1 in 64-bit land</li>
 </ul>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs asm">mov eax, -1<br>movsx rax, eax<br></code></pre></td></tr></table></figure>
+<figure class="highlight x86asm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs x86asm"><span class="hljs-keyword">mov</span> <span class="hljs-built_in">eax</span>, -<span class="hljs-number">1</span><br><span class="hljs-keyword">movsx</span> <span class="hljs-built_in">rax</span>, <span class="hljs-built_in">eax</span><br></code></pre></td></tr></table></figure>
 <ul>
 <li><code>movsx</code> does a sign-extending move by copying the top bit to the rest of the register.</li>
 </ul>
