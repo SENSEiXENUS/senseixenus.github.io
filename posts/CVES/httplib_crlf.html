@@ -1,10 +1,11 @@
-<!DOCTYPE html><html lang="en-us" theme-mode="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Python's cython httplib set_tunnel CRLF issue | root💀senseicat:~#</title><meta name="keywords" content="CVE,Vulnerability Research"><meta name="description" content="Python&#39;s cython httplib set_tunnel CRLF issue   Original Advisory:   Affected code in http.client._tunnel()-:  1234#Line 984 for header, value in self._tunnel_headers.items():            headers.appe">
+<!DOCTYPE html><html lang="en-us" theme-mode="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Python's cython httplib set_tunnel CRLF issue | root💀senseicat:~#</title><meta name="keywords" content="CVE,Vulnerability Research,Python Software Foundation"><meta name="description" content="Vendor: Python Software Foundation     Product: CPython &#x2F; httplib      Python&#39;s cython httplib set_tunnel CRLF issue   Original Advisory:   Affected code in http.client._tunnel()-:  1234#Line">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Python&#39;s cython httplib set_tunnel CRLF issue">
 <meta property="og:url" content="https://senseixenus.github.io/posts/CVES/httplib_crlf.html">
 <meta property="og:site_name" content="root💀senseicat:~#">
-<meta property="og:description" content="Python&#39;s cython httplib set_tunnel CRLF issue   Original Advisory:   Affected code in http.client._tunnel()-:  1234#Line 984 for header, value in self._tunnel_headers.items():            headers.appe">
+<meta property="og:description" content="Vendor: Python Software Foundation     Product: CPython &#x2F; httplib      Python&#39;s cython httplib set_tunnel CRLF issue   Original Advisory:   Affected code in http.client._tunnel()-:  1234#Line">
 <meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://senseixenus.github.io/images/vendors/python.png">
 <meta property="og:image" content="https://github.com/user-attachments/assets/c26f6ba1-81a3-4837-8d0a-6dcf72c4b8b8">
 <meta property="og:image" content="https://github.com/user-attachments/assets/2fa77f5b-1820-4735-b31f-c052093b8f9b">
 <meta property="og:image" content="https://github.com/user-attachments/assets/98db9867-9b76-4a6c-81da-1b1bf175ab27">
@@ -12,9 +13,10 @@
 <meta property="article:modified_time" content="2026-04-11T09:01:14.000Z">
 <meta property="article:author" content="SENSEIXENUS">
 <meta property="article:tag" content="CVE">
+<meta property="article:tag" content="Python Software Foundation">
 <meta property="article:tag" content="Vulnerability Research">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://github.com/user-attachments/assets/c26f6ba1-81a3-4837-8d0a-6dcf72c4b8b8"><link rel="canonical" href="https://senseixenus.github.io/posts/CVES/httplib_crlf"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="stylesheet" href="/css/arknights.css"><style>@font-face {
+<meta name="twitter:image" content="https://senseixenus.github.io/images/vendors/python.png"><link rel="canonical" href="https://senseixenus.github.io/posts/CVES/httplib_crlf"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="stylesheet" href="/css/arknights.css"><style>@font-face {
   font-family: Bender;
   src: local('Bender'), url("/font/Bender.ttf"), url("/font/Bender.otf");
 }
@@ -85,7 +87,13 @@ if (postBg) lightGallery(postBg, {
  }
 });
 document.addEventListener("pjax:complete", reset);reset()})</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="root💀senseicat:~#" type="application/atom+xml">
-</head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li><li class="navItem"><a class="navBlock" href="/posts/ctf/"><span class="navItemTitle">CTF Writeups</span></a></li><li class="navItem"><a class="navBlock" href="/notes/"><span class="navItemTitle">Notes</span></a></li><li class="navItem"><a class="navBlock" href="/research/"><span class="navItemTitle">Research</span></a></li><li class="navItem"><a class="navBlock" href="/tags/"><span class="navItemTitle">Tags</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>Python's cython httplib set_tunnel CRLF issue</h1><div id="post-info"><span>First Post: <div class="control"><time datetime="2026-04-11T09:01:14.000Z" id="date"> 2026-04-11</time></div></span></div></div><hr><div id="post-content"><hr>
+</head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li><li class="navItem"><a class="navBlock" href="/posts/ctf/"><span class="navItemTitle">CTF Writeups</span></a></li><li class="navItem"><a class="navBlock" href="/notes/"><span class="navItemTitle">Notes</span></a></li><li class="navItem"><a class="navBlock" href="/research/"><span class="navItemTitle">Research</span></a></li><li class="navItem"><a class="navBlock" href="/tags/"><span class="navItemTitle">Tags</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>Python's cython httplib set_tunnel CRLF issue</h1><div id="post-info"><span>First Post: <div class="control"><time datetime="2026-04-11T09:01:14.000Z" id="date"> 2026-04-11</time></div></span></div></div><hr><div id="post-content"><div class="vendor-banner" class='item-img' data-src='/images/vendors/python.png'><img src="/images/vendors/python.png" alt="Python Software Foundation logo" />
+  <div>
+    <div class="vendor-name">Vendor: <a target="_blank" rel="noopener" href="https://www.python.org/">Python Software Foundation</a></div>
+    <div class="vendor-product">Product: <a target="_blank" rel="noopener" href="https://github.com/python/cpython">CPython / httplib</a></div>
+  </div>
+</div>
+<hr>
 <h3 id="python-s-cython-httplib-set-tunnel-crlf-issue"><a href="#python-s-cython-httplib-set-tunnel-crlf-issue" class="headerlink" title="python-s-cython-httplib-set-tunnel-crlf-issue"></a>Python's cython httplib <code>set_tunnel</code> CRLF issue</h3>
 <hr>
 <ul>
@@ -94,7 +102,7 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <ul>
 <li>Affected code in http.client._tunnel()-:</li>
 </ul>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">#Line 984</span><br><span class="line"> for header, value in self._tunnel_headers.items():</span><br><span class="line">            headers.append(f&quot;&#123;header&#125;: &#123;value&#125;\r\n&quot;.encode(&quot;latin-1&quot;))</span><br><span class="line">        headers.append(b&quot;\r\n&quot;)</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs python3">#Line 984<br> for header, value in self._tunnel_headers.items():<br>            headers.append(f&quot;&#123;header&#125;: &#123;value&#125;\r\n&quot;.encode(&quot;latin-1&quot;))<br>        headers.append(b&quot;\r\n&quot;)<br></code></pre></td></tr></table></figure>
 <ul>
 <li>It directly passes headers values without filtering input for \r\n leading to injection of new headers through a header's value.</li>
 <li>Proof-of-concept-:

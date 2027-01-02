@@ -100,15 +100,15 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <li>Cntainerd.sock <code>/custom/containerd/containerd.sock</code></li>
 <li>Exploiting <a target="_blank" rel="noopener" href="https://github.com/kubernetes-sigs/cri-tools/releases/download/v1.36.0/crictl-v1.36.0-darwin-amd64.tar.gz">it</a>-:</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget https://github.com/kubernetes-sigs/cri-tools/releases/download/v1.36.0/crictl-v1.36.0-darwin-amd64.tar.gz</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">wget https://github.com/kubernetes-sigs/cri-tools/releases/download/v1.36.0/crictl-v1.36.0-darwin-amd64.tar.gz<br></code></pre></td></tr></table></figure>
 <ul>
 <li>Creating crictl yaml file-:</li>
 </ul>
-<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">runtime-endpoint:</span> <span class="string">unix:///custom/containerd/containerd.sock</span></span><br><span class="line"><span class="attr">image-endpoint:</span> <span class="string">unix:///custom/containerd/containerd.sock</span></span><br><span class="line"><span class="attr">timeout:</span> <span class="number">10</span></span><br><span class="line"><span class="attr">debug:</span> <span class="literal">false</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">runtime-endpoint:</span> <span class="hljs-string">unix:///custom/containerd/containerd.sock</span><br><span class="hljs-attr">image-endpoint:</span> <span class="hljs-string">unix:///custom/containerd/containerd.sock</span><br><span class="hljs-attr">timeout:</span> <span class="hljs-number">10</span><br><span class="hljs-attr">debug:</span> <span class="hljs-literal">false</span><br></code></pre></td></tr></table></figure>
 <ul>
 <li>Bash</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">crictl <span class="attr">-r</span> unix:///custom/containerd/containerd.sock images</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">crictl <span class="hljs-attr">-r</span> unix:///custom/containerd/containerd.sock images<br></code></pre></td></tr></table></figure>
 <ul>
 <li>If file read is supported, you can read <code>file:///var/run/secrets/kubernetes.io/serviceaccount/token</code></li>
 </ul class='item-img' data-src='https://github.com/user-attachments/assets/1d63c2ac-29e5-4013-8160-1632821738c4'><img width="1205" height="868" alt="image" src="https://github.com/user-attachments/assets/1d63c2ac-29e5-4013-8160-1632821738c4" />
@@ -118,11 +118,11 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <ul>
 <li>DNS specification-:</li>
 </ul>
-<figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;pod-IPv4-address&gt;.&lt;namespace&gt;.pod.&lt;cluster-domain&gt;</span><br></pre></td></tr></table></figure>
+<figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs dns">&lt;pod-IPv4-address&gt;.&lt;namespace&gt;.pod.&lt;cluster-domain&gt;<br></code></pre></td></tr></table></figure>
 <ul>
 <li>Cluster dns-:</li>
 </ul>
-<figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;pod-ipv4-address&gt;.&lt;service-name&gt;.&lt;my-namespace&gt;.svc.&lt;cluster-domain.example&gt;</span><br></pre></td></tr></table></figure>
+<figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs dns">&lt;pod-ipv4-address&gt;.&lt;service-name&gt;.&lt;my-namespace&gt;.svc.&lt;cluster-domain.example&gt;<br></code></pre></td></tr></table></figure>
 <ul>
 <li>You can find dns info at <code>file:///etc/resolv.conf</code>-:</li>
 </ul class='item-img' data-src='https://github.com/user-attachments/assets/887313d6-b6f3-4a5c-b3a4-574e04771adc'><img width="1166" height="832" alt="image" src="https://github.com/user-attachments/assets/887313d6-b6f3-4a5c-b3a4-574e04771adc" />
@@ -132,7 +132,7 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <ul>
 <li>The Kubernetes node configuration can be found at the default path, which is used by the node level kubelet to talk to the Kubernetes API Server. If you can use this configuration, you gain the same privileges as the Kubernetes node.</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">./kubectl <span class="attr">--kubeconfig</span> /etc/kubernetes/admin.conf get nodes</span><br></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/0738ee37-e3cc-47c2-a75a-3a748a5af419'><img width="1425" height="68" alt="image" src="https://github.com/user-attachments/assets/0738ee37-e3cc-47c2-a75a-3a748a5af419" />
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">./kubectl <span class="hljs-attr">--kubeconfig</span> /etc/kubernetes/admin.conf get nodes<br></code></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/0738ee37-e3cc-47c2-a75a-3a748a5af419'><img width="1425" height="68" alt="image" src="https://github.com/user-attachments/assets/0738ee37-e3cc-47c2-a75a-3a748a5af419" />
 <hr>
 <h3 id="hacking-docker-containers-with-cap-sys-ptrace-and-pid-host"><a href="#hacking-docker-containers-with-cap-sys-ptrace-and-pid-host" class="headerlink" title="hacking-docker-containers-with-cap-sys-ptrace-and-pid-host"></a>Hacking docker containers with <code>cap_sys_ptrace</code> and --pid=HOST</h3>
 <hr>
@@ -146,11 +146,11 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <li>Attacking Kubes private registries</li>
 <li>CHeck for catalogue-:</li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl &lt;url&gt;/v2/_catalog</span><br></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/fff5cd16-f15e-4e12-b9ca-431a11234dd9'><img width="891" height="193" alt="image" src="https://github.com/user-attachments/assets/fff5cd16-f15e-4e12-b9ca-431a11234dd9" />
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">curl &lt;url&gt;/v2/_catalog<br></code></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/fff5cd16-f15e-4e12-b9ca-431a11234dd9'><img width="891" height="193" alt="image" src="https://github.com/user-attachments/assets/fff5cd16-f15e-4e12-b9ca-431a11234dd9" />
 <ul>
 <li>Repo getting-:</li>
 </ul>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">http://127.0.0.1:1235/v2/_catalog/madhuakula/k8s-goat-users-repo/manifests/latest</span><br></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/1810ee3d-aaf4-45b2-a6ee-77742e9d0a79'><img width="1290" height="526" alt="image" src="https://github.com/user-attachments/assets/1810ee3d-aaf4-45b2-a6ee-77742e9d0a79" />
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs url">http://127.0.0.1:1235/v2/_catalog/madhuakula/k8s-goat-users-repo/manifests/latest<br></code></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/1810ee3d-aaf4-45b2-a6ee-77742e9d0a79'><img width="1290" height="526" alt="image" src="https://github.com/user-attachments/assets/1810ee3d-aaf4-45b2-a6ee-77742e9d0a79" />
 <ul>
 <li>Env-:</li>
 </ul class='item-img' data-src='https://github.com/user-attachments/assets/d2e514d7-87fc-4507-8ac3-4ad5e8d925e4'><img width="1864" height="604" alt="image" src="https://github.com/user-attachments/assets/d2e514d7-87fc-4507-8ac3-4ad5e8d925e4" />
@@ -160,7 +160,7 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <ul>
 <li>Issue while dumping tar files-:</li>
 </ul class='item-img' data-src='https://github.com/user-attachments/assets/e253c42c-1cce-4134-b54d-5e1349d8bacc'><img width="1790" height="87" alt="image" src="https://github.com/user-attachments/assets/e253c42c-1cce-4134-b54d-5e1349d8bacc" />
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl &lt;url&gt;/v2/&lt;image&gt;/manifests/latest <span class="attr">-H</span> <span class="string">&quot;Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json&quot;</span> <span class="attr">-H</span> <span class="string">&quot;Accept: application/vnd.oci.image.index.v1+json&quot;</span> <span class="attr">-H</span> <span class="string">&quot;Accept: application/vnd.oci.image.manifest.v1+json&quot;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">curl &lt;url&gt;/v2/&lt;image&gt;/manifests/latest <span class="hljs-attr">-H</span> <span class="hljs-string">&quot;Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json&quot;</span> <span class="hljs-attr">-H</span> <span class="hljs-string">&quot;Accept: application/vnd.oci.image.index.v1+json&quot;</span> <span class="hljs-attr">-H</span> <span class="hljs-string">&quot;Accept: application/vnd.oci.image.manifest.v1+json&quot;</span><br></code></pre></td></tr></table></figure>
 <ul>
 <li>Add those new headers above</li>
 </ul>
