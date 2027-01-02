@@ -1023,3 +1023,36 @@ body
 
 .slide .slide-caption .slide-title
   font-size 30px
+
+/* ===== Sidebar author name: fit + glow ===== */
+aside #about h1#Dr
+  margin 10px 0 4px 0
+  padding 0
+  text-align center
+  font-family Bender, 'JetBrains Mono', sans-serif
+  font-size clamp(13px, 1.28vw, 20px)
+  font-weight 700
+  line-height 1.15
+  letter-spacing 0.8px
+  white-space nowrap
+  overflow visible
+
+aside #about h1#Dr a
+  display inline-block
+  padding 0 !important
+  background linear-gradient(92deg, #7dd3fc 0%, #e0f2fe 45%, #93c5fd 100%) !important
+  -webkit-background-clip text !important
+  background-clip text !important
+  color transparent !important
+  -webkit-text-fill-color transparent !important
+  filter drop-shadow(0 0 8px rgba(125, 211, 252, 0.35))
+  transition filter 0.25s ease, transform 0.25s ease
+
+aside #about h1#Dr a:hover
+  background linear-gradient(92deg, #bae6fd 0%, #ffffff 50%, #7dd3fc 100%) !important
+  -webkit-background-clip text !important
+  background-clip text !important
+  color transparent !important
+  -webkit-text-fill-color transparent !important
+  filter drop-shadow(0 0 14px rgba(125, 211, 252, 0.7))
+  transform translateY(-1px)
