@@ -14,7 +14,7 @@ build_time: false
 
 # Body background images
 background_image:
-  dark: /img/bk.jpg
+  dark: ""
   light: /img/pc-bg.jpg
 
 referrer:
