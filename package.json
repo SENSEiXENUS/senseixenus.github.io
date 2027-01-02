@@ -10,7 +10,8 @@
     "generate": "hexo generate",
     "new": "node tools/import-md.mjs",
     "deploy": "bash tools/deploy.sh",
-    "deploy:build": "hexo generate"
+    "deploy:build": "hexo generate",
+    "sync-deploy": "bash tools/build-from-github.sh"
   },
   "hexo": {
     "version": "8.1.2"
