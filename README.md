@@ -9,18 +9,19 @@ converter; you just put the `.md` file in `source/_posts/` (or import it with th
 
 ### Option A — import an existing `.md`
 
+The importer is **writeup-only by default** — it refuses anything outside
+`posts/ctf/...` so private notes cannot be published by accident.
+
 ```bash
-npm run new -- /path/to/MyWriteup.md
-# keep/choose the URL path, e.g.:
-npm run new -- /path/to/file.md --route posts/ctf/HTB/MyBox.md --title "Lab: MyBox"
+npm run new -- /path/to/MyWriteup.md --route posts/ctf/HTB/MyBox.md --title "Lab: MyBox"
 ```
 
-- Preserves `posts/...` route if the input path contains `posts/`
-- Otherwise imports under `posts/Notes/<filename>.md`
+- Only accepts routes under `posts/ctf/` (or pass `--allow-notes` explicitly)
 - Adds front matter (`title`, `date`, `categories`, `tags`, `cover`, `permalink`, `layout`)
 - Keeps the old URL shape: `source/_posts/ctf/HTB/MyBox.md` → `/posts/ctf/HTB/MyBox.html`
+- Only existing Jekyll-site content is in `source/_posts` (137 md files = exact parity with the old site)
 
-Options: `--route`, `--title`, `--date`, `--categories "Notes,Android"`, `--tags "a,b"`, `--permalink`.
+Options: `--route`, `--title`, `--date`, `--tags "a,b"`, `--permalink`, `--allow-notes`.
 
 ### Option B — write a new post manually
 

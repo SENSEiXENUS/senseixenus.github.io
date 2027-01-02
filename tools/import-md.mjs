@@ -2,12 +2,14 @@
 // Import a plain Markdown file into the Hexo source tree with the right
 // front matter, categories, tags, cover and permalink so old URL paths keep working.
 //
-// Usage:
-//   node tools/import-md.mjs <file.md> [--route posts/Notes/Foo.md] [--title "My Title"]
-//                             [--date 2026-01-02] [--categories "Notes,Android"] [--tags "a,b"]
+// Writeup-only by default: only paths under posts/ctf/ are accepted so private
+// notes can never be published accidentally. Use --allow-notes only if you
+// explicitly intend to publish a non-writeup page.
 //
-// If --route is omitted, the path is derived from the input path (anything after
-// `posts/` is preserved, otherwise it goes under `posts/Notes/<basename>`).
+// Usage:
+//   node tools/import-md.mjs <file.md> --route posts/ctf/HTB/MyBox.md [--title "Lab: MyBox"]
+//                             [--date 2026-01-02] [--tags "a,b"] [--allow-notes]
+//
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,12 +94,24 @@ if (!route) {
   else if (input.startsWith(path.join(ROOT, 'source', 'posts'))) {
     route = 'posts/' + path.relative(path.join(ROOT, 'source', 'posts'), input).replace(/\\/g, '/');
   } else {
-    route = 'posts/Notes/' + path.basename(input);
+    route = '';
   }
+}
+if (!route) {
+  console.error('Refusing to import: specify the writeup route explicitly.');
+  console.error('Example: npm run new -- file.md --route posts/ctf/HTB/MyBox.md --title "Lab: MyBox"');
+  process.exit(1);
 }
 if (!route.startsWith('posts/')) route = 'posts/' + route;
 if (!route.endsWith('.md')) route += '.md';
 route = route.replace(/[/\\]+/g, '/').replace(/^posts\/+/, 'posts/');
+
+// Guard: publish writeups only. Never silently add notes/CVEs/etc.
+if (!route.startsWith('posts/ctf/') && !args['allow-notes']) {
+  console.error('Refusing to import: only CTF writeups (posts/ctf/...) are allowed by default.');
+  console.error('Pass --route posts/ctf/<Platform>/<Name>.md, or --allow-notes if you really mean to publish a note.');
+  process.exit(1);
+}
 
 const relFromPosts = route.replace(/^posts\//, '');
 const parts = relFromPosts.split('/');
