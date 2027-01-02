@@ -597,4 +597,17 @@ mov rdi, [rsp] # argc
 mov rdi, [rsp+8] # argv[0]
 mov rdi, [rsp+16] #argv[1]
 ```
+
+- What does `pop` do?
+
+```x86asm
+#It increases the rsp by 8 bytes and moves the value into the register
+.intel_syntax noprefix
+.global _start
+
+_start:
+pop rdi
+mov rax, 60
+syscall
+```
 -----------------
