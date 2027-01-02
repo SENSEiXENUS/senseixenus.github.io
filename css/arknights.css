@@ -4158,3 +4158,42 @@ footer {
   color: var(--theme-highlight);
   background: transparent;
 }
+html {
+  font-size: 14px;
+}
+body {
+  font-size: 14px;
+  line-height: 1.65;
+}
+#post-content {
+  font-size: 14px;
+  line-height: 1.7;
+}
+#post-content h1 {
+  font-size: 1.6em;
+}
+#post-content h2 {
+  font-size: 1.45em;
+}
+#post-content h3 {
+  font-size: 1.3em;
+}
+#post-content h4 {
+  font-size: 1.15em;
+}
+.highlight {
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+#post-title h1 {
+  font-size: 1.7em;
+}
+.posts .recent-post h1.recent-title {
+  font-size: 16px;
+}
+.cw-title {
+  font-size: 14px;
+}
+.slide .slide-caption .slide-title {
+  font-size: 30px;
+}
