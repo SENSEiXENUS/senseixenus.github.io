@@ -4229,3 +4229,13 @@ aside #about h1#Dr a:hover {
   filter: drop-shadow(0 0 11.2px rgba(125,211,252,0.7));
   transform: translateY(-0.8px);
 }
+header nav {
+  justify-content: flex-start;
+  padding-top: 80px;
+}
+aside {
+  padding-top: 0;
+}
+aside #about {
+  margin-top: 0;
+}
