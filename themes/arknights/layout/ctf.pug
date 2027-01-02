@@ -1,0 +1,16 @@
+extends includes/layout.pug
+
+block content
+  #post-bg
+    #post-title
+      h1= page.title || 'CTF Writeups'
+      if page.content
+        #post-content
+          != page.content
+    .ctf-nav
+      each item in ctf_nav()
+        if item.count > 0
+          a(href='#' + item.anchor)
+            = item.label
+            span.ctf-nav-count= '(' + item.count + ')'
+    != ctf_sections()

@@ -1,233 +1,726 @@
+/* ==========================================================================
+   Custom palette — midnight indigo / soft periwinkle (Tokyo Night inspired)
+   Overrides the stock blue/yellow Arknights colors.
+   ========================================================================== */
+:root
+  --theme-adm-warning #fcd34d
+  --theme-adm-note #7dd3fc
+  --theme-adm-success #6ee7b7
+  --theme-adm-failure #fb7185
+
+:root[theme-mode=dark]
+  --cursor-data var(--dark-cursor)
+  --body-background var(--dark-background)
+
+  --theme-highlight #7dd3fc
+  --theme-subcolor #93c5fd
+  --theme-stress #fb7185
+
+  --theme-bar-color-0 #7dd3fc
+  --theme-bar-color-1 #7dd3fca8
+  --theme-bar-color-2 #7dd3fc66
+  --theme-bar-color-3 #7dd3fc33
+
+  --theme-kbd-shadow #0369a1
+  --theme-kbd-text #06111c
+
+  --theme-text-hover #06111c
+
+  --theme-text #cbd5e1
+  --theme-text-light #f0f9ff
+  --theme-text-rev #06111c
+
+  --theme-background #0a1018
+  --theme-bg-trans0 rgba(10, 16, 24, 0.96)
+  --theme-bg-trans1 rgba(17, 27, 40, 0.86)
+  --theme-bg-trans2 rgba(23, 36, 54, 0.9)
+  --theme-bg-hover #12202f
+
+  --theme-bg-light #f0f9ff
+  --theme-bg-soft rgba(125, 211, 252, 0.06)
+  --theme-bg-soft-hover rgba(125, 211, 252, 0.12)
+
+  --theme-ex-header rgba(240, 249, 255, 0.55)
+
+  --theme-btn-bg #334f66
+
+  --theme-border #7dd3fc
+  --theme-border-light #f0f9ff
+  --theme-border-soft rgba(125, 211, 252, 0.16)
+
+  --theme-unimportant #7b93ab
+  --theme-unimportant-trans rgba(123, 147, 171, 0.45)
+  --theme-unimportant-2 #2e4358
+
+  --theme-td-border #7dd3fc
+  --theme-td-hover rgba(125, 211, 252, 0.08)
+
+  --theme-tag-bg #162739
+  --theme-tag-count-bg #20384f
+  --theme-tag-border #20384f
+
+  --theme-loadingbar #7dd3fc
+  --theme-loadingbar-fail #fb7185
+
+  --theme-hide #0a1018
+
+:root[theme-mode=light]
+  --theme-highlight #0284c7
+  --theme-subcolor #0ea5e9
+  --theme-stress #c0392b
+
+  --theme-bar-color-0 #0284c7
+  --theme-bar-color-1 #0284c7a8
+  --theme-bar-color-2 #0284c766
+  --theme-bar-color-3 #0284c733
+
+  --theme-text-hover #ffffff
+  --theme-text #2a3147
+  --theme-text-light #12182b
+  --theme-text-rev #ffffff
+  --theme-background #f5f7fc
+  --theme-bg-trans0 rgba(245, 247, 252, 0.96)
+  --theme-bg-trans1 rgba(255, 255, 255, 0.86)
+  --theme-bg-trans2 rgba(238, 242, 252, 0.94)
+  --theme-bg-hover #ffffff
+  --theme-bg-light #12182b
+  --theme-bg-soft rgba(2, 132, 199, 0.06)
+  --theme-bg-soft-hover rgba(2, 132, 199, 0.12)
+  --theme-ex-header #64748b
+  --theme-btn-bg #24364a
+  --theme-border #0284c7
+  --theme-border-light #12182b
+  --theme-border-soft rgba(2, 132, 199, 0.16)
+  --theme-unimportant #64748b
+  --theme-unimportant-trans rgba(100, 116, 139, 0.45)
+  --theme-unimportant-2 #a7b7c8
+  --theme-td-border #0284c7
+  --theme-td-hover rgba(2, 132, 199, 0.08)
+  --theme-tag-bg #e2eef7
+  --theme-tag-count-bg #c6ddeb
+  --theme-tag-border #cfe2ef
+  --theme-loadingbar #0284c7
+  --theme-hide #ffffff
+
+body
+  background-image radial-gradient(1200px 700px at 78% -80px, rgba(125, 211, 252, 0.12), transparent 60%),
+    radial-gradient(900px 600px at -10% 100%, rgba(56, 189, 248, 0.08), transparent 55%),
+    linear-gradient(180deg, #080e16 0%, #0b1520 50%, #080e16 100%)
+  background-color #0a1018
+  font-family 'JetBrains Mono', 'Segoe UI', 'Microsoft YaHei', sans-serif
+
+:root[theme-mode=light] body
+  background-image radial-gradient(1100px 650px at 80% -80px, rgba(2, 132, 199, 0.10), transparent 60%),
+    linear-gradient(180deg, #f7f9fe 0%, #eef2fb 100%)
+
+main
+  scrollbar-color var(--theme-highlight) transparent
+
+::selection
+  background rgba(125, 211, 252, 0.30)
+  color #fff
+
+header nav .navItemTitle
+  letter-spacing 0.4px
+
+.navBlock:hover .navItemTitle
+  color var(--theme-highlight)
+
+a
+  color var(--theme-highlight)
+
+#post-bg, .recent-post, .card
+  backdrop-filter blur(8px)
+
+#post-bg
+  border 1px solid var(--theme-border-soft)
+  border-radius 10px
+  background-color var(--theme-bg-trans1)
+
+#post-title h1
+  color var(--theme-text-light)
+
+#post-title hr
+  border-color var(--theme-border-soft)
+
+#post-title hr:before
+  background-color var(--theme-highlight)
+
+#post-info time
+  color var(--theme-highlight)
+
+aside #about
+  border 1px solid var(--theme-border-soft)
+  border-radius 10px
+  background-color var(--theme-bg-trans1)
+  padding 14px 10px 8px 10px
+  margin-top 10px
+
+aside #about h1#Dr a
+  color var(--theme-text-light)
+
+aside #about #description p
+  color var(--theme-unimportant)
+
+aside footer
+  color var(--theme-unimportant)
+
 /* ===== Homepage hero slideshow ===== */
-.section-slide {
-  position: relative;
-  width: 100%;
-  height: 380px;
-  overflow: hidden;
-  background: #000;
-  margin-top: 10px;
-  border-radius: 6px;
-}
-.slide-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-.slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  z-index: 0;
-  transition: opacity 0.8s ease;
-}
-.slide.active {
-  opacity: 1;
-  z-index: 1;
-}
-.slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.slide::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(0, 8, 18, 0.85) 0%, rgba(0, 8, 18, 0.45) 45%, rgba(0, 8, 18, 0.05) 100%);
-  pointer-events: none;
-}
-.slide .slide-caption {
-  position: absolute;
-  bottom: 42px;
-  left: 46px;
-  z-index: 2;
-  color: #fff;
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-  max-width: 70%;
-}
-.slide .slide-caption .slide-title {
-  font-family: Bender, sans-serif;
-  font-size: 34px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
-  color: #fff;
-  border-left: 4px solid var(--theme-subcolor);
-  padding-left: 12px;
-}
-.slide .slide-caption .slide-desc {
-  font-size: 16px;
-  color: #d7e6f5;
-  padding-left: 16px;
-}
-.slide-dots {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 9px;
-  z-index: 3;
-}
-.slide-dots .dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  transition: background 0.3s, transform 0.3s;
-}
-.slide-dots .dot:hover {
-  background: rgba(255, 255, 255, 0.75);
-}
-.slide-dots .dot.active {
-  background: var(--theme-highlight);
-  transform: scale(1.15);
-}
+.section-slide
+  position relative
+  width 100%
+  height 380px
+  overflow hidden
+  background #060c14
+  margin-top 10px
+  border-radius 12px
+  border 1px solid var(--theme-border-soft)
+  box-shadow 0 18px 50px rgba(0, 0, 0, 0.45)
 
-/* ===== Post cards with covers (reference homepage layout) ===== */
-.posts {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 18px;
-  padding-bottom: 48px;
-}
-.posts .recent-post {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 12px;
-  margin-bottom: 0;
-  border: 1px solid var(--theme-border-soft);
-  border-radius: 8px;
-  background-color: var(--theme-bg-trans1);
-  transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
-}
-.posts .recent-post:hover {
-  background-color: var(--theme-bg-soft-hover);
-  border-color: var(--theme-highlight);
-  transform: translateY(-2px);
-}
-.posts .recent-cover {
-  flex: 0 0 118px;
-  height: 118px;
-  overflow: hidden;
-  border-radius: 6px;
-  background-color: #05070a;
-  border: 1px solid var(--theme-border-soft);
-}
-.posts .recent-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-.posts .recent-post:hover .recent-cover img {
-  transform: scale(1.06);
-}
-.posts .recent-post > object {
-  flex: 1;
-  min-width: 0;
-}
-.posts .recent-info {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  min-height: 24px;
-}
-.posts .recent-info::after {
-  display: none;
-}
-.posts .recent-info .categories {
-  color: var(--theme-highlight);
-  font-size: 15px;
-  font-weight: 700;
-  padding-right: 4px;
-}
-.posts .recent-info .tags {
-  font-size: 12px;
-}
-.posts .recent-info .tags a {
-  color: var(--theme-unimportant);
-}
-.posts .recent-info time {
-  margin-left: auto;
-  float: none;
-  color: var(--theme-unimportant);
-  font-size: 13px;
-}
-.posts .recent-post h1.recent-title {
-  font-family: Bender, 'Segoe UI', sans-serif;
-  font-size: 20px;
-  line-height: 1.35;
-  margin: 6px 0 0 0;
-  padding: 0;
-  color: var(--theme-text-light);
-}
-.posts .recent-post:hover h1.recent-title {
-  color: var(--theme-highlight);
-}
-.posts .recent-excerpt {
-  margin: 6px 0 0 0;
-  color: var(--theme-unimportant);
-  font-size: 13px;
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.posts .recent-excerpt:empty {
-  display: none;
-}
-.posts .read-more {
-  float: right;
-  margin-top: 2px;
-  background-color: transparent;
-  color: var(--theme-highlight);
-  font-family: BenderLight, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  padding: 0;
-}
-.posts .recent-post:hover .read-more {
-  color: var(--theme-subcolor);
-  background-color: transparent;
-}
+.slide-container
+  position relative
+  width 100%
+  height 100%
 
-@media (max-width: 768px) {
-  .section-slide {
-    height: 230px;
-  }
-  .slide .slide-caption {
-    bottom: 26px;
-    left: 22px;
-  }
-  .slide .slide-caption .slide-title {
-    font-size: 22px;
-  }
-  .slide .slide-caption .slide-desc {
-    font-size: 13px;
-  }
-  .posts .recent-post {
-    align-items: center;
-  }
-  .posts .recent-cover {
-    flex: 0 0 72px;
-    height: 72px;
-  }
-  .posts .recent-post h1.recent-title {
-    font-size: 16px;
-  }
-  .posts .recent-excerpt {
-    display: none;
-  }
-}
+.slide
+  position absolute
+  top 0
+  left 0
+  width 100%
+  height 100%
+  opacity 0
+  z-index 0
+  transition opacity 0.8s ease
+
+.slide.active
+  opacity 1
+  z-index 1
+
+.slide img
+  width 100%
+  height 100%
+  object-fit cover
+  display block
+  filter saturate(0.85) contrast(1.04)
+
+.slide::after
+  content ''
+  position absolute
+  inset 0
+  background linear-gradient(90deg, rgba(6, 12, 20, 0.92) 0%, rgba(6, 12, 20, 0.62) 45%, rgba(6, 12, 20, 0.18) 100%),
+    linear-gradient(0deg, rgba(6, 12, 20, 0.55) 0%, transparent 45%)
+  pointer-events none
+
+.slide .slide-caption
+  position absolute
+  bottom 44px
+  left 46px
+  z-index 2
+  color #fff
+  max-width 72%
+
+.slide .slide-caption .slide-title
+  font-family Bender, sans-serif
+  font-size 34px
+  font-weight 700
+  letter-spacing 2px
+  margin-bottom 10px
+  color #e8eeff
+  border-left 4px solid var(--theme-highlight)
+  padding-left 14px
+  text-shadow 0 2px 20px rgba(0, 0, 0, 0.5)
+
+.slide .slide-caption .slide-desc
+  font-size 15px
+  color #b8c4e8
+  padding-left 18px
+
+.slide-dots
+  position absolute
+  bottom 16px
+  left 50%
+  transform translateX(-50%)
+  display flex
+  gap 9px
+  z-index 3
+
+.slide-dots .dot
+  width 10px
+  height 10px
+  border-radius 50%
+  background rgba(232, 238, 255, 0.35)
+  cursor pointer
+  transition background 0.3s, transform 0.3s
+
+.slide-dots .dot:hover
+  background rgba(232, 238, 255, 0.7)
+
+.slide-dots .dot.active
+  background var(--theme-highlight)
+  transform scale(1.2)
+
+/* ===== Home sections ===== */
+.home-section
+  margin-top 26px
+
+.home-section-head
+  display flex
+  align-items flex-end
+  justify-content space-between
+  gap 12px
+  margin 0 2px 12px 2px
+  padding-bottom 8px
+  border-bottom 1px solid var(--theme-border-soft)
+
+.home-section-head h2
+  font-family Bender, 'Segoe UI', sans-serif
+  font-size 22px
+  font-weight 700
+  letter-spacing 1px
+  margin 0
+  padding 0
+  color var(--theme-text-light)
+
+.home-section-head h2::before
+  content ''
+  display inline-block
+  width 4px
+  height 18px
+  margin-right 10px
+  vertical-align -2px
+  border-radius 2px
+  background var(--theme-highlight)
+
+.home-section-head a
+  font-family BenderLight, sans-serif
+  font-size 12px
+  letter-spacing 1px
+  color var(--theme-highlight)
+  background transparent
+
+.home-section-head a:hover
+  color var(--theme-subcolor)
+  background transparent
+
+/* ===== CTF writeup cards ===== */
+.cw-grid
+  display grid
+  grid-template-columns repeat(auto-fill, minmax(290px, 1fr))
+  gap 12px
+
+.cw-card
+  display flex
+  align-items stretch
+  gap 12px
+  padding 10px
+  border-radius 10px
+  border 1px solid var(--theme-border-soft)
+  background-color var(--theme-bg-trans1)
+  color var(--theme-text)
+  transition border-color 0.25s, background-color 0.25s, transform 0.25s
+
+.cw-card:hover
+  border-color var(--theme-highlight)
+  background-color var(--theme-bg-soft-hover)
+  color var(--theme-text)
+  transform translateY(-2px)
+
+.cw-cover
+  flex 0 0 84px
+  height 84px
+  border-radius 8px
+  overflow hidden
+  background #08111c
+  border 1px solid var(--theme-border-soft)
+
+.cw-cover img
+  width 100%
+  height 100%
+  object-fit cover
+  display block
+
+.cw-body
+  flex 1
+  min-width 0
+  display flex
+  flex-direction column
+  justify-content center
+
+.cw-meta
+  display flex
+  align-items center
+  gap 8px
+  font-size 11px
+  font-family BenderLight, sans-serif
+  color var(--theme-unimportant)
+
+.cw-platform
+  color var(--theme-highlight)
+  font-weight 700
+  letter-spacing 0.6px
+  text-transform uppercase
+
+.cw-meta time
+  color var(--theme-unimportant)
+
+.cw-title
+  font-family Bender, 'Segoe UI', sans-serif
+  font-size 15px
+  line-height 1.35
+  font-weight 600
+  margin 4px 0 6px 0
+  color var(--theme-text-light)
+  overflow hidden
+  text-overflow ellipsis
+  display -webkit-box
+  -webkit-line-clamp 2
+  -webkit-box-orient vertical
+
+.cw-card:hover .cw-title
+  color var(--theme-highlight)
+
+.cw-tags
+  display flex
+  flex-wrap wrap
+  gap 4px
+  max-height 22px
+  overflow hidden
+
+.cw-tag
+  font-size 10px
+  padding 1px 6px
+  border-radius 4px
+  background var(--theme-tag-bg)
+  color var(--theme-unimportant)
+
+.cw-empty
+  color var(--theme-unimportant)
+  padding 16px
+  border 1px dashed var(--theme-border-soft)
+  border-radius 10px
+
+.cw-section
+  margin-top 26px
+
+.cw-section-head
+  display flex
+  align-items baseline
+  gap 10px
+  margin-bottom 10px
+
+.cw-section-head h2
+  font-family Bender, 'Segoe UI', sans-serif
+  font-size 19px
+  margin 0
+  padding 0
+  color var(--theme-text-light)
+
+.cw-count
+  font-size 12px
+  color var(--theme-unimportant)
+
+/* Nav chips for CTF platforms */
+.ctf-nav
+  display flex
+  flex-wrap wrap
+  gap 8px
+  margin 14px 0 4px 0
+
+.ctf-nav a
+  font-size 12px
+  padding 5px 12px
+  border-radius 999px
+  border 1px solid var(--theme-border-soft)
+  background var(--theme-bg-soft)
+  color var(--theme-text)
+  transition all 0.2s
+
+.ctf-nav a:hover
+  border-color var(--theme-highlight)
+  color var(--theme-highlight)
+  background var(--theme-bg-soft-hover)
+
+.ctf-nav .ctf-nav-count
+  color var(--theme-unimportant)
+  margin-left 4px
+
+/* ===== Post cards (Latest notes) ===== */
+.posts
+  display flex
+  flex-direction column
+  gap 12px
+  margin-top 6px
+  padding-bottom 40px
+
+.posts .recent-post
+  display flex
+  align-items flex-start
+  gap 14px
+  padding 12px
+  margin-bottom 0
+  border 1px solid var(--theme-border-soft)
+  border-radius 10px
+  background-color var(--theme-bg-trans1)
+  transition background-color 0.25s, border-color 0.25s, transform 0.25s
+
+.posts .recent-post:hover
+  background-color var(--theme-bg-soft-hover)
+  border-color var(--theme-highlight)
+  transform translateY(-2px)
+
+.posts .recent-cover
+  flex 0 0 96px
+  height 96px
+  overflow hidden
+  border-radius 8px
+  background-color #08111c
+  border 1px solid var(--theme-border-soft)
+
+.posts .recent-cover img
+  width 100%
+  height 100%
+  object-fit cover
+  display block
+  transition transform 0.4s ease
+
+.posts .recent-post:hover .recent-cover img
+  transform scale(1.05)
+
+.posts .recent-post > object
+  flex 1
+  min-width 0
+
+.posts .recent-info
+  display flex
+  align-items center
+  flex-wrap wrap
+  gap 4px 10px
+  min-height 22px
+
+.posts .recent-info::after
+  display none
+
+.posts .recent-info .categories
+  color var(--theme-highlight)
+  font-size 13px
+  font-weight 700
+  padding-right 4px
+
+.posts .recent-info .tags
+  font-size 11px
+
+.posts .recent-info .tags a
+  color var(--theme-unimportant)
+
+.posts .recent-info time
+  margin-left auto
+  float none
+  color var(--theme-unimportant)
+  font-size 12px
+
+.posts .recent-post h1.recent-title
+  font-family Bender, 'Segoe UI', sans-serif
+  font-size 18px
+  line-height 1.35
+  margin 5px 0 0 0
+  padding 0
+  color var(--theme-text-light)
+
+.posts .recent-post:hover h1.recent-title
+  color var(--theme-highlight)
+
+.posts .recent-excerpt
+  margin 6px 0 0 0
+  color var(--theme-unimportant)
+  font-size 12px
+  line-height 1.5
+  display -webkit-box
+  -webkit-line-clamp 2
+  -webkit-box-orient vertical
+  overflow hidden
+
+.posts .recent-excerpt:empty
+  display none
+
+.posts .read-more
+  float right
+  margin-top 2px
+  background-color transparent
+  color var(--theme-highlight)
+  font-family BenderLight, sans-serif
+  font-size 11px
+  font-weight 600
+  letter-spacing 1px
+  padding 0
+
+.posts .recent-post:hover .read-more
+  color var(--theme-subcolor)
+  background-color transparent
+
+/* Code blocks */
+.highlight
+  border 1px solid var(--theme-border-soft)
+  border-radius 8px
+  background-color rgba(10, 18, 28, 0.92)
+
+.highlight .gutter
+  background-color rgba(125, 211, 252, 0.08)
+  color var(--theme-unimportant)
+
+/* Pagination */
+#paginator a, #paginator span
+  border-radius 6px
+
+#paginator .page-number.current
+  background-color var(--theme-highlight)
+  color var(--theme-text-rev)
+
+/* Footer */
+footer
+  color var(--theme-unimportant)
+
+@media (max-width 768px)
+  .section-slide
+    height 230px
+    border-radius 10px
+  .slide .slide-caption
+    bottom 26px
+    left 22px
+  .slide .slide-caption .slide-title
+    font-size 22px
+  .slide .slide-caption .slide-desc
+    font-size 12px
+  .cw-grid
+    grid-template-columns 1fr
+  .cw-cover
+    flex 0 0 68px
+    height 68px
+  .posts .recent-post
+    align-items center
+  .posts .recent-cover
+    flex 0 0 68px
+    height 68px
+  .posts .recent-post h1.recent-title
+    font-size 15px
+  .posts .recent-excerpt
+    display none
+
+/* ===== Homepage group cards ===== */
+.home-section-hint
+  font-size 12px
+  color var(--theme-unimportant)
+
+.group-grid
+  display grid
+  grid-template-columns repeat(3, minmax(0, 1fr))
+  gap 14px
+
+.group-card
+  position relative
+  display flex
+  flex-direction column
+  min-height 190px
+  padding 18px 18px 16px 18px
+  border-radius 14px
+  border 1px solid var(--theme-border-soft)
+  background linear-gradient(160deg, rgba(17, 27, 40, 0.92), rgba(9, 16, 26, 0.92))
+  color var(--theme-text)
+  overflow hidden
+  transition transform 0.25s, border-color 0.25s, box-shadow 0.25s
+
+.group-card::before
+  content ''
+  position absolute
+  right -40px
+  top -40px
+  width 150px
+  height 150px
+  border-radius 50%
+  background var(--theme-highlight)
+  opacity 0.10
+  transition opacity 0.25s, transform 0.35s
+
+.group-card::after
+  content ''
+  position absolute
+  left 0
+  top 0
+  bottom 0
+  width 3px
+  background var(--theme-highlight)
+  opacity 0.8
+
+.group-blue::before, .group-blue::after
+  background #60a5fa
+.group-violet::before, .group-violet::after
+  background #a78bfa
+
+.group-card:hover
+  transform translateY(-4px)
+  border-color var(--theme-highlight)
+  box-shadow 0 16px 36px rgba(0, 0, 0, 0.35)
+  color var(--theme-text)
+
+.group-card:hover::before
+  opacity 0.18
+  transform scale(1.1)
+
+.group-top
+  display flex
+  align-items center
+  justify-content space-between
+  margin-bottom 12px
+
+.group-icon
+  font-size 24px
+  line-height 1
+
+.group-count
+  font-family Bender, sans-serif
+  font-size 13px
+  font-weight 700
+  padding 2px 10px
+  border-radius 999px
+  border 1px solid var(--theme-border-soft)
+  color var(--theme-highlight)
+  background var(--theme-bg-soft)
+
+.group-title
+  font-family Bender, 'Segoe UI', sans-serif
+  font-size 21px
+  font-weight 700
+  letter-spacing 0.5px
+  margin 0 0 8px 0
+  color var(--theme-text-light)
+
+.group-desc
+  font-size 12.5px
+  line-height 1.6
+  color var(--theme-unimportant)
+  margin 0 0 16px 0
+  flex 1
+
+.group-more
+  font-family BenderLight, sans-serif
+  font-size 12px
+  font-weight 700
+  letter-spacing 0.8px
+  color var(--theme-highlight)
+
+.group-card:hover .group-more
+  color var(--theme-text-light)
+
+.group-page-desc
+  color var(--theme-unimportant)
+  margin 6px 0 0 0
+  font-size 13px
+
+.cw-grid-wide
+  margin-top 16px
+
+@media (max-width 1024px)
+  .group-grid
+    grid-template-columns repeat(2, minmax(0, 1fr))
+@media (max-width 640px)
+  .group-grid
+    grid-template-columns 1fr

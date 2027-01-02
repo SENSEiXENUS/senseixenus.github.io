@@ -1,5 +1,6 @@
 if page.posts.length > 0
-  each post in page.posts.limit((config.per_page === 0) ? 9999999 : config.per_page).toArray()
+  - const __limit = (typeof recentLimit !== 'undefined' && recentLimit) ? recentLimit : ((config.per_page === 0) ? 9999999 : config.per_page)
+  each post in page.posts.limit(__limit).toArray()
     a(href=url_for(post.path)).recent-post
       .recent-cover
         img(src=url_for(post.cover || '/images/covers/default.svg') alt=post.title)

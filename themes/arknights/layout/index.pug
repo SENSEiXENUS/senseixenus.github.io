@@ -13,6 +13,19 @@ block content
       .slide-dots
         each slide, i in theme.slides
           span.dot(class=(i === 0 ? 'active' : ''))
-  .posts
-    include includes/recent-posts.pug
-  #paginator!= paginator()
+
+  .home-section
+    .home-section-head
+      h2 Explore
+      span.home-section-hint Pick a section
+    .group-grid
+      != home_groups()
+
+  .home-section
+    .home-section-head
+      h2 Latest Posts
+      a(href=url_for('archives/')) Archives &rarr;
+    - const recentLimit = 6
+    .posts
+      include includes/recent-posts.pug
+    #paginator!= paginator()

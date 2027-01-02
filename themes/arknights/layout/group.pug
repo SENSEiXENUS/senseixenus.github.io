@@ -1,0 +1,10 @@
+extends includes/layout.pug
+
+block content
+  #post-bg.group-page
+    #post-title
+      h1= page.title
+      if page.subtitle
+        p.group-page-desc= page.subtitle
+    #post-content
+      != group_list(page.kind)

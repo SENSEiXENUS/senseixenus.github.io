@@ -22,8 +22,9 @@ referrer:
 # Navigation bar
 menu:
   Home: /
-  Notes: /posts/Notes/Notes.html
   CTF Writeups: /posts/ctf/
+  Notes: /notes/
+  Research: /research/
   Tags: /tags/
   Archives: /archives/
   About: /about/
