@@ -22,7 +22,7 @@ layout: post
 
 - Syscall-:
 
-```asm
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -50,7 +50,7 @@ hellolen: . - hellostring
 
 - Call stack with `call` and `ret`-:
 
-```assembly
+```x86asm
 ;#---------------------
 ;#  GNU Assembler file
 ;#  Function calls demo
@@ -100,7 +100,7 @@ s2_len = . - s2
 
 - Using `cmp` for loop-:
 
-```assembly
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -141,7 +141,7 @@ s1_len = . - s1
 
 - Compound Condition covers logical statements having two or more statements:
 
-```assembly
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -189,7 +189,7 @@ s1_len = . - s1
 
 - Passing arguments in a function, the convention is the `System V ABI`-:
 
-```assembly
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -228,7 +228,7 @@ s3: .string "Hello Blucher"
 
 - Writing your printf statement-:
 
-```assembly
+```x86asm
 #Using strlen to count a string
 #---------------------
 ;#  GNU Assembler file
@@ -273,7 +273,7 @@ s1_len =  . - s1
 
 - Final-:
 
-```assembly
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -328,7 +328,7 @@ s2: .asciz "Sensei Slaps"
 
 - Multiply wirh `mul` and `imul`, `rax` is the implicit value in `mul` as it requires only a register and forces it to hold the result. `imul` allows two registers as seen below.
 
-```assembly
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -348,7 +348,7 @@ imul rdx,rbx
 
 - While dividing with `div`, `rdx` holds the remainder, the register holds the divisor and `rax` holds the value to be divided.
 
-```assembly
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -366,7 +366,7 @@ div rbx
 
 - Converting to string from integer
 
-```assembly
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -464,7 +464,7 @@ buf: .skip 1024
 
 - Reading from commandline-:
 
-```assembly
+```x86asm
 ;#---------------------
 ;#  GNU Assembler file
 ;#  Function calls demo
@@ -511,7 +511,7 @@ buf: .skip 4096
 
 - Assembly implementation for array-:
 
-```assembly
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -535,7 +535,7 @@ buf: .asciz, "hello world"
 
 - Array implementation-:
 
-```assembly
+```x86asm
 #---------------------
 ;#  GNU Assembler file
 ;#  Syscall Hello World
@@ -560,7 +560,7 @@ array: .skip 1024
 
 - Dealing with index, you have to increase the index location in `rsi` e.g
 
-```assembly
+```x86asm
 mov eax, [rsi + 3 * 4]
 ```
 

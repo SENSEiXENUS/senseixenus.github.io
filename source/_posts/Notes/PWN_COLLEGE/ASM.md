@@ -21,7 +21,7 @@ layout: post
 
 - Common verbs-:
 
-```asm
+```x86asm
 add (some data together)
 sub (subtract)
 mul (multiply)
@@ -40,7 +40,7 @@ test some other properties of data
 arm: r0 -r14
 ```
 -  The address of the next instruction is in a register-:
-```asm
+```x86asm
 eio(x86), rip(amd64),r15(arm)
 ```
 - Load registers into assembly with `mov`
@@ -52,7 +52,7 @@ mov ax, 1337
 
 - 32-bit caveat ( if you write to a 32-bit partial e.g eax, the CPU will zero out the rest from the register.
 
-```asm
+```x86asm
 mov rax to 0xfffffffffffffffffff
 mov eax, 0x539
 ```
@@ -60,12 +60,12 @@ mov eax, 0x539
 - You can move a general purpose register to another general purpose register.
 - Consider
 
-```asm
+```x86asm
 mov eax, -1
 ```
 - If you want to operate on that -1 in 64-bit land
 
-```asm
+```x86asm
 mov eax, -1
 movsx rax, eax
 ```
