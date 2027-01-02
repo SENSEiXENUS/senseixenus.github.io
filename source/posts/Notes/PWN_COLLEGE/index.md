@@ -1,5 +1,11 @@
 ---
-layout: default
+title: "PWN College"
+date: 2026-08-13T12:23:32+01:00
+updated: 2026-08-13T12:23:32+01:00
+categories:
+  - "Notes"
+cover: /images/covers/default.svg
+layout: page
 ---
 
 ------------

@@ -1,0 +1,16 @@
+extends includes/layout.pug
+
+block content
+  #archive-flex
+    #Archives
+      h1 #{__('menu.category.plural')}
+      #Archives-bg
+        != list_categories({order: 1, show_count: true})
+    include includes/archive-aside.pug
+
+block aside-block
+  h1 #{__('menu.navigation')}
+  #navigation
+    a(href=url_for('archives/')) #{__('menu.archive.plural')}
+    a(href=url_for('categories/')) #{__('menu.category.plural')}
+    a(href=url_for('tags/')) #{__('menu.tag.plural')}

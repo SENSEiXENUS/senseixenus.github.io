@@ -1,0 +1,18 @@
+extends includes/layout.pug
+
+block content
+  if theme.slides && theme.slides.length > 0
+    .section-slide
+      .slide-container
+        each slide, i in theme.slides
+          .slide(class=(i === 0 ? 'active' : ''))
+            img(src=url_for(slide.image) alt=slide.title)
+            .slide-caption
+              .slide-title= slide.title
+              .slide-desc= slide.desc
+      .slide-dots
+        each slide, i in theme.slides
+          span.dot(class=(i === 0 ? 'active' : ''))
+  .posts
+    include includes/recent-posts.pug
+  #paginator!= paginator()

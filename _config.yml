@@ -1,24 +1,34 @@
 # Hexo configuration
 title: 'root💀senseicat:~#'
+subtitle: 'Hack. Eat. Sleep. Repeat.'
 description: 'Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.'
 author: SENSEIXENUS
-language: en
+language: en-us
 timezone: UTC
 
 url: https://senseixenus.github.io
 root: /
 source_dir: source
+skip_render:
+  - 'posts/Notes/GRAPHQL/introspection.json'
 public_dir: public
 
-theme: sensei
+theme: arknights
+
+# Arknights theme settings live in _config.arknights.yml
 permalink: :title/
 pretty_urls:
   trailing_index: false
   trailing_html: true
 
-# Code blocks are emitted as <pre><code class="language-xxx"> and enhanced on the
-# client by highlight.min.js + w7.js (same as the original Jekyll site).
-syntax_highlighter: false
+# Server-side highlight.js output is consumed by the Arknights theme's code
+# folding/copy UI (figure.highlight > table > .gutter + .code > code.hljs).
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  wrap: true
+  hljs: false
+  tab_replace: '  '
 
 markdown:
   disableNunjucks: true
@@ -46,3 +56,12 @@ markdown:
 sitemap:
   path: sitemap.xml
   rel: false
+  exclude:
+    - '**/*.pdf'
+    - '**/*.json'
+
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  content: true

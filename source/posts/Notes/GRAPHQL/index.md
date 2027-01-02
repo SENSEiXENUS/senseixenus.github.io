@@ -1,5 +1,11 @@
 ---
-layout: default
+title: "GraphQL"
+date: 2024-07-15T00:00:00Z
+updated: 2024-07-15T00:00:00Z
+categories:
+  - "Notes"
+cover: /images/covers/default.svg
+layout: page
 ---
 
 -----------------

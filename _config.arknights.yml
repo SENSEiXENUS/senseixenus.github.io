@@ -1,0 +1,138 @@
+# Arknights theme configuration for SENSEIXENUS blog
+
+favicon:
+  type: "image/x-icon"
+  href: "/favicon.ico"
+
+# Animated canvas particle background
+canvas_dust: true
+
+# Color mode: dark / dark-only / light / light-only / auto
+color: dark
+
+build_time: false
+
+# Body background images
+background_image:
+  dark: /img/bk.jpg
+  light: /img/pc-bg.jpg
+
+referrer:
+
+# Navigation bar
+menu:
+  Home: /
+  Notes: /posts/Notes/Notes.html
+  CTF Writeups: /posts/ctf/
+  Tags: /tags/
+  Archives: /archives/
+  About: /about/
+
+# Sidebar
+aside:
+  in_left: false
+  logo: /images/avatar.jpg
+  logo_margin: 0
+  logo_border_radius: 8px
+  dr: /
+  icp:
+  copyright:
+
+# Social links (URL || FontAwesome icon)
+social:
+  GitHub: https://github.com/SENSEiXENUS || fab fa-github
+  X: https://twitter.com/sense1xenus || fab fa-twitter
+  RSS: /atom.xml || fa fa-rss
+
+# Post page
+post:
+  date: true
+  updated: false
+  excerpt: true
+  reward:
+  count: false
+  time: false
+  code_fold: 20
+
+# Table of contents
+toc:
+  list_number: true
+  max_depth: 6
+  min_depth: 1
+
+# Archive page
+archives:
+  categories_count: true
+  tags_count: true
+
+# Search
+search:
+  enable: true
+  content: true
+  preload: false
+  field: all
+  format: striptags
+
+# Background music (bottom bar control; click to play)
+bgm:
+  enable: true
+  autoplay: false
+  loop: true
+  src: /audio/bgm.mp3
+
+# Analytics
+vercount:
+  enable: false
+  sitePV: true
+  siteUV: true
+  pagePV: true
+
+# Comments (disabled)
+valine:
+  enable: false
+gitalk:
+  enable: false
+waline:
+  enable: false
+artalk:
+  enable: false
+utterances:
+  enable: false
+giscus:
+  enable: false
+
+# Mermaid & MathJax
+mermaid:
+  enable: false
+mathjax:
+  enable: false
+
+# PJAX
+pjax:
+  enable: true
+
+# Extra stylesheets / scripts
+stylesheets:
+scripts:
+  - /js/slide.js
+
+# Homepage hero slideshow
+slides:
+  - image: /images/slide/1.jpg
+    title: "Offensive Security."
+    desc: "CTF writeups, penetration testing and field notes."
+  - image: /images/slide/2.jpg
+    title: "Exploitation."
+    desc: "Real-world vulnerabilities, from bug to exploit."
+  - image: /images/slide/3.jpg
+    title: "Practical Pentesting."
+    desc: "Hack The Box, TryHackMe, Proving Grounds & VulnHub."
+  - image: /images/slide/4.jpg
+    title: "Reverse Engineering."
+    desc: "Android internals, low-level assembly and malware analysis."
+  - image: /images/slide/5.jpg
+    title: "Tool Development."
+    desc: "Building scripts, implants and security tooling."
+  - image: /images/slide/6.jpg
+    title: "Security Research."
+    desc: "CVEs, cloud, Active Directory and web exploitation."
