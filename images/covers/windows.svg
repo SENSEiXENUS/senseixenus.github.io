@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#061423"/>
-      <stop offset="1" stop-color="#05070a"/>
+      <stop offset="0" stop-color="#0a1320"/>
+      <stop offset="1" stop-color="#060c14"/>
     </linearGradient>
     <linearGradient id="a" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00a4ef" stop-opacity="0.95"/>
-      <stop offset="1" stop-color="#00a4ef" stop-opacity="0.35"/>
+      <stop offset="0" stop-color="#60a5fa" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0.25"/>
     </linearGradient>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#00a4ef" stroke-opacity="0.13" stroke-width="1"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#60a5fa" stroke-opacity="0.10" stroke-width="1"/>
     </pattern>
   </defs>
   <rect width="400" height="400" fill="url(#g)"/>
   <rect width="400" height="400" fill="url(#grid)"/>
-  <circle cx="330" cy="70" r="120" fill="#00a4ef" opacity="0.10"/>
-  <circle cx="60" cy="350" r="150" fill="#00a4ef" opacity="0.08"/>
-  <path d="M0 300 L400 200 L400 400 L0 400 Z" fill="#00a4ef" opacity="0.07"/>
-  <rect x="36" y="168" width="70" height="6" fill="url(#a)"/>
-  <text x="34" y="145" font-family="'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700" fill="#00a4ef" opacity="0.85" letter-spacing="4">SENSEI</text>
-  <text x="34" y="252" font-family="'Segoe UI', Arial, sans-serif" font-size="84" font-weight="800" fill="#ffffff" letter-spacing="2">WIN</text>
-  <text x="36" y="292" font-family="monospace" font-size="15" fill="#00a4ef" opacity="0.8">root💀senseicat:~#</text>
-  <rect x="36" y="326" width="328" height="1" fill="#00a4ef" opacity="0.35"/>
-  <text x="36" y="352" font-family="monospace" font-size="12" fill="#9aa4b2">SENSEIXENUS // OFFENSIVE SECURITY</text>
+  <circle cx="330" cy="70" r="120" fill="#60a5fa" opacity="0.10"/>
+  <circle cx="60" cy="350" r="150" fill="#60a5fa" opacity="0.07"/>
+  <path d="M0 300 L400 200 L400 400 L0 400 Z" fill="#60a5fa" opacity="0.06"/>
+  <rect x="36" y="168" width="70" height="5" rx="2" fill="url(#a)"/>
+  <text x="34" y="145" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#60a5fa" opacity="0.8" letter-spacing="4">SENSEI</text>
+  <text x="34" y="252" font-family="'Segoe UI', Arial, sans-serif" font-size="84" font-weight="800" fill="#f0f9ff" letter-spacing="2">WIN</text>
+  <text x="36" y="292" font-family="monospace" font-size="14" fill="#60a5fa" opacity="0.8">root💀senseicat:~#</text>
+  <rect x="36" y="326" width="328" height="1" fill="#60a5fa" opacity="0.28"/>
+  <text x="36" y="352" font-family="monospace" font-size="12" fill="#7b93ab">SENSEIXENUS // OFFENSIVE SECURITY</text>
 </svg>

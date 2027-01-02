@@ -79,5 +79,733 @@ if (postBg) lightGallery(postBg, {
  }
 });
 document.addEventListener("pjax:complete", reset);reset()})</script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="root💀senseicat:~#" type="application/atom+xml">
-</head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li><li class="navItem"><a class="navBlock" href="/posts/Notes/Notes.html"><span class="navItemTitle">Notes</span></a></li><li class="navItem"><a class="navBlock" href="/posts/ctf/"><span class="navItemTitle">CTF Writeups</span></a></li><li class="navItem"><a class="navBlock" href="/tags/"><span class="navItemTitle">Tags</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>CTF Writeups</h1><div id="post-info"><span>First Post: <div class="control"><time datetime="2024-07-15T00:00:00.000Z" id="date"> 2024-07-15</time></div></span></div></div><hr><div id="post-content"><h3 id="ctf-writeups"><a href="#ctf-writeups" class="headerlink" title="ctf-writeups"></a>CTF-WRITEUPS</h3>
-<div id="paginator"></div></div><div id="post-footer"></div></div><div class="bottom-btn"><div><a class="i-top" id="to-top" onClick="scrolls.scrolltop();" title="To Top" style="opacity: 0; display: none;">∧ </a><a class="i-index" id="to-index" onClick="tocControl.change()" title="To Catalog"><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span></a><a class="i-color" id="color-mode" onClick="colorMode.change()" title="Change Theme"></a><a onclick="BgmControl()"><svg id="bgm-control" viewBox="0 0 30 34" fill="currentColor" style="width: 24px; transition: transform .3s;margin-top: 4px"><path d="M25.998 23.422V11.29h3.999v12.132h-3.999zM19.497 6.234h4.001v22.243h-4.001V6.234zM12.998.867h4v32.978h-4V.867zm-6.5 5.367h4.001v22.243H6.498V6.234zm-6.5 5.056h4v12.132h-4V11.29z"></path></svg><audio id="bgm" src="/audio/bgm.mp3" loop crossorigin="anonymous"> </audio></a></div></div></article><aside><div id="about"><a href="/" id="logo"><img src="/images/avatar.jpg" alt="root💀senseicat:~#" style="margin:0;border-radius:8px;"></a><h1 id="Dr"><a href="/">SENSEIXENUS</a></h1><div id="description"><p>Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.</p></div><div id="social-links"><a class="social" target="_blank" rel="noopener" href="https://github.com/SENSEiXENUS"><i class="fab fa-github" alt="GitHub"></i></a><a class="social" target="_blank" rel="noopener" href="https://twitter.com/sense1xenus"><i class="fab fa-twitter" alt="X"></i></a><a class="social" href="/atom.xml"><i class="fa fa-rss" alt="RSS"></i></a></div></div><div id="aside-block"><div id="toc-div"><h1>Catalog</h1><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#ctf-writeups"><span class="toc-number">1.</span> <span class="toc-text">CTF-WRITEUPS</span></a></li></ol></div></div><footer><nobr>Published with <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a></nobr><wbr><nobr> Theme <a target="_blank" rel="noopener" href="https://github.com/Yue-plus/hexo-theme-arknights">Arknights</a></nobr><wbr><nobr> by <a target="_blank" rel="noopener" href="https://github.com/Yue-plus">Yue_plus</a></nobr></footer></aside></main><canvas id="canvas-dust"></canvas><script defer src="/js/slide.js"></script></body></html>
+</head><body><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="Search" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">Home</span></a></li><li class="navItem" matchdata="categories,tags"><a class="navBlock" href="/archives/"><span class="navItemTitle">Archives</span></a></li><li class="navItem"><a class="navBlock" href="/posts/ctf/"><span class="navItemTitle">CTF Writeups</span></a></li><li class="navItem"><a class="navBlock" href="/notes/"><span class="navItemTitle">Notes</span></a></li><li class="navItem"><a class="navBlock" href="/research/"><span class="navItemTitle">Research</span></a></li><li class="navItem"><a class="navBlock" href="/tags/"><span class="navItemTitle">Tags</span></a></li><li class="navItem"><a class="navBlock" href="/about/"><span class="navItemTitle">About</span></a></li></ol></nav></header><article><div id="post-bg"><div id="post-title"><h1>CTF Writeups</h1><div id="post-content"><h3 id="ctf-writeups"><a href="#ctf-writeups" class="headerlink" title="ctf-writeups"></a>CTF-WRITEUPS</h3>
+</div></div><div class="ctf-nav"><a href="#tryhackme">TryHackMe<span class="ctf-nav-count">(33)</span></a><a href="#hack-the-box">Hack The Box<span class="ctf-nav-count">(18)</span></a><a href="#proving-grounds">Proving Grounds<span class="ctf-nav-count">(7)</span></a><a href="#vulnhub">VulnHub<span class="ctf-nav-count">(1)</span></a><a href="#ctf-competitions">CTF Competitions<span class="ctf-nav-count">(27)</span></a></div><section class="cw-section" id="tryhackme">
+  <div class="cw-section-head">
+    <h2>TryHackMe</h2>
+    <span class="cw-count">33 writeups</span>
+  </div>
+  <div class="cw-grid">
+<a class="cw-card" href="/posts/ctf/THM/0day.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-05</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">0day</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/LondonBridge.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-10</time></div>
+    <h3 class="cw-title">CTF: THM</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">LondonBridge</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/Creative.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-11</time></div>
+    <h3 class="cw-title">CTF: THM</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">Creative</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/Cheesectf.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-10-02</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">Cheesectf</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/archangel.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-26</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">archangel</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/allinone.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-11</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">allinone</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/Opacity.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-12-09</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">Opacity</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/dav.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-24</time></div>
+    <h3 class="cw-title">CTF: Tryhackme</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">dav</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/cyberlens.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-12-06</time></div>
+    <h3 class="cw-title">CTF: THM</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">cyberlens</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/dejavu.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-14</time></div>
+    <h3 class="cw-title">TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">dejavu</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/Mustacchio.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-15</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">Mustacchio</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/broker.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-20</time></div>
+    <h3 class="cw-title">CTF: Tryhackme</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">broker</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/expose.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-27</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">expose</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/hammer.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-23</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">hammer</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/include.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-26</time></div>
+    <h3 class="cw-title">CTF-: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">include</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/jack-of-all-trades.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-10</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">jack of all trades</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/dogcat.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-27</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">dogcat</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/library.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-01</time></div>
+    <h3 class="cw-title">CTF-: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">library</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/lunizzctf.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-18</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">lunizzctf</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/haskhell.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-27</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">haskhell</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/newyorkflankees.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-12-05</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">newyorkflankees</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/silver-platter.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-03-06</time></div>
+    <h3 class="cw-title">CTF-: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">silver platter</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/startup.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-18</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">startup</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/toc2.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-30</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">toc2</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/sweettoothinc.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-20</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">sweettoothinc</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/develpy.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-21</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">develpy</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/vulnetinternal.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-09</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">vulnetinternal</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/sustah.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-21</time></div>
+    <h3 class="cw-title">CTF:TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">sustah</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/plotted.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-20</time></div>
+    <h3 class="cw-title">Platform: THM</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">plotted</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/debug.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-17</time></div>
+    <h3 class="cw-title">TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">debug</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/valley.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-01-01</time></div>
+    <h3 class="cw-title">CTF-: Valley</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">valley</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/weasel.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-05-19</time></div>
+    <h3 class="cw-title">LAB-: Weasel</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">weasel</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/THM/wgelctf.html">
+  <div class="cw-cover"><img src="/images/covers/thm.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-24</time></div>
+    <h3 class="cw-title">CTF: TRYHACKME</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">THM</span><span class="cw-tag">wgelctf</span></div>
+  </div>
+</a>
+  </div>
+</section>
+<section class="cw-section" id="hack-the-box">
+  <div class="cw-section-head">
+    <h2>Hack The Box</h2>
+    <span class="cw-count">18 writeups</span>
+  </div>
+  <div class="cw-grid">
+<a class="cw-card" href="/posts/ctf/HTB/Backfire.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-03-18</time></div>
+    <h3 class="cw-title">CTF-: HackTheBox</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">Backfire</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/Artificial.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-06-27</time></div>
+    <h3 class="cw-title">Lab: Artificial</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">Artificial</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/boardlight.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-03</time></div>
+    <h3 class="cw-title">CTF: Boardlight</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">boardlight</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/cap.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-20</time></div>
+    <h3 class="cw-title">CTF: HACKTHEBOX</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">cap</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/Nocturnal.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-05-23</time></div>
+    <h3 class="cw-title">CTF: Hackthebox</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">Nocturnal</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/chemistry.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-02-20</time></div>
+    <h3 class="cw-title">CTF-: HTB</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">chemistry</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/cat.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-03-20</time></div>
+    <h3 class="cw-title">CTF-: Hackthebox</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">cat</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/cypher.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-03-28</time></div>
+    <h3 class="cw-title">CTF: HACKTHEBOX</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">cypher</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/Environment.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-05-21</time></div>
+    <h3 class="cw-title">LAB: Environment</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">Environment</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/codetwo.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-08-20</time></div>
+    <h3 class="cw-title">CTF-: HACKTHEBOX</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">codetwo</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/code.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-03-25</time></div>
+    <h3 class="cw-title">CTF: HTB</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">code</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/greenhorn.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-15</time></div>
+    <h3 class="cw-title">CTF: Tryhackme</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">greenhorn</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/permx.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-03</time></div>
+    <h3 class="cw-title">CTF: HACKTHEBOX</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">permx</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/planning.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-05-13</time></div>
+    <h3 class="cw-title">Lab: Planning</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">planning</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/linkvortex.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-02-23</time></div>
+    <h3 class="cw-title">CTF-: Hackthebox</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">linkvortex</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/titanic.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-02-19</time></div>
+    <h3 class="cw-title">CTF: HACKTHEBOX</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">titanic</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/dog.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-03-14</time></div>
+    <h3 class="cw-title">CTF-: HACKTHEBOX</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">dog</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTB/editorial.html">
+  <div class="cw-cover"><img src="/images/covers/htb.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-14</time></div>
+    <h3 class="cw-title">CTF: HTB</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTB</span><span class="cw-tag">editorial</span></div>
+  </div>
+</a>
+  </div>
+</section>
+<section class="cw-section" id="proving-grounds">
+  <div class="cw-section-head">
+    <h2>Proving Grounds</h2>
+    <span class="cw-count">7 writeups</span>
+  </div>
+  <div class="cw-grid">
+<a class="cw-card" href="/posts/ctf/PG/Dawn.html">
+  <div class="cw-cover"><img src="/images/covers/pg.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-19</time></div>
+    <h3 class="cw-title">CTF: Proving Grounds</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">PG</span><span class="cw-tag">Dawn</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/PG/photographer.html">
+  <div class="cw-cover"><img src="/images/covers/pg.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-27</time></div>
+    <h3 class="cw-title">CTF: Proving Grounds</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">PG</span><span class="cw-tag">photographer</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/PG/pwned1.html">
+  <div class="cw-cover"><img src="/images/covers/pg.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-30</time></div>
+    <h3 class="cw-title">CTF: Proving Grounds</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">PG</span><span class="cw-tag">pwned1</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/PG/inclusiveness.html">
+  <div class="cw-cover"><img src="/images/covers/pg.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-31</time></div>
+    <h3 class="cw-title">CTF: PROVING GROUNDS</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">PG</span><span class="cw-tag">inclusiveness</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/PG/potato.html">
+  <div class="cw-cover"><img src="/images/covers/pg.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-04</time></div>
+    <h3 class="cw-title">PLATFORM: PG</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">PG</span><span class="cw-tag">potato</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/PG/seppuku.html">
+  <div class="cw-cover"><img src="/images/covers/pg.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-11</time></div>
+    <h3 class="cw-title">CTF: Proving Grounds</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">PG</span><span class="cw-tag">seppuku</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/PG/DC-1.html">
+  <div class="cw-cover"><img src="/images/covers/pg.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-24</time></div>
+    <h3 class="cw-title">CTF: Proving Grounds</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">PG</span><span class="cw-tag">DC 1</span></div>
+  </div>
+</a>
+  </div>
+</section>
+<section class="cw-section" id="vulnhub">
+  <div class="cw-section-head">
+    <h2>VulnHub</h2>
+    <span class="cw-count">1 writeup</span>
+  </div>
+  <div class="cw-grid">
+<a class="cw-card" href="/posts/ctf/vulnhub/chillhack.html">
+  <div class="cw-cover"><img src="/images/covers/vulnhub.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-01</time></div>
+    <h3 class="cw-title">Title: Chill Hack</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">vulnhub</span><span class="cw-tag">chillhack</span></div>
+  </div>
+</a>
+  </div>
+</section>
+<section class="cw-section" id="ctf-competitions">
+  <div class="cw-section-head">
+    <h2>CTF Competitions</h2>
+    <span class="cw-count">27 writeups</span>
+  </div>
+  <div class="cw-grid">
+<a class="cw-card" href="/posts/ctf/BICTF2024/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-11</time></div>
+    <h3 class="cw-title">CTF: BICCTF 24</h3>
+    <div class="cw-tags"><span class="cw-tag">BICTF2024</span><span class="cw-tag">Writeup</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/BsidesMumbai/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-06-30</time></div>
+    <h3 class="cw-title">CTF-: BSIDESCTF MUMBAI 2025</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">BsidesMumbai</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/AlpacaDaily/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2026-07-08</time></div>
+    <h3 class="cw-title">AlpacaDaily</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">AlpacaDaily</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/BroncoCTF25/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-02-17</time></div>
+    <h3 class="cw-title">CTF-: BRONCO CTF 2025</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">BroncoCTF25</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/Buckeye2024/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-28</time></div>
+    <h3 class="cw-title">CTF: BUCKEYE2024</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">Buckeye2024</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/Chronos-CTF/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-11-09</time></div>
+    <h3 class="cw-title">CHRONOS-CTF</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">Chronos CTF</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/GlacierCTF24/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-24</time></div>
+    <h3 class="cw-title">CTF: GLACIER CTF 2024</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">GlacierCTF24</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/DownUnderCTF/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-08-10</time></div>
+    <h3 class="cw-title">Challenges</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">DownUnderCTF</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HeroCTF24/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-10-27</time></div>
+    <h3 class="cw-title">CTF: HEROCTF</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HeroCTF24</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/HTPMeetupCmr/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-03</time></div>
+    <h3 class="cw-title">CTF: HTB CAMEROON meetup</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">HTPMeetupCmr</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/Iris25CTF/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-01-06</time></div>
+    <h3 class="cw-title">CTF: IRISCTF 2025</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">Iris25CTF</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/PwnMe2025/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-03-01</time></div>
+    <h3 class="cw-title">CTF-: PwnMe2025</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">PwnMe2025</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/Pearlctf25/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-03-11</time></div>
+    <h3 class="cw-title">CTF-: PearlCTF 2025</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">Pearlctf25</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/TUCTF/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-01-25</time></div>
+    <h3 class="cw-title">CTF: TUCTF</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">TUCTF</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/SECCON/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2026-06-14</time></div>
+    <h3 class="cw-title">SECCON BEGINNERS 26</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">SECCON</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/QUESTcon24/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-10-25</time></div>
+    <h3 class="cw-title">CTF: QUESTCONCTF</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">QUESTcon24</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/Imaginary_Ctf/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-09-15</time></div>
+    <h3 class="cw-title">Imaginary CTF 2025</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">Imaginary Ctf</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/USC-CTF/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-11-04</time></div>
+    <h3 class="cw-title">CTF: USC-CTF 2024</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">USC CTF</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/UrchinsecCTF/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-10-28</time></div>
+    <h3 class="cw-title">CTF: URCHINSEC AWARE CTF</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">UrchinsecCTF</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/WHY2025/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-03-25</time></div>
+    <h3 class="cw-title">CTF: WHY2025 CTF Teaser</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">WHY2025</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/n00bzctf/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-27</time></div>
+    <h3 class="cw-title">CTF: n00bzCTF</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">n00bzctf</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/platypwnies/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-12-07</time></div>
+    <h3 class="cw-title">CTF-:Platypwnies</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">platypwnies</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/patriotctf/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2024-09-24</time></div>
+    <h3 class="cw-title">CTF: PATRIOTCTF</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">patriotctf</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/NullCon/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-02-02</time></div>
+    <h3 class="cw-title">CTF-: NULLCON GOA 2025</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">NullCon</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/BsidesCTF/2025/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-04-28</time></div>
+    <h3 class="cw-title">CTF-: BsidesCTF 2025</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">BsidesCTF</span><span class="cw-tag">2025</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/CTF-CREATION/HackconCTF25/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-09-05</time></div>
+    <h3 class="cw-title">HACKCON CTF</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">CTF CREATION</span><span class="cw-tag">HackconCTF25</span></div>
+  </div>
+</a>
+<a class="cw-card" href="/posts/ctf/Tjctf/25/writeup.html">
+  <div class="cw-cover"><img src="/images/covers/ctf.svg" alt="" loading="lazy"></div>
+  <div class="cw-body">
+    <div class="cw-meta"><time>2025-06-11</time></div>
+    <h3 class="cw-title">CTF-: TJCTF 2025</h3>
+    <div class="cw-tags"><span class="cw-tag">Writeup</span><span class="cw-tag">Tjctf</span><span class="cw-tag">25</span></div>
+  </div>
+</a>
+  </div>
+</section>
+</div><div class="bottom-btn"><div><a class="i-top" id="to-top" onClick="scrolls.scrolltop();" title="To Top" style="opacity: 0; display: none;">∧ </a><a class="i-index" id="to-index" onClick="tocControl.change()" title="To Catalog"><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span><span class="tocBtnIconBar"></span></a><a class="i-color" id="color-mode" onClick="colorMode.change()" title="Change Theme"></a><a onclick="BgmControl()"><svg id="bgm-control" viewBox="0 0 30 34" fill="currentColor" style="width: 24px; transition: transform .3s;margin-top: 4px"><path d="M25.998 23.422V11.29h3.999v12.132h-3.999zM19.497 6.234h4.001v22.243h-4.001V6.234zM12.998.867h4v32.978h-4V.867zm-6.5 5.367h4.001v22.243H6.498V6.234zm-6.5 5.056h4v12.132h-4V11.29z"></path></svg><audio id="bgm" src="/audio/bgm.mp3" loop crossorigin="anonymous"> </audio></a></div></div></article><aside><div id="about"><a href="/" id="logo"><img src="/images/avatar.jpg" alt="root💀senseicat:~#" style="margin:0;border-radius:8px;"></a><h1 id="Dr"><a href="/">SENSEIXENUS</a></h1><div id="description"><p>Hack. Eat. Sleep. Repeat. — CTF writeups, offensive-security field notes, and vulnerability research by SENSEIXENUS.</p></div><div id="social-links"><a class="social" target="_blank" rel="noopener" href="https://github.com/SENSEiXENUS"><i class="fab fa-github" alt="GitHub"></i></a><a class="social" target="_blank" rel="noopener" href="https://twitter.com/sense1xenus"><i class="fab fa-twitter" alt="X"></i></a><a class="social" href="/atom.xml"><i class="fa fa-rss" alt="RSS"></i></a></div></div><div id="aside-block"></div><footer><nobr>Published with <a target="_blank" rel="noopener" href="http://hexo.io">Hexo</a></nobr><wbr><nobr> Theme <a target="_blank" rel="noopener" href="https://github.com/Yue-plus/hexo-theme-arknights">Arknights</a></nobr><wbr><nobr> by <a target="_blank" rel="noopener" href="https://github.com/Yue-plus">Yue_plus</a></nobr></footer></aside></main><canvas id="canvas-dust"></canvas><script defer src="/js/slide.js"></script></body></html>
