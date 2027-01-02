@@ -573,7 +573,7 @@ mov eax, [rsi + 3 * 4]
 
 - How are files stored-:
 
-```
+```x86asm
 /* How are files stored*/
 /*
 data.asm	Stores all data (strings, numbers, variables)
@@ -583,11 +583,18 @@ main.asm	Stores all code (instructions, logic, flow)
 
 - Section of `main.asm`-:
 
-```
+```x86asm
 section .data	Holds data that exists in memory when the program runs	data.asm
 section .text	Holds the executable instructions (code)	main.asm
 global _start	Makes the entry point visible to the linker	main.asm
 _start:	Label where program execution begins	main.asm
 ```
+- Reading arguments in a stack by dereferencing e.g `mov rdi, [rdi + 8]` and accessing with `mov rdi, [rdi]`.You need to dereference rsp with an offset of 16 bytes (using [rsp+16] or [rsp+0x10]).to read the argv[1] pointer stored on the stack!
+Remember: [rsp] is argc, [rsp+8] is argv[0], and [rsp+16] is argv[1].e.g
 
+```x86asm
+mov rdi, [rsp] # argc
+mov rdi, [rsp+8] # argv[0]
+mov rdi, [rsp+16] #argv[1]
+```
 -----------------
