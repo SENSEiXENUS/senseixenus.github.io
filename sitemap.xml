@@ -1307,7 +1307,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/posts/Notes/GRAPHQL/</loc>
+    <loc>https://senseixenus.github.io/posts/ctf/n00bzctf/scripts/</loc>
     
     <lastmod>2024-07-15</lastmod>
     
@@ -1316,7 +1316,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/posts/ctf/n00bzctf/scripts/</loc>
+    <loc>https://senseixenus.github.io/posts/Notes/GRAPHQL/</loc>
     
     <lastmod>2024-07-15</lastmod>
     
@@ -1343,13 +1343,6 @@
 
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Blockchain-basics/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://senseixenus.github.io/tags/CVE/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -1371,13 +1364,6 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/hash-collision/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://senseixenus.github.io/tags/bash/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -1385,7 +1371,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/rev/</loc>
+    <loc>https://senseixenus.github.io/tags/Blockchain-basics/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1393,6 +1379,20 @@
   
   <url>
     <loc>https://senseixenus.github.io/tags/sqlinjection/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Rust/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/rev/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1413,7 +1413,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/AD-attacks/</loc>
+    <loc>https://senseixenus.github.io/tags/Intro-to-AD/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1427,21 +1427,28 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Learning-Windows/</loc>
+    <loc>https://senseixenus.github.io/tags/AD-attacks/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Intro-to-AD/</loc>
+    <loc>https://senseixenus.github.io/tags/Android/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Rust/</loc>
+    <loc>https://senseixenus.github.io/tags/Reversing-Flutter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Solving-Frida/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1455,7 +1462,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/CORS/</loc>
+    <loc>https://senseixenus.github.io/tags/hash-collision/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1476,13 +1483,6 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Android/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://senseixenus.github.io/tags/Hooking-Android-Methods/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -1490,7 +1490,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Reversing-Flutter/</loc>
+    <loc>https://senseixenus.github.io/tags/CORS/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1511,28 +1511,14 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Android-pentesting/</loc>
+    <loc>https://senseixenus.github.io/tags/Kubernetes/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Solving-Frida/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/Oauth/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/writeup/</loc>
+    <loc>https://senseixenus.github.io/tags/k8s/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1546,14 +1532,14 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/ASM/</loc>
+    <loc>https://senseixenus.github.io/tags/Rev/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Rev/</loc>
+    <loc>https://senseixenus.github.io/tags/Learning-Windows/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1574,6 +1560,34 @@
   </url>
   
   <url>
+    <loc>https://senseixenus.github.io/tags/ASM/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Android-pentesting/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Oauth/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/writeup/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://senseixenus.github.io/tags/Web/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -1581,7 +1595,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Cache-Deception/</loc>
+    <loc>https://senseixenus.github.io/tags/Race-Conditions/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1602,27 +1616,6 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Kubernetes/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/k8s/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/Race-Conditions/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://senseixenus.github.io/tags/BICTF2024/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -1637,28 +1630,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/BsidesMumbai/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://senseixenus.github.io/tags/AlpacaDaily/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/BroncoCTF25/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/Buckeye2024/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1672,147 +1644,14 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/GlacierCTF24/</loc>
+    <loc>https://senseixenus.github.io/tags/Buckeye2024/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/DownUnderCTF/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/HTB/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/Backfire/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/Artificial/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/boardlight/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/cap/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/Nocturnal/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/chemistry/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/cat/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/cypher/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/Environment/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/codetwo/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/code/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/greenhorn/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/permx/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/planning/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/linkvortex/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/titanic/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/dog/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/HeroCTF24/</loc>
+    <loc>https://senseixenus.github.io/tags/BsidesMumbai/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1833,7 +1672,28 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/HTPMeetupCmr/</loc>
+    <loc>https://senseixenus.github.io/tags/BroncoCTF25/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/GlacierCTF24/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/DownUnderCTF/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Imaginary-Ctf/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1854,6 +1714,34 @@
   </url>
   
   <url>
+    <loc>https://senseixenus.github.io/tags/DC-1/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/inclusiveness/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/NullCon/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Cache-Deception/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://senseixenus.github.io/tags/Dawn/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -1868,42 +1756,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/pwned1/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/inclusiveness/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/editorial/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/potato/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/seppuku/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/PwnMe2025/</loc>
+    <loc>https://senseixenus.github.io/tags/HTPMeetupCmr/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1917,7 +1770,14 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/TUCTF/</loc>
+    <loc>https://senseixenus.github.io/tags/potato/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/QUESTcon24/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -1938,27 +1798,6 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/0day/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/QUESTcon24/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/LondonBridge/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://senseixenus.github.io/tags/Creative/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -1973,49 +1812,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/DC-1/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/archangel/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/allinone/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/Opacity/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/dav/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/cyberlens/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/dejavu/</loc>
+    <loc>https://senseixenus.github.io/tags/seppuku/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2029,105 +1826,42 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/broker/</loc>
+    <loc>https://senseixenus.github.io/tags/Opacity/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Imaginary-Ctf/</loc>
+    <loc>https://senseixenus.github.io/tags/PwnMe2025/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/expose/</loc>
+    <loc>https://senseixenus.github.io/tags/pwned1/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/hammer/</loc>
+    <loc>https://senseixenus.github.io/tags/dav/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/include/</loc>
+    <loc>https://senseixenus.github.io/tags/LondonBridge/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/jack-of-all-trades/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/dogcat/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/library/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/lunizzctf/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/haskhell/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/newyorkflankees/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/silver-platter/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/startup/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/toc2/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/tags/sweettoothinc/</loc>
+    <loc>https://senseixenus.github.io/tags/archangel/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2141,28 +1875,70 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/vulnetinternal/</loc>
+    <loc>https://senseixenus.github.io/tags/debug/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/sustah/</loc>
+    <loc>https://senseixenus.github.io/tags/dogcat/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/USC-CTF/</loc>
+    <loc>https://senseixenus.github.io/tags/dejavu/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/UrchinsecCTF/</loc>
+    <loc>https://senseixenus.github.io/tags/expose/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/broker/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/hammer/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/haskhell/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/include/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/lunizzctf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/jack-of-all-trades/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2176,7 +1952,28 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/debug/</loc>
+    <loc>https://senseixenus.github.io/tags/allinone/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/newyorkflankees/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/library/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/silver-platter/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2190,21 +1987,189 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/WHY2025/</loc>
+    <loc>https://senseixenus.github.io/tags/sweettoothinc/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/n00bzctf/</loc>
+    <loc>https://senseixenus.github.io/tags/weasel/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/platypwnies/</loc>
+    <loc>https://senseixenus.github.io/tags/vulnetinternal/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/startup/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/sustah/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/HTB/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Artificial/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/wgelctf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Environment/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Nocturnal/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/cap/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/cat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/chemistry/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/code/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/Backfire/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/cypher/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/boardlight/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/0day/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/cyberlens/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/greenhorn/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/dog/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/linkvortex/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/planning/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/TUCTF/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/toc2/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/permx/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/USC-CTF/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2212,6 +2177,13 @@
   
   <url>
     <loc>https://senseixenus.github.io/tags/patriotctf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/platypwnies/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2232,35 +2204,35 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/NullCon/</loc>
+    <loc>https://senseixenus.github.io/tags/UrchinsecCTF/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/XSS/</loc>
+    <loc>https://senseixenus.github.io/tags/WHY2025/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Dom-Clobbering/</loc>
+    <loc>https://senseixenus.github.io/tags/codetwo/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/CSS-Injection/</loc>
+    <loc>https://senseixenus.github.io/tags/titanic/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/weasel/</loc>
+    <loc>https://senseixenus.github.io/tags/HeroCTF24/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2274,35 +2246,35 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/C/</loc>
+    <loc>https://senseixenus.github.io/tags/Smali/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/BsidesCTF/</loc>
+    <loc>https://senseixenus.github.io/tags/editorial/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/2025/</loc>
+    <loc>https://senseixenus.github.io/tags/XSS/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/CTF-CREATION/</loc>
+    <loc>https://senseixenus.github.io/tags/CSS-Injection/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/HackconCTF25/</loc>
+    <loc>https://senseixenus.github.io/tags/Dom-Clobbering/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2323,6 +2295,20 @@
   </url>
   
   <url>
+    <loc>https://senseixenus.github.io/tags/BsidesCTF/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/2025/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://senseixenus.github.io/tags/AWS/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -2337,14 +2323,28 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/beanstalk-secrets/</loc>
+    <loc>https://senseixenus.github.io/tags/data-secrets/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/Smali/</loc>
+    <loc>https://senseixenus.github.io/tags/CTF-CREATION/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/HackconCTF25/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/beanstalk-secrets/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2358,7 +2358,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/data-secrets/</loc>
+    <loc>https://senseixenus.github.io/tags/sqs-flag-shop/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2372,13 +2372,6 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/sqs-flag-shop/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://senseixenus.github.io/tags/static/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -2386,7 +2379,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/iam-enum/</loc>
+    <loc>https://senseixenus.github.io/tags/n00bzctf/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2414,14 +2407,14 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/vulnerable-cognito/</loc>
+    <loc>https://senseixenus.github.io/tags/vulnerable-lambda/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/vulnerable-lambda/</loc>
+    <loc>https://senseixenus.github.io/tags/vulnerable-cognito/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2435,20 +2428,20 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/tags/wgelctf/</loc>
+    <loc>https://senseixenus.github.io/tags/C/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/tags/iam-enum/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
 
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/Notes/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
   
   <url>
     <loc>https://senseixenus.github.io/categories/CVEs/</loc>
@@ -2458,7 +2451,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/Windows/</loc>
+    <loc>https://senseixenus.github.io/categories/Notes/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2472,21 +2465,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/Notes/AI-RedTeaming/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/Notes/CORS/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/Notes/CLOUD/</loc>
+    <loc>https://senseixenus.github.io/categories/Windows/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2500,6 +2479,27 @@
   </url>
   
   <url>
+    <loc>https://senseixenus.github.io/categories/Notes/AI-RedTeaming/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/Notes/CLOUD/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/Notes/CORS/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://senseixenus.github.io/categories/Notes/Insecure-Deserialization/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -2507,7 +2507,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/Notes/Oauth/</loc>
+    <loc>https://senseixenus.github.io/categories/Notes/Kubernetes/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2528,14 +2528,14 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/Notes/Web/</loc>
+    <loc>https://senseixenus.github.io/categories/Notes/Oauth/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/Notes/Kubernetes/</loc>
+    <loc>https://senseixenus.github.io/categories/Notes/Web/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2563,28 +2563,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/CTF/HTPMeetupCmr/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/Iris25CTF/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/BsidesMumbai/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/PG/</loc>
+    <loc>https://senseixenus.github.io/categories/CTF/THM/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2598,14 +2577,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/CTF/BroncoCTF25/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/HTB/</loc>
+    <loc>https://senseixenus.github.io/categories/CTF/Chronos-CTF/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2619,28 +2591,14 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/CTF/PwnMe2025/</loc>
+    <loc>https://senseixenus.github.io/categories/CTF/BsidesMumbai/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/CTF/Chronos-CTF/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/Pearlctf25/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/TUCTF/</loc>
+    <loc>https://senseixenus.github.io/categories/CTF/BroncoCTF25/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2654,28 +2612,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/CTF/SECCON/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/THM/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://senseixenus.github.io/categories/CTF/DownUnderCTF/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/QUESTcon24/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2689,56 +2626,14 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/CTF/USC-CTF/</loc>
+    <loc>https://senseixenus.github.io/categories/CTF/Iris25CTF/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/CTF/UrchinsecCTF/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/HeroCTF24/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/WHY2025/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/n00bzctf/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/platypwnies/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/patriotctf/</loc>
-    <lastmod>2027-01-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://senseixenus.github.io/categories/CTF/vulnhub/</loc>
+    <loc>https://senseixenus.github.io/categories/CTF/PG/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2752,7 +2647,112 @@
   </url>
   
   <url>
+    <loc>https://senseixenus.github.io/categories/CTF/HTPMeetupCmr/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/Pearlctf25/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/QUESTcon24/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/SECCON/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/PwnMe2025/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/HTB/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/TUCTF/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/USC-CTF/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/patriotctf/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/platypwnies/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/vulnhub/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/UrchinsecCTF/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/WHY2025/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/HeroCTF24/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://senseixenus.github.io/categories/Notes/XSS/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://senseixenus.github.io/categories/CTF/Tjctf/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2773,7 +2773,7 @@
   </url>
   
   <url>
-    <loc>https://senseixenus.github.io/categories/CTF/Tjctf/</loc>
+    <loc>https://senseixenus.github.io/categories/CTF/n00bzctf/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

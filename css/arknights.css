@@ -3200,9 +3200,9 @@ table .code {
   --theme-text: #cbd5e1;
   --theme-text-light: #f0f9ff;
   --theme-text-rev: #06111c;
-  --theme-background: #0a1018;
-  --theme-bg-trans0: rgba(10,16,24,0.96);
-  --theme-bg-trans1: rgba(17,27,40,0.86);
+  --theme-background: #000;
+  --theme-bg-trans0: rgba(5,7,10,0.96);
+  --theme-bg-trans1: rgba(12,15,20,0.92);
   --theme-bg-trans2: rgba(23,36,54,0.9);
   --theme-bg-hover: #12202f;
   --theme-bg-light: #f0f9ff;
@@ -3223,7 +3223,7 @@ table .code {
   --theme-tag-border: #20384f;
   --theme-loadingbar: #7dd3fc;
   --theme-loadingbar-fail: #fb7185;
-  --theme-hide: #0a1018;
+  --theme-hide: #000;
 }
 :root[theme-mode=light] {
   --theme-highlight: #0284c7;
@@ -3262,8 +3262,8 @@ table .code {
   --theme-hide: #fff;
 }
 body {
-  background-image: radial-gradient(1200px 700px at 78% -80px, rgba(125,211,252,0.12), transparent 60%), radial-gradient(900px 600px at -10% 100%, rgba(56,189,248,0.08), transparent 55%), linear-gradient(180deg, #080e16 0%, #0b1520 50%, #080e16 100%);
-  background-color: #0a1018;
+  background-image: none;
+  background-color: #000;
   font-family: 'JetBrains Mono', 'Segoe UI', 'Microsoft YaHei', sans-serif;
 }
 :root[theme-mode=light] body {
@@ -3328,7 +3328,7 @@ aside footer {
   width: 100%;
   height: 380px;
   overflow: hidden;
-  background: #060c14;
+  background: #000;
   margin-top: 10px;
   border-radius: 12px;
   border: 1px solid var(--theme-border-soft);
@@ -3484,7 +3484,7 @@ aside footer {
   height: 84px;
   border-radius: 8px;
   overflow: hidden;
-  background: #08111c;
+  background: #050505;
   border: 1px solid var(--theme-border-soft);
 }
 .cw-cover img {
@@ -3625,7 +3625,7 @@ aside footer {
   height: 96px;
   overflow: hidden;
   border-radius: 8px;
-  background-color: #08111c;
+  background-color: #050505;
   border: 1px solid var(--theme-border-soft);
 }
 .posts .recent-cover img {
