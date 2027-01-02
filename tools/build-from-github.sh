@@ -66,8 +66,13 @@ if [ "${SKIP_BUILD:-0}" != "1" ]; then
   fi
 
   echo "==> Building (hexo clean && hexo generate)"
-  npx hexo clean
-  npx hexo generate
+  if [ -x ./node_modules/.bin/hexo ]; then
+    ./node_modules/.bin/hexo clean
+    ./node_modules/.bin/hexo generate
+  else
+    npx hexo clean
+    npx hexo generate
+  fi
 fi
 
 if [ ! -f public/index.html ]; then
