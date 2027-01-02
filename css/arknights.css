@@ -3712,11 +3712,139 @@ aside footer {
 .highlight {
   border: 1px solid var(--theme-border-soft);
   border-radius: 8px;
-  background-color: rgba(10,18,28,0.92);
+  background-color: rgba(8,13,22,0.96);
+  color: var(--theme-text);
+}
+.highlight table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+.highlight .code {
+  background-color: transparent !important;
+  width: 100%;
+}
+.highlight .code pre {
+  color: #dbeafe;
+  white-space: pre;
+  tab-size: 2;
 }
 .highlight .gutter {
-  background-color: rgba(125,211,252,0.08);
-  color: var(--theme-unimportant);
+  background-color: rgba(125,211,252,0.08) !important;
+  color: #7b93ab;
+  user-select: none;
+}
+.highlight .gutter pre {
+  color: #7b93ab;
+}
+.highlight .comment,
+.highlight .quote {
+  color: #64748b;
+  font-style: italic;
+}
+.highlight .keyword,
+.highlight .selector-tag,
+.highlight .subst,
+.highlight .keyword .title {
+  color: #7dd3fc;
+}
+.highlight .string,
+.highlight .meta-string,
+.highlight .regexp,
+.highlight .addition {
+  color: #86efac;
+}
+.highlight .number,
+.highlight .literal,
+.highlight .variable,
+.highlight .template-variable {
+  color: #fdba74;
+}
+.highlight .attr,
+.highlight .attribute,
+.highlight .selector-attr,
+.highlight .selector-class,
+.highlight .selector-pseudo {
+  color: #93c5fd;
+}
+.highlight .built_in,
+.highlight .type,
+.highlight .class .title,
+.highlight .title {
+  color: #c4b5fd;
+}
+.highlight .meta,
+.highlight .doctag,
+.highlight .formula {
+  color: #f0abfc;
+}
+.highlight .tag,
+.highlight .name,
+.highlight .deletion {
+  color: #fda4af;
+}
+.highlight .section,
+.highlight .selector-id,
+.highlight .symbol,
+.highlight .bullet {
+  color: #fcd34d;
+}
+.highlight .link {
+  text-decoration: underline;
+}
+.highlight .emphasis {
+  font-style: italic;
+}
+.highlight .strong {
+  font-weight: 700;
+}
+:root[theme-mode=light] .highlight {
+  background-color: #f8fafc;
+}
+:root[theme-mode=light] .highlight .code pre {
+  color: #1e293b;
+}
+:root[theme-mode=light] .highlight .comment,
+:root[theme-mode=light] .highlight .quote {
+  color: #64748b;
+}
+:root[theme-mode=light] .highlight .keyword,
+:root[theme-mode=light] .highlight .selector-tag,
+:root[theme-mode=light] .highlight .subst {
+  color: #0369a1;
+}
+:root[theme-mode=light] .highlight .string,
+:root[theme-mode=light] .highlight .regexp,
+:root[theme-mode=light] .highlight .addition {
+  color: #15803d;
+}
+:root[theme-mode=light] .highlight .number,
+:root[theme-mode=light] .highlight .literal,
+:root[theme-mode=light] .highlight .variable {
+  color: #c2410c;
+}
+:root[theme-mode=light] .highlight .attr,
+:root[theme-mode=light] .highlight .attribute {
+  color: #1d4ed8;
+}
+:root[theme-mode=light] .highlight .built_in,
+:root[theme-mode=light] .highlight .type,
+:root[theme-mode=light] .highlight .title {
+  color: #6d28d9;
+}
+:root[theme-mode=light] .highlight .meta,
+:root[theme-mode=light] .highlight .doctag {
+  color: #a21caf;
+}
+:root[theme-mode=light] .highlight .tag,
+:root[theme-mode=light] .highlight .name {
+  color: #be123c;
+}
+:root[theme-mode=light] .highlight .section,
+:root[theme-mode=light] .highlight .symbol,
+:root[theme-mode=light] .highlight .bullet {
+  color: #b45309;
 }
 #paginator a,
 #paginator span {
