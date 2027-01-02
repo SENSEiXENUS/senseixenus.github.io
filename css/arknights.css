@@ -3326,7 +3326,7 @@ aside footer {
 .section-slide {
   position: relative;
   width: 100%;
-  height: 380px;
+  height: clamp(180px, 26vw, 420px);
   overflow: hidden;
   background: #000;
   margin-top: 10px;
@@ -3859,7 +3859,7 @@ footer {
 }
 @media (max-width: 768px) {
   .section-slide {
-    height: 230px;
+    height: clamp(150px, 34vw, 240px);
     border-radius: 10px;
   }
   .slide .slide-caption {
@@ -4016,5 +4016,72 @@ footer {
 @media (max-width: 640px) {
   .group-grid {
     grid-template-columns: 1fr;
+  }
+}
+.output-collapse {
+  margin: 1em 0;
+  border: 1px solid var(--theme-border-soft);
+  border-radius: 8px;
+  background: rgba(8,13,22,0.96);
+  overflow: hidden;
+}
+.output-collapse > summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-family: BenderLight, 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  color: var(--theme-highlight);
+  background: var(--theme-bg-soft);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  transition: background 0.2s, color 0.2s;
+}
+.output-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+.output-collapse > summary::before {
+  content: '▸';
+  font-size: 12px;
+  transition: transform 0.2s;
+  color: var(--theme-highlight);
+}
+.output-collapse[open] > summary {
+  border-bottom: 1px solid var(--theme-border-soft);
+}
+.output-collapse[open] > summary::before {
+  transform: rotate(90deg);
+}
+.output-collapse > summary:hover {
+  background: var(--theme-bg-soft-hover);
+  color: var(--theme-text-light);
+}
+.output-collapse .highlight {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+#post-content img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 480px;
+  margin: 1.2em auto;
+  border: 1px solid var(--theme-border-soft);
+  border-radius: 8px;
+  background: #050505;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+#post-content a > img {
+  display: inline-block;
+}
+@media (max-width: 768px) {
+  #post-content img {
+    max-height: 300px;
+    margin: 1em auto;
   }
 }
