@@ -38,14 +38,14 @@ mkdir -p "$WORKDIR"
 
 # --- 1. Clone / update source ------------------------------------------------
 if [ ! -d "$WORKDIR/source/.git" ]; then
-  echo "==> Cloning $SRC_BRANCH branch"
+  echo "==> Cloning $SRC_BRANCH branch (shallow)"
   rm -rf "$WORKDIR/source"
-  GIT_TERMINAL_PROMPT=0 git clone -q -b "$SRC_BRANCH" --single-branch "$AUTH_URL" "$WORKDIR/source"
+  GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 -b "$SRC_BRANCH" --single-branch "$AUTH_URL" "$WORKDIR/source"
 else
-  echo "==> Updating $SRC_BRANCH branch"
+  echo "==> Updating $SRC_BRANCH branch (shallow)"
   cd "$WORKDIR/source"
   git remote set-url origin "$REPO_URL"
-  GIT_TERMINAL_PROMPT=0 git fetch -q "$AUTH_URL" "$SRC_BRANCH"
+  GIT_TERMINAL_PROMPT=0 git fetch -q --depth 1 "$AUTH_URL" "$SRC_BRANCH"
   git checkout -q -B "$SRC_BRANCH" FETCH_HEAD
   git reset -q --hard
   git clean -fdq
@@ -77,14 +77,14 @@ fi
 
 # --- 3. Deploy generated output to main -------------------------------------
 if [ ! -d "$WORKDIR/deploy/.git" ]; then
-  echo "==> Cloning $DST_BRANCH branch for deploy"
+  echo "==> Cloning $DST_BRANCH branch for deploy (shallow)"
   rm -rf "$WORKDIR/deploy"
-  GIT_TERMINAL_PROMPT=0 git clone -q -b "$DST_BRANCH" --single-branch "$AUTH_URL" "$WORKDIR/deploy"
+  GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 -b "$DST_BRANCH" --single-branch "$AUTH_URL" "$WORKDIR/deploy"
 else
-  echo "==> Updating $DST_BRANCH branch"
+  echo "==> Updating $DST_BRANCH branch (shallow)"
   cd "$WORKDIR/deploy"
   git remote set-url origin "$REPO_URL"
-  GIT_TERMINAL_PROMPT=0 git fetch -q "$AUTH_URL" "$DST_BRANCH"
+  GIT_TERMINAL_PROMPT=0 git fetch -q --depth 1 "$AUTH_URL" "$DST_BRANCH"
   git checkout -q -B "$DST_BRANCH" FETCH_HEAD
   git reset -q --hard
   git clean -fdq
