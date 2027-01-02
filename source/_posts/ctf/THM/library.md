@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "library"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/library.html
 layout: post
 ---

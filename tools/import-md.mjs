@@ -174,7 +174,7 @@ if (tags.length) {
   fm.push('tags:');
   for (const t of tags) fm.push(`  - ${q(t)}`);
 }
-fm.push(`cover: /images/covers/${cover}.svg`);
+fm.push(`cover: /images/covers/${cover}${['htb','thm','pg','vulnhub'].includes(cover) ? '.png' : '.svg'}`);
 fm.push(`permalink: ${permalink}`);
 fm.push('layout: post');
 fm.push('---', '', body.replace(/\n+$/, '') + '\n');

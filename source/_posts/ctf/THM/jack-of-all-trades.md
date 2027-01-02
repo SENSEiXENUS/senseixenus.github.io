@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "jack of all trades"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/jack-of-all-trades.html
 layout: post
 ---

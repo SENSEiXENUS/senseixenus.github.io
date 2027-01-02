@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "0day"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/0day.html
 layout: post
 ---

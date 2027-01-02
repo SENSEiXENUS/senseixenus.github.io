@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "cyberlens"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/cyberlens.html
 layout: post
 ---

@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "titanic"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/titanic.html
 layout: post
 ---

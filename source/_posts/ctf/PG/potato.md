@@ -9,7 +9,7 @@ tags:
   - "PG"
   - "potato"
   - "Writeup"
-cover: /images/covers/pg.svg
+cover: /images/covers/pg.png
 permalink: posts/ctf/PG/potato.html
 layout: post
 ---

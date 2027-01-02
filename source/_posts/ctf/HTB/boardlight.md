@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "boardlight"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/boardlight.html
 layout: post
 ---

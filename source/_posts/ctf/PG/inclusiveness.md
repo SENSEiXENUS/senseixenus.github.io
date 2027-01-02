@@ -9,7 +9,7 @@ tags:
   - "PG"
   - "inclusiveness"
   - "Writeup"
-cover: /images/covers/pg.svg
+cover: /images/covers/pg.png
 permalink: posts/ctf/PG/inclusiveness.html
 layout: post
 ---

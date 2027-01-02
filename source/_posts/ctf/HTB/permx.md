@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "permx"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/permx.html
 layout: post
 ---

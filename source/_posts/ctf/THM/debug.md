@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "debug"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/debug.html
 layout: post
 ---

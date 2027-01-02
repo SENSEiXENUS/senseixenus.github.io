@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "sustah"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/sustah.html
 layout: post
 ---

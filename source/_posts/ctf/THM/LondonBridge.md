@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "LondonBridge"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/LondonBridge.html
 layout: post
 ---

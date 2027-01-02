@@ -9,7 +9,7 @@ tags:
   - "PG"
   - "seppuku"
   - "Writeup"
-cover: /images/covers/pg.svg
+cover: /images/covers/pg.png
 permalink: posts/ctf/PG/seppuku.html
 layout: post
 ---

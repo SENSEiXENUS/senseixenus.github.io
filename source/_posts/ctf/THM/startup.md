@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "startup"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/startup.html
 layout: post
 ---

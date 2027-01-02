@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "Mustacchio"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/Mustacchio.html
 layout: post
 ---

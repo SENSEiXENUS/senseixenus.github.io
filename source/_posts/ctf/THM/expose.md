@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "expose"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/expose.html
 layout: post
 ---

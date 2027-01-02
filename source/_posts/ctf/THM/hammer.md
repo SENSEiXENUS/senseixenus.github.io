@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "hammer"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/hammer.html
 layout: post
 ---

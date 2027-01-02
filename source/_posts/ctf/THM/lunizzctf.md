@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "lunizzctf"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/lunizzctf.html
 layout: post
 ---

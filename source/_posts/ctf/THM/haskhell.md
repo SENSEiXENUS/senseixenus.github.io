@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "haskhell"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/haskhell.html
 layout: post
 ---

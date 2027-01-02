@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "greenhorn"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/greenhorn.html
 layout: post
 ---

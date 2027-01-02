@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "cypher"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/cypher.html
 layout: post
 ---

@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "codetwo"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/codetwo.html
 layout: post
 ---

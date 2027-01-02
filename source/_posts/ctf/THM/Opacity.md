@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "Opacity"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/Opacity.html
 layout: post
 ---

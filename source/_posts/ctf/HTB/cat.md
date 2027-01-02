@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "cat"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/cat.html
 layout: post
 ---

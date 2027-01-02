@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "archangel"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/archangel.html
 layout: post
 ---

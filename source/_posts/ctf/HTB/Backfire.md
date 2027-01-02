@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "Backfire"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/Backfire.html
 layout: post
 ---

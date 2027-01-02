@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "dog"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/dog.html
 layout: post
 ---

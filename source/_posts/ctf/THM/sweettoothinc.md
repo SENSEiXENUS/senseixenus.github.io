@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "sweettoothinc"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/sweettoothinc.html
 layout: post
 ---

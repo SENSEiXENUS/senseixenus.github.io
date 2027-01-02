@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "linkvortex"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/linkvortex.html
 layout: post
 ---

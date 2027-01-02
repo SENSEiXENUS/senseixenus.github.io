@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "dogcat"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/dogcat.html
 layout: post
 ---

@@ -9,7 +9,7 @@ tags:
   - "vulnhub"
   - "chillhack"
   - "Writeup"
-cover: /images/covers/vulnhub.svg
+cover: /images/covers/vulnhub.png
 permalink: posts/ctf/vulnhub/chillhack.html
 layout: post
 ---

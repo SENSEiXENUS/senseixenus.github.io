@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "Creative"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/Creative.html
 layout: post
 ---

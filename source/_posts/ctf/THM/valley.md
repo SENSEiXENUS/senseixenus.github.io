@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "valley"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/valley.html
 layout: post
 ---

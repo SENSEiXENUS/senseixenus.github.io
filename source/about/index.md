@@ -10,15 +10,15 @@ cover: /images/covers/about.svg
 ### Welcome to the Hideout, L33TS
 * * *
 
-Yo 👋 I'm **SENSEIXENUS**. I write up CTFs, take notes, and break things on purpose.
+Hi, I'm **Ayejuyo Andrew Olumide**, better known online as **SENSEIXENUS**. I'm an offensive-security researcher and CTF player focused on web exploitation, Active Directory, Android internals and vulnerability research. This is where I document my CTF writeups, field notes and disclosed vulnerabilities.
 
 * * *
 ### Whoami
 * * *
 
 - **Name:** Ayejuyo Andrew Olumide
-- **Handle:** SENSEIXENUS
-- **Focus:** CTF · Ethical Hacking · Penetration Testing
+- **Alias:** SENSEIXENUS
+- **Focus:** Offensive Security · Web Exploitation · Active Directory · Android Internals · Vulnerability Research
 - **Twitter:** [@sense1xenus](https://twitter.com/sense1xenus)
 - **GitHub:** [SENSEiXENUS](https://github.com/SENSEiXENUS)
 

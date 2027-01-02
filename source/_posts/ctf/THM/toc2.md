@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "toc2"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/toc2.html
 layout: post
 ---

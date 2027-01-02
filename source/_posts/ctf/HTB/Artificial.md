@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "Artificial"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/Artificial.html
 layout: post
 ---
@@ -27,7 +27,10 @@ layout: post
 
 - Rustscan's output-:
 
-```bash
+<details class="output-collapse">
+<summary>Show raw rustscan output (70 lines)</summary>
+
+```text
 ❯ rustscan -a artificial.htb -- -Pn -sC -sV
 .----. .-. .-. .----..---.  .----. .---.   .--.  .-. .-.
 | {}  }| { } |{ {__ {_   _}{ {__  /  ___} / {} \ |  `| |
@@ -99,6 +102,8 @@ PORT   STATE SERVICE REASON  VERSION
 |_http-server-header: nginx/1.18.0 (Ubuntu)
 Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 ```
+
+</details>
 
 -  The webpage allows us to run ai models by uploading a `.h5` file.
 

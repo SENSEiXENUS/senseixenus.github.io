@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "cap"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/cap.html
 layout: post
 ---

@@ -1,26 +1,91 @@
 ---
-title: "LDAP Injection Leads to Username Enumeration"
-date: 2026-02-27T00:00:00Z
-updated: 2026-02-27T00:00:00Z
+title: "Username Enumeration via LDAP Injection + Response Timing (CVE-2026-110256)"
+date: 2026-08-27T09:20:40Z
+updated: 2026-08-27T09:20:40Z
 categories:
   - "CVEs"
 tags:
   - "CVE"
+  - "Vulnerability Research"
   - "LDAP Injection"
   - "Username Enumeration"
-  - "Vulnerability Research"
+  - "CWE-90"
 cover: /images/covers/cves.svg
 permalink: posts/CVES/dockhand_ldap.html
 layout: post
 ---
 
 - Advisory: [GHSA-vmm5-cjvh-7vmv](https://github.com/Finsys/dockhand/security/advisories/GHSA-vmm5-cjvh-7vmv)
+- CVE: [CVE-2026-110256](https://nvd.nist.gov/vuln/detail/CVE-2026-110256)
 - Product: [Finsys/dockhand](https://github.com/Finsys/dockhand)
+- Severity: **Low**
+- Published: 2026-08-27
+- Affected package: `pkg:docker/fnsys/dockhand` (other) `< 1.0.20`
+- Patched version: `1.0.20`
+
+---
 
 ### Summary
+An attacker can enumerate usernames in the LDAP authentication mode through the aid of wildcards `*` supported in LDAP auth (LDAP injection) and response timing to predict characters.
+### Details
+- Afffected code in `dockhand-main/src/lib/server/auth.ts`, function `tryLdapAuth`-:
 
-An LDAP injection vulnerability in Dockhand allows an attacker to manipulate LDAP filter queries and enumerate valid usernames.
+```ts
+//Line 588
+// Search for the user
+		const filter = config.userFilter.replace('{{username}}', username);
+		const { searchEntries } = await client.search(config.baseDn, {
+			scope: 'sub',
+			filter: filter,
+			sizeLimit: 1,
+			attributes: [
+				'dn',
+				config.usernameAttribute,
+				config.emailAttribute,
+				config.displayNameAttribute
+			]
+		});
 
-### References
+		if (searchEntries.length === 0) {
+			await client.unbind();
+			return { success: false, error: 'User not found' };
+```
+- I followed the flow which is  as follows.
 
-- [Dockhand Security Advisory GHSA-vmm5-cjvh-7vmv](https://github.com/Finsys/dockhand/security/advisories/GHSA-vmm5-cjvh-7vmv)
+```ts
+tryLdapAuth
+  |
+authenticateLdap
+  |
+dockhand-main/src/routes/api/auth/login/+server.ts (Username and Password doesn't filter for wildcards like '*')
+```
+
+### PoC
+
+- Stage (1) {Ldap injection fuzzing with wildcards}
+- An attacker can create a script to fuzz for the username with wildcards as supported by ldap. e.g
+
+```md
+Username: adminstrator
+a*
+ad*
+adm*
+```
+- This method also bypasses the ratelimit mechanism because it focuses on `clientIp:username` and we will be fuzzing multiple chars for the username which will change overtime leading to its bypass.
+
+- Stage [2] {Predicting based on response timing}
+> An invalid username is expected to finish early setting a low response timing as seen in the code. The code snippet triggers before the password search which helps to predict a correct character.
+
+```ts
+//Line 602 (dockhand-main/src/lib/server/auth.ts)
+		if (searchEntries.length === 0) {
+			await client.unbind();
+			return { success: false, error: 'User not found' };
+		}
+```
+
+### Impact
+
+It allows enumeration of LDAP usernames.
+
+

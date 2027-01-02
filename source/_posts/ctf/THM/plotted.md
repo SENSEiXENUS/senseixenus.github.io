@@ -9,7 +9,7 @@ tags:
   - "THM"
   - "plotted"
   - "Writeup"
-cover: /images/covers/thm.svg
+cover: /images/covers/thm.png
 permalink: posts/ctf/THM/plotted.html
 layout: post
 ---

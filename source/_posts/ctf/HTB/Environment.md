@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "Environment"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/Environment.html
 layout: post
 ---

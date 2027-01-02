@@ -9,7 +9,7 @@ tags:
   - "PG"
   - "photographer"
   - "Writeup"
-cover: /images/covers/pg.svg
+cover: /images/covers/pg.png
 permalink: posts/ctf/PG/photographer.html
 layout: post
 ---

@@ -9,7 +9,7 @@ tags:
   - "HTB"
   - "chemistry"
   - "Writeup"
-cover: /images/covers/htb.svg
+cover: /images/covers/htb.png
 permalink: posts/ctf/HTB/chemistry.html
 layout: post
 ---
