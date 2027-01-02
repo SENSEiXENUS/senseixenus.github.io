@@ -53,7 +53,7 @@ post:
   reward:
   count: false
   time: false
-  code_fold: 20
+  code_fold: -1
 
 # Table of contents
 toc:
